@@ -25,18 +25,23 @@ export function formatRelativeTime(iso: string): string {
 }
 
 export function formatNextUpdateCountdown(): string {
-  // Hourly cron runs at minute 00 of every hour (0 * * * *)
+  // 6-hour cron runs at UTC 00:00, 06:00, 12:00, 18:00 (Beijing 08:00 / 14:00 / 20:00 / 02:00)
   const now = new Date();
-  const nextHourMs = Date.UTC(
+  const nextUtcSlotHour = (Math.floor(now.getUTCHours() / 6) + 1) * 6;
+  const nextTickMs = Date.UTC(
     now.getUTCFullYear(),
     now.getUTCMonth(),
     now.getUTCDate(),
-    now.getUTCHours() + 1,
+    nextUtcSlotHour,
     0,
     0
   );
-  const diffSec = Math.max(0, Math.floor((nextHourMs - now.getTime()) / 1000));
-  const mins = Math.floor(diffSec / 60);
+  const diffSec = Math.max(0, Math.floor((nextTickMs - now.getTime()) / 1000));
+  const hours = Math.floor(diffSec / 3600);
+  const mins = Math.floor((diffSec % 3600) / 60);
   const secs = diffSec % 60;
+  if (hours > 0) {
+    return `${hours}h ${String(mins).padStart(2, '0')}m ${String(secs).padStart(2, '0')}s`;
+  }
   return `${String(mins).padStart(2, '0')}m ${String(secs).padStart(2, '0')}s`;
 }

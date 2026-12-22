@@ -45,7 +45,7 @@ async function main() {
   const config = loadSourcesConfig();
   const kolsConfig = loadKolsConfig();
 
-  console.log(`\n[AI Pulse Hourly] 启动每小时多平台采集与增速测算管线 — 日期: ${date}`);
+  console.log(`\n[AI Pulse 6h] 启动每 6 小时多平台采集与增速测算管线 — 日期: ${date}`);
   console.log(
     `[AI Pulse Hourly] 关注国内外科技大V: ${kolsConfig.kols.length} 位 | LLM 模式: ${
       !skipLlm && env.LLM_API_KEY ? `启用 (${env.LLM_MODEL})` : '规则降级模式（未配置 LLM_API_KEY）'
@@ -172,7 +172,7 @@ async function main() {
   const snapshot: DailySnapshot = {
     date,
     generatedAt: now.toISOString(),
-    refreshIntervalMinutes: 60,
+    refreshIntervalMinutes: 360,
     aiMode: processed.aiMode,
     llmModel: processed.llmModel,
     digest: processed.digest,

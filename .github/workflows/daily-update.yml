@@ -1,9 +1,9 @@
-name: Hourly AI Pulse Update
+name: AI Pulse 6h Auto Update
 
 on:
   schedule:
-    # 每 1 小时整点自动刷新一次（GitHub Top 100 & 1h 增速 Top 50 + YouTube/B站大V视频 + X + Reddit + HN + HF + RSS）
-    - cron: '0 * * * *'
+    # 每 6 小时自动刷新一次（UTC 00/06/12/18 点 = 北京时间 08:00 / 14:00 / 20:00 / 02:00，节省 83% API 额度）
+    - cron: '0 0,6,12,18 * * *'
   workflow_dispatch:
     inputs:
       with_demo_social:
@@ -95,7 +95,7 @@ jobs:
             echo "changed=false" >> "$GITHUB_OUTPUT"
           else
             TS_STR=$(TZ='Asia/Shanghai' date +'%Y-%m-%d %H:00')
-            git commit -m "chore(data): hourly AI pulse update ${TS_STR}"
+            git commit -m "chore(data): 6h AI pulse update ${TS_STR}"
             git pull --rebase origin main || true
             git push
             echo "changed=true" >> "$GITHUB_OUTPUT"

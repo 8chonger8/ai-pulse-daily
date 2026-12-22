@@ -73,15 +73,15 @@ export function HourlyStreamsPanel({
       <div className="mb-4 flex flex-wrap items-end justify-between gap-2">
         <div>
           <span className="font-mono-tech text-[11px] font-semibold uppercase tracking-[0.14em] text-[#0070f3]">
-            02 / HOURLY REAL-TIME STREAMS
+            02 / LIVE AI STREAMS
           </span>
           <h2 className="mt-0.5 text-lg sm:text-xl font-bold tracking-tight text-[var(--ink-primary)]">
-            X (Twitter) &amp; Reddit 每小时 AI 新帖直击
+            X (Twitter) &amp; Reddit 最新 AI 新帖直击
           </h2>
         </div>
         <span className="inline-flex items-center gap-1.5 font-mono-tech text-[11px] text-[var(--ink-muted)]">
           <Clock className="h-3.5 w-3.5 text-[#29bc9b]" />
-          每 60 分钟自动拉取最新 AI 动态
+          每 6 小时自动拉取最新 AI 动态（02/08/14/20 点）
         </span>
       </div>
 
@@ -110,13 +110,13 @@ export function HourlyStreamsPanel({
             <div className="p-6 text-xs text-[var(--ink-secondary)] space-y-2.5">
               <div className="flex items-center gap-2 font-semibold text-[var(--ink-primary)]">
                 <KeyRound className="h-4 w-4 text-[#0070f3]" />
-                配置 X_BEARER_TOKEN 立即开启每小时官方 X API v2 实时同步
+                配置 X_BEARER_TOKEN 立即开启每 6 小时官方 X API v2 自动同步
               </div>
               <p>
                 在 GitHub Secrets 或本地 <code className="font-mono-tech">.env</code> 中填入{' '}
                 <code className="font-mono-tech text-[#0070f3]">X_BEARER_TOKEN</code>
                 （或备选 <code className="font-mono-tech">APIFY_API_TOKEN</code> /{' '}
-                <code className="font-mono-tech">TAVILY_API_KEY</code>），系统将每小时自动抓取过去 60 分钟所有高热 AI 推文。
+                <code className="font-mono-tech">TAVILY_API_KEY</code>），系统将每 6 小时自动抓取过去 6 小时高热 AI 推文。
               </p>
             </div>
           ) : (
@@ -220,7 +220,7 @@ export function HourlyStreamsPanel({
                 r/
               </span>
               <span className="text-sm font-bold text-[var(--ink-primary)]">
-                Reddit · AI 板块每小时新文章
+                Reddit · AI 板块每 6 小时新文章
               </span>
             </div>
             <span className="font-mono-tech text-[11px] text-[#ff4500]">

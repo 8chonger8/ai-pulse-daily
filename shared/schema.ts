@@ -259,7 +259,7 @@ export type ViralRemix = z.infer<typeof ViralRemixSchema>;
 export const DailySnapshotSchema = z.object({
   date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
   generatedAt: z.string(),
-  refreshIntervalMinutes: z.number().int().positive().default(60),
+  refreshIntervalMinutes: z.number().int().positive().default(360),
   aiMode: z.enum(['llm', 'rule-fallback']),
   llmModel: z.string().optional(),
   digest: DailyDigestSchema,
@@ -325,7 +325,7 @@ export const PLATFORM_META: Record<PlatformId, PlatformMeta> = {
     description: '全站星标 Top 100 + 过去 1 小时星标增速最快 Top 50',
     requiresKey: false,
     envHints: ['GITHUB_TOKEN (推荐，解除匿名限流)'],
-    setupSummary: '开箱即用；配置 GITHUB_TOKEN 后每小时可稳定刷新 Top 100 与 200+ 仓库增速池。',
+    setupSummary: '开箱即用；配置 GITHUB_TOKEN 后每 6 小时可稳定刷新 Top 100 与 200+ 仓库增速池。',
   },
   x: {
     id: 'x',
@@ -333,11 +333,11 @@ export const PLATFORM_META: Record<PlatformId, PlatformMeta> = {
     shortLabel: 'X',
     accentHex: '#0070f3',
     badgeBgClass: 'bg-[#0070f3]/12 text-[#0070f3] border-[#0070f3]/25',
-    description: '每小时刷新 X (Twitter) 最新发表的 AI 帖子与一线大V动态',
+    description: '每 6 小时刷新 X (Twitter) 最新发表的 AI 帖子与一线大V动态',
     requiresKey: true,
     envHints: ['X_BEARER_TOKEN (官方 API v2)', 'APIFY_API_TOKEN', 'TAVILY_API_KEY', 'RSSHUB_BASE_URL'],
     setupSummary:
-      '支持直接填入官方 X_BEARER_TOKEN（X API v2 按过去 1 小时精准抓取），或通过 Apify / Tavily / RSSHub 级联接入。',
+      '支持直接填入官方 X_BEARER_TOKEN（X API v2 按过去 6 小时精准抓取），或通过 Apify / Tavily / RSSHub 级联接入。',
   },
   reddit: {
     id: 'reddit',
@@ -345,7 +345,7 @@ export const PLATFORM_META: Record<PlatformId, PlatformMeta> = {
     shortLabel: 'Reddit',
     accentHex: '#ff4500',
     badgeBgClass: 'bg-[#ff4500]/12 text-[#ff4500] border-[#ff4500]/25',
-    description: '每小时刷新 r/LocalLLaMA、r/MachineLearning、r/ClaudeAI、r/OpenAI 等 8 大 AI 板块新文章',
+    description: '每 6 小时刷新 r/LocalLLaMA、r/MachineLearning、r/ClaudeAI、r/OpenAI 等 8 大 AI 板块新文章',
     requiresKey: false,
     envHints: ['REDDIT_CLIENT_ID + REDDIT_CLIENT_SECRET (可选 OAuth 提速)'],
     setupSummary:

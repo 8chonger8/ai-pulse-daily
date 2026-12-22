@@ -204,11 +204,11 @@ export function Header({
 
           <div
             className="inline-flex items-center gap-1.5 rounded-md border border-[var(--hairline)] bg-[var(--bg-subtle)] px-2.5 py-1 font-mono-tech text-[11px] text-[var(--ink-secondary)]"
-            title="GitHub Actions 每整点自动同步一次最新 X / Reddit / GitHub Top 100 & 1h 增速 Top 50"
+            title="GitHub Actions 每 6 小时自动同步一次（北京时间 02:00 / 08:00 / 14:00 / 20:00）"
           >
             <span className="h-1.5 w-1.5 rounded-full bg-[#29bc9b]" />
             <Clock className="h-3 w-3 text-[var(--ink-muted)]" />
-            <span>每小时刷新 · {countdown}</span>
+            <span>每 6h 刷新 · {countdown}</span>
           </div>
         </div>
 

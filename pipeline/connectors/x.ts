@@ -41,14 +41,14 @@ interface XApiV2Response {
 export async function fetchXViaOfficialV2(ctx: ConnectorContext): Promise<RawFeedItem[]> {
   const token = ctx.env.X_BEARER_TOKEN!;
   const fetchImpl = ctx.fetchImpl ?? fetch;
-  const oneHourAgoIso = new Date(ctx.now.getTime() - 60 * 60 * 1000).toISOString();
+  const sixHoursAgoIso = new Date(ctx.now.getTime() - 6 * 60 * 60 * 1000).toISOString();
   const query =
     ctx.config.x.officialQuery ||
     '(AI OR LLM OR "AI Agent" OR OpenAI OR Claude OR DeepSeek OR Gemini OR Qwen OR MCP) -is:retweet';
 
   const params = new URLSearchParams({
     query,
-    start_time: oneHourAgoIso,
+    start_time: sixHoursAgoIso,
     max_results: String(Math.min(50, Math.max(10, ctx.config.x.maxItems * 2))),
     sort_order: 'recency',
     'tweet.fields': 'created_at,public_metrics,lang,author_id',
@@ -344,7 +344,7 @@ export const xConnector: SourceConnector = {
       status: 'unconfigured',
       items: [],
       durationMs: Date.now() - started,
-      message: '配置官方 X_BEARER_TOKEN（推荐每小时直连 X API v2）或 APIFY_API_TOKEN / TAVILY_API_KEY 即可自动刷新 X 新帖。',
+      message: '配置官方 X_BEARER_TOKEN（推荐每 6 小时直连 X API v2）或 APIFY_API_TOKEN / TAVILY_API_KEY 即可自动刷新 X 新帖。',
     };
   },
 };

@@ -267,8 +267,8 @@ export function computeHourlyVelocityTop50(params: {
   const { candidates, history, now } = params;
   const nowMs = now.getTime();
   const minWindowMs = 30 * 60 * 1000;   // 30 min minimum for reliable hourly rate
-  const maxWindowMs = 6 * 3600 * 1000;  // 6 hours maximum baseline lookback
-  const retentionMs = 26 * 3600 * 1000; // keep 26h rolling window
+  const maxWindowMs = 10 * 3600 * 1000; // 10 hours maximum baseline lookback (supports 6h cron + jitter)
+  const retentionMs = 48 * 3600 * 1000; // keep 48h rolling window for multi-interval sparklines
   const utcHoursElapsedToday = Math.max(4, now.getUTCHours() + now.getUTCMinutes() / 60);
 
   const updatedHistory: StarHistoryStore = {};

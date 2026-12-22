@@ -477,7 +477,7 @@ export default function App() {
           <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-3 px-4 text-xs text-[var(--ink-muted)] sm:flex-row sm:px-6 lg:px-8">
             <div className="flex items-center gap-2">
               <span className="font-bold text-[var(--ink-primary)]">▲ AI PULSE</span>
-              <span>· 基于 Vercel DESIGN.md 规范 · 每 1 小时自动刷新</span>
+              <span>· 基于 Vercel DESIGN.md 规范 · 每 6 小时自动刷新</span>
             </div>
             <div className="font-mono-tech text-[11px]">
               X API v2 · Reddit AI · YouTube &amp; B站大V视频 · GitHub Top 100 &amp; 1h Velocity Top 50

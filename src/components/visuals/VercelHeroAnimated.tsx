@@ -45,7 +45,7 @@ export function VercelHeroAnimated({
   const top100Count = snapshot.githubRankings?.top100.length ?? 0;
 
   const tickerStrings = [
-    `每 1 小时整点自动同步：X (${xCount} 帖) · Reddit (${redditCount} 篇) · 大V视频 (${videoCount} 部) · GitHub 增速 Top 50`,
+    `每 6 小时自动同步（02/08/14/20 点）：X (${xCount} 帖) · Reddit (${redditCount} 篇) · 大V视频 (${videoCount} 部) · GitHub 增速 Top 50`,
     ...(topVelocityRepo
       ? [
           `过去 1 小时 GitHub 增速榜首：${topVelocityRepo.fullName} (+${topVelocityRepo.starsPerHour} ★/hr)`,
@@ -210,7 +210,7 @@ export function VercelHeroAnimated({
             <div className="v-hero-stagger flex flex-wrap items-center gap-2">
               <span className="font-mono-tech inline-flex items-center gap-1.5 rounded-full border border-[var(--hairline-strong)] bg-[var(--bg-surface)] px-3 py-1 text-[11px] font-semibold text-[var(--ink-primary)]">
                 <span className="h-2 w-2 rounded-full bg-[#29bc9b]" />
-                HOURLY LIVE · {snapshot.date}
+                LIVE · 6H SYNC · {snapshot.date}
               </span>
               <span className="font-mono-tech inline-flex items-center gap-1.5 rounded-full border border-[var(--hairline)] bg-[var(--bg-subtle)] px-3 py-1 text-[11px] text-[var(--ink-secondary)]">
                 <Cpu className="h-3 w-3" />
@@ -221,14 +221,14 @@ export function VercelHeroAnimated({
             </div>
 
             <h1 className="v-hero-stagger mt-5 font-editorial text-3xl sm:text-5xl font-extrabold leading-[1.08] text-[var(--ink-primary)]">
-              每小时全网 AI 信号与{' '}
+              全网 AI 信号、大V视频与{' '}
               <span className="bg-gradient-to-r from-[#007cf0] via-[#7928ca] to-[#ff0080] bg-clip-text text-transparent">
                 GitHub 增速雷达
               </span>
             </h1>
 
             <p className="v-hero-stagger mt-3.5 text-sm sm:text-base leading-relaxed text-[var(--ink-secondary)] max-w-2xl">
-              直接聚合 <strong>X (Twitter)</strong> 与 <strong>Reddit</strong> 每小时 AI 新帖、<strong>GitHub 星标 Top {top100Count || 100}</strong> 与 <strong>1h 增速 Top 50</strong>，以及 <strong>YouTube / B站 / 抖音</strong> 顶级科技大V发言、AI 趋势与招聘视频。
+              每 6 小时云端自动聚合 <strong>X (Twitter)</strong> 与 <strong>Reddit</strong> AI 新帖、<strong>GitHub 星标 Top {top100Count || 100}</strong> 与 <strong>增速最快 Top 50</strong>，以及 <strong>YouTube / B站 / 抖音</strong> 顶级科技大V发言、AI 趋势与招聘视频。
             </p>
 
             {/* Typed.js Real-time Telemetry Strip */}
@@ -280,8 +280,8 @@ export function VercelHeroAnimated({
             {/* Animated Signal Flow Hub (Signature Magic UI / Vercel AnimatedBeam) */}
             <div className="relative rounded-2xl border border-[var(--hairline)] bg-[var(--bg-surface)]/95 p-4 shadow-sm">
               <div className="mb-2 flex items-center justify-between font-mono-tech text-[10.5px] uppercase tracking-wider text-[var(--ink-muted)]">
-                <span>HOURLY INGESTION TOPOLOGY</span>
-                <span className="text-[#29bc9b]">● 60 MIN CYCLE</span>
+                <span>6H INGESTION TOPOLOGY</span>
+                <span className="text-[#29bc9b]">● 6H CYCLE · 4×/DAY</span>
               </div>
 
               <div className="relative h-[126px] w-full">

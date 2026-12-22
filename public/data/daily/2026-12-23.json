@@ -1,0 +1,5010 @@
+{
+  "date": "2026-12-23",
+  "generatedAt": "2026-12-22T18:58:29.524Z",
+  "refreshIntervalMinutes": 360,
+  "aiMode": "rule-fallback",
+  "digest": {
+    "headline": "2026-12-23 AI 技术脉搏：【前沿论文】Hidden Positives: Why Code Retrieval 性能实测…",
+    "overview": "今日共从 6 个技术与社交数据源精选 31 条高信号动态，重点聚焦 AI Agent、YouTube、AI Coding、Python 等核心方向。当前以高效规则模式完成去重与分类，在环境变量中配置 LLM_API_KEY（支持 DeepSeek / Gemini / OpenAI）即可解锁深度中文翻译与跨平台趋势洞察。",
+    "highlights": [
+      {
+        "title": "【前沿论文】Hidden Positives: Why Code Retrieval 性能实测 Underestimate Model Quality",
+        "reason": "【中文精炼】来自 Hugging Face Daily Papers（Upvotes 37 / 讨论 3）。前沿研究给出清晰可复现的新思路与基准提升，适合快速跟踪下一代模型方向。 典型适用于：",
+        "itemId": "huggingface_ab82d2415ae9",
+        "platforms": [
+          "huggingface"
+        ]
+      },
+      {
+        "title": "当灭霸想请一天病假，贾维斯直接给他销户了【AI整活放映厅】",
+        "reason": "本来只是想请一天病假，结果贾维斯直接办理了死亡手续，火箭开始继承遗产，奇异大专当场认爹，古一要求死者本人签字。 签字证明你还活着，不签字就按旷课处理。 灭霸：这学校真他妈惜才。",
+        "itemId": "bilibili_3a054c16a629",
+        "platforms": [
+          "bilibili"
+        ]
+      },
+      {
+        "title": "【大V发言视频 · Lex Fridman】Threat of Superintelligent AI and the Future of Human Civilization | Lex Fridman 播客对谈 #506",
+        "reason": "【中文精炼】来自 YouTube · Lex Fridman（观看 1,387,910 / 点赞 11,360）。Lex Fridman（顶级 AI 掌门人与科学家深度长访谈）最新视频发言：深",
+        "itemId": "youtube_b20162e1107c",
+        "platforms": [
+          "youtube"
+        ]
+      },
+      {
+        "title": "【前沿论文】Keep Moving, Robot",
+        "reason": "【中文精炼】来自 Hugging Face Daily Papers（Upvotes 37 / 讨论 2）。前沿研究给出清晰可复现的新思路与基准提升，适合快速跟踪下一代模型方向。 典型适用于：",
+        "itemId": "huggingface_6deb7d935018",
+        "platforms": [
+          "huggingface"
+        ]
+      },
+      {
+        "title": "【开源飙升】earendil-works/pi — AI 智能体 toolkit: unified LLM API, agent loop, TUI, AI 编程智能体 CLI",
+        "reason": "【中文精炼】来自 GitHub Trending（Stars 128,454 / 今日新增 310）。单日暴涨 +310 Stars（总计 128,454），社区开发者正在密集上手的爆款开源项",
+        "itemId": "github_465418f55897",
+        "platforms": [
+          "github"
+        ]
+      }
+    ],
+    "emergingKeywords": [
+      "AI Agent",
+      "YouTube",
+      "AI Coding",
+      "Python",
+      "AI趋势",
+      "Claude",
+      "大V发言",
+      "TypeScript",
+      "OpenAI",
+      "Open Source",
+      "B站",
+      "HTML"
+    ]
+  },
+  "platformStatuses": [
+    {
+      "platform": "github",
+      "provider": "GitHub Trending + API (Auth)",
+      "status": "ok",
+      "fetchedCount": 28,
+      "keptCount": 12,
+      "durationMs": 2100
+    },
+    {
+      "platform": "x",
+      "provider": "未配置 X 采集凭据",
+      "status": "unconfigured",
+      "fetchedCount": 0,
+      "keptCount": 0,
+      "durationMs": 0,
+      "message": "配置官方 X_BEARER_TOKEN（推荐每 6 小时直连 X API v2）或 APIFY_API_TOKEN / TAVILY_API_KEY 即可自动刷新 X 新帖。"
+    },
+    {
+      "platform": "reddit",
+      "provider": "Reddit AI Connector",
+      "status": "error",
+      "fetchedCount": 0,
+      "keptCount": 0,
+      "durationMs": 632,
+      "message": "Reddit 公开接口临时限流，配置 REDDIT_CLIENT_ID 与 REDDIT_CLIENT_SECRET 可稳定直连 OAuth2。"
+    },
+    {
+      "platform": "youtube",
+      "provider": "YouTube 官方频道 Atom 流 (零 Key 直连)",
+      "status": "ok",
+      "fetchedCount": 18,
+      "keptCount": 6,
+      "durationMs": 307,
+      "message": "直连 13/13 个顶级 AI 大V与官方频道"
+    },
+    {
+      "platform": "bilibili",
+      "provider": "B站科技/知识热榜公开接口 (免登录直连)",
+      "status": "ok",
+      "fetchedCount": 12,
+      "keptCount": 2,
+      "durationMs": 933,
+      "message": "从 3 个 B站热榜筛选出 12 条 AI 趋势/招聘/科技视频"
+    },
+    {
+      "platform": "douyin",
+      "provider": "未配置采集凭据",
+      "status": "unconfigured",
+      "fetchedCount": 0,
+      "keptCount": 0,
+      "durationMs": 0,
+      "message": "配置 TIKHUB_API_KEY、APIFY_API_TOKEN 或 TAVILY_API_KEY 即可每日自动拉取抖音 AI 热门短视频。"
+    },
+    {
+      "platform": "xiaohongshu",
+      "provider": "未配置采集凭据",
+      "status": "unconfigured",
+      "fetchedCount": 0,
+      "keptCount": 0,
+      "durationMs": 0,
+      "message": "配置 TIKHUB_API_KEY、APIFY_API_TOKEN、TAVILY_API_KEY 或自建 RSSHub 即可每日拉取小红书 AI 爆款笔记。"
+    },
+    {
+      "platform": "hackernews",
+      "provider": "Hacker News Firebase API",
+      "status": "ok",
+      "fetchedCount": 24,
+      "keptCount": 5,
+      "durationMs": 1105
+    },
+    {
+      "platform": "huggingface",
+      "provider": "Hugging Face Daily Papers API",
+      "status": "ok",
+      "fetchedCount": 10,
+      "keptCount": 5,
+      "durationMs": 326
+    },
+    {
+      "platform": "rss",
+      "provider": "RSS / Atom (3 源)",
+      "status": "ok",
+      "fetchedCount": 10,
+      "keptCount": 1,
+      "durationMs": 596
+    }
+  ],
+  "kolDirectory": [
+    {
+      "id": "karpathy",
+      "name": "Andrej Karpathy",
+      "nameZh": "Andrej Karpathy",
+      "region": "global",
+      "role": "Eureka Labs 创始人 · 前 OpenAI 联合创始人",
+      "focus": [
+        "LLM",
+        "AI Agent",
+        "AI Coding"
+      ],
+      "avatarFallback": "AK",
+      "accentHex": "#38BDF8",
+      "xHandle": "karpathy",
+      "hasRss": true,
+      "todayPostCount": 0
+    },
+    {
+      "id": "simonw",
+      "name": "Simon Willison",
+      "nameZh": "Simon Willison",
+      "region": "global",
+      "role": "Datasette 作者 · AI 工程化实战领军博主",
+      "focus": [
+        "AI Coding",
+        "LLM Tools",
+        "MCP"
+      ],
+      "avatarFallback": "SW",
+      "accentHex": "#34D399",
+      "xHandle": "simonw",
+      "hasRss": true,
+      "todayPostCount": 0
+    },
+    {
+      "id": "sama",
+      "name": "Sam Altman",
+      "nameZh": "Sam Altman",
+      "region": "global",
+      "role": "OpenAI CEO · 通用人工智能行业风向标",
+      "focus": [
+        "OpenAI",
+        "Reasoning",
+        "AGI"
+      ],
+      "avatarFallback": "SA",
+      "accentHex": "#A78BFA",
+      "xHandle": "sama",
+      "hasRss": true,
+      "todayPostCount": 0
+    },
+    {
+      "id": "drjimfan",
+      "name": "Jim Fan",
+      "nameZh": "范麟熙 (Jim Fan)",
+      "region": "global",
+      "role": "NVIDIA 高级研究总监 · 具身智能与 Agent 权威",
+      "focus": [
+        "Embodied AI",
+        "AI Agent",
+        "Robotics"
+      ],
+      "avatarFallback": "JF",
+      "accentHex": "#22C55E",
+      "xHandle": "DrJimFan",
+      "hasRss": false,
+      "todayPostCount": 0
+    },
+    {
+      "id": "raschka",
+      "name": "Sebastian Raschka",
+      "nameZh": "Sebastian Raschka",
+      "region": "global",
+      "role": "《Build a Large Language Model》作者 · Ahead of AI",
+      "focus": [
+        "LLM Architecture",
+        "Reasoning",
+        "Open Source"
+      ],
+      "avatarFallback": "SR",
+      "accentHex": "#F59E0B",
+      "xHandle": "rasbt",
+      "hasRss": true,
+      "todayPostCount": 0
+    },
+    {
+      "id": "swyx",
+      "name": "swyx",
+      "nameZh": "swyx (Shawn Wang)",
+      "region": "global",
+      "role": "Latent Space 主理人 · AI Engineer 社区发起人",
+      "focus": [
+        "AI Engineer",
+        "AI Agent",
+        "Dev Tools"
+      ],
+      "avatarFallback": "SX",
+      "accentHex": "#FB7185",
+      "xHandle": "swyx",
+      "hasRss": true,
+      "todayPostCount": 0
+    },
+    {
+      "id": "ylecun",
+      "name": "Yann LeCun",
+      "nameZh": "杨立昆 (Yann LeCun)",
+      "region": "global",
+      "role": "图灵奖得主 · 世界模型与开源 AI 倡导者",
+      "focus": [
+        "World Models",
+        "Open Source",
+        "Research"
+      ],
+      "avatarFallback": "YL",
+      "accentHex": "#60A5FA",
+      "xHandle": "ylecun",
+      "hasRss": false,
+      "todayPostCount": 0
+    },
+    {
+      "id": "baoyu",
+      "name": "宝玉",
+      "nameZh": "宝玉 (@dotey)",
+      "region": "china",
+      "role": "中文 AI 工程化与提示词实战头部博主",
+      "focus": [
+        "AI Coding",
+        "Prompt",
+        "AI Agent"
+      ],
+      "avatarFallback": "宝",
+      "accentHex": "#FF4D2E",
+      "xHandle": "dotey",
+      "hasRss": true,
+      "todayPostCount": 0
+    },
+    {
+      "id": "ruanyf",
+      "name": "阮一峰",
+      "nameZh": "阮一峰",
+      "region": "china",
+      "role": "知名技术作家 ·《科技爱好者周刊》主理人",
+      "focus": [
+        "Open Source",
+        "Dev Tools",
+        "Tech Trends"
+      ],
+      "avatarFallback": "阮",
+      "accentHex": "#F97316",
+      "hasRss": true,
+      "todayPostCount": 0
+    },
+    {
+      "id": "guizang",
+      "name": "歸藏",
+      "nameZh": "歸藏 (@op7418)",
+      "region": "china",
+      "role": "AI 产品设计与多模态创作头部科技大V",
+      "focus": [
+        "Multimodal",
+        "AI Product",
+        "Design"
+      ],
+      "avatarFallback": "歸",
+      "accentHex": "#EC4899",
+      "xHandle": "op7418",
+      "hasRss": false,
+      "todayPostCount": 0
+    },
+    {
+      "id": "linjunyang",
+      "name": "林俊旸",
+      "nameZh": "林俊旸 (Qwen 技术负责人)",
+      "region": "china",
+      "role": "通义千问 Qwen 开源大模型核心掌舵人",
+      "focus": [
+        "Qwen",
+        "Open Source",
+        "Multimodal"
+      ],
+      "avatarFallback": "林",
+      "accentHex": "#8B7FFF",
+      "xHandle": "JustinLin610",
+      "hasRss": false,
+      "todayPostCount": 0
+    },
+    {
+      "id": "kazike",
+      "name": "数字生命卡兹克",
+      "nameZh": "数字生命卡兹克",
+      "region": "china",
+      "role": "中文 AI 一线深度评测与行业观察头部创作者",
+      "focus": [
+        "AI Models",
+        "Video AI",
+        "Industry"
+      ],
+      "avatarFallback": "卡",
+      "accentHex": "#00E5D1",
+      "hasRss": false,
+      "todayPostCount": 0
+    },
+    {
+      "id": "lijigang",
+      "name": "李继刚",
+      "nameZh": "李继刚",
+      "region": "china",
+      "role": "中文 Prompt Engineering 与 AI 认知方法论代表",
+      "focus": [
+        "Prompt",
+        "AI Agent",
+        "Thinking"
+      ],
+      "avatarFallback": "李",
+      "accentHex": "#F5B82E",
+      "xHandle": "lijigang_com",
+      "hasRss": false,
+      "todayPostCount": 0
+    },
+    {
+      "id": "xiaohu",
+      "name": "小互",
+      "nameZh": "小互 (@imxiaohu)",
+      "region": "china",
+      "role": "海外 AI 开源工具与每日新品速递头部大V",
+      "focus": [
+        "Open Source",
+        "AI Tools",
+        "Workflow"
+      ],
+      "avatarFallback": "互",
+      "accentHex": "#06B6D4",
+      "xHandle": "imxiaohu",
+      "hasRss": false,
+      "todayPostCount": 0
+    }
+  ],
+  "githubRankings": {
+    "updatedAt": "2026-12-22T18:58:29.524Z",
+    "measuredBaselineReady": false,
+    "trackedPoolSize": 171,
+    "top100": [
+      {
+        "rank": 1,
+        "fullName": "codecrafters-io/build-your-own-x",
+        "owner": "codecrafters-io",
+        "name": "build-your-own-x",
+        "url": "https://github.com/codecrafters-io/build-your-own-x",
+        "description": "Master programming by recreating your favorite technologies from scratch.",
+        "language": "Markdown",
+        "stars": 570534,
+        "forks": 53197,
+        "topics": [
+          "awesome-list",
+          "free",
+          "programming",
+          "tutorial-code",
+          "tutorial-exercises"
+        ],
+        "isAiRelated": false,
+        "pushedAt": "2026-12-22T06:37:35Z"
+      },
+      {
+        "rank": 2,
+        "fullName": "sindresorhus/awesome",
+        "owner": "sindresorhus",
+        "name": "awesome",
+        "url": "https://github.com/sindresorhus/awesome",
+        "description": "😎 Awesome lists about all kinds of interesting topics [NOTE: Pull requests are temporarily disabled until I have a chance to catch up with the existing ones]",
+        "language": "Multi",
+        "stars": 556842,
+        "forks": 39251,
+        "topics": [
+          "awesome",
+          "awesome-list",
+          "lists",
+          "resources",
+          "unicorns"
+        ],
+        "isAiRelated": false,
+        "pushedAt": "2026-09-02T02:10:47Z"
+      },
+      {
+        "rank": 3,
+        "fullName": "morluto/rea",
+        "owner": "morluto",
+        "name": "rea",
+        "url": "https://github.com/morluto/rea",
+        "description": "Reverse engineer anything, Reimagine everything. RE anything from app behavior down to native binaries. Discord: https://discord.gg/reatools",
+        "language": "TypeScript",
+        "stars": 507708,
+        "forks": 121039,
+        "topics": [
+          "agent-skills",
+          "ai",
+          "android",
+          "claude-code",
+          "cli"
+        ],
+        "isAiRelated": true,
+        "pushedAt": "2026-12-22T18:58:22Z"
+      },
+      {
+        "rank": 4,
+        "fullName": "public-apis/public-apis",
+        "owner": "public-apis",
+        "name": "public-apis",
+        "url": "https://github.com/public-apis/public-apis",
+        "description": "A collective list of free APIs",
+        "language": "Python",
+        "stars": 505930,
+        "forks": 57628,
+        "topics": [
+          "api",
+          "apis",
+          "dataset",
+          "development",
+          "free"
+        ],
+        "isAiRelated": false,
+        "pushedAt": "2026-12-21T16:41:22Z"
+      },
+      {
+        "rank": 5,
+        "fullName": "freeCodeCamp/freeCodeCamp",
+        "owner": "freeCodeCamp",
+        "name": "freeCodeCamp",
+        "url": "https://github.com/freeCodeCamp/freeCodeCamp",
+        "description": "freeCodeCamp.org's open-source codebase and curriculum. Learn math, programming, and computer science for free.",
+        "language": "TypeScript",
+        "stars": 460499,
+        "forks": 46919,
+        "topics": [
+          "careers",
+          "certification",
+          "community",
+          "curriculum",
+          "d3"
+        ],
+        "isAiRelated": false,
+        "pushedAt": "2026-12-22T17:37:11Z"
+      },
+      {
+        "rank": 6,
+        "fullName": "EbookFoundation/free-programming-books",
+        "owner": "EbookFoundation",
+        "name": "free-programming-books",
+        "url": "https://github.com/EbookFoundation/free-programming-books",
+        "description": ":books: Freely available programming books",
+        "language": "Python",
+        "stars": 404178,
+        "forks": 67433,
+        "topics": [
+          "books",
+          "education",
+          "hacktoberfest",
+          "list",
+          "resource"
+        ],
+        "isAiRelated": false,
+        "pushedAt": "2026-12-21T23:07:30Z"
+      },
+      {
+        "rank": 7,
+        "fullName": "openclaw/openclaw",
+        "owner": "openclaw",
+        "name": "openclaw",
+        "url": "https://github.com/openclaw/openclaw",
+        "description": "The AI that really does things. Any OS. Any Platform. The lobster way. 🦞",
+        "language": "TypeScript",
+        "stars": 396621,
+        "forks": 83250,
+        "topics": [
+          "ai",
+          "assistant",
+          "crustacean",
+          "molty",
+          "openclaw"
+        ],
+        "isAiRelated": true,
+        "pushedAt": "2026-12-22T18:57:30Z"
+      },
+      {
+        "rank": 8,
+        "fullName": "donnemartin/system-design-primer",
+        "owner": "donnemartin",
+        "name": "system-design-primer",
+        "url": "https://github.com/donnemartin/system-design-primer",
+        "description": "Learn how to design large-scale systems. Prep for the system design interview. Includes Anki flashcards.",
+        "language": "Python",
+        "stars": 381154,
+        "forks": 59593,
+        "topics": [
+          "design",
+          "design-patterns",
+          "design-system",
+          "development",
+          "interview"
+        ],
+        "isAiRelated": false,
+        "pushedAt": "2026-09-15T01:10:09Z"
+      },
+      {
+        "rank": 9,
+        "fullName": "nilbuild/developer-roadmap",
+        "owner": "nilbuild",
+        "name": "developer-roadmap",
+        "url": "https://github.com/nilbuild/developer-roadmap",
+        "description": "Interactive roadmaps, guides and other educational content to help developers grow in their careers.",
+        "language": "TypeScript",
+        "stars": 374372,
+        "forks": 45667,
+        "topics": [
+          "angular-roadmap",
+          "backend-roadmap",
+          "blockchain-roadmap",
+          "computer-science",
+          "dba-roadmap"
+        ],
+        "isAiRelated": false,
+        "pushedAt": "2026-12-22T12:39:32Z"
+      },
+      {
+        "rank": 10,
+        "fullName": "jwasham/coding-interview-university",
+        "owner": "jwasham",
+        "name": "coding-interview-university",
+        "url": "https://github.com/jwasham/coding-interview-university",
+        "description": "A complete computer science study plan to become a software engineer.",
+        "language": "Multi",
+        "stars": 366018,
+        "forks": 85233,
+        "topics": [
+          "algorithm",
+          "algorithms",
+          "coding-interview",
+          "coding-interviews",
+          "computer-science"
+        ],
+        "isAiRelated": false,
+        "pushedAt": "2026-11-07T16:03:02Z"
+      },
+      {
+        "rank": 11,
+        "fullName": "mattpocock/skills",
+        "owner": "mattpocock",
+        "name": "skills",
+        "url": "https://github.com/mattpocock/skills",
+        "description": "Skills for Real Engineers. Straight from my .agents directory.",
+        "language": "Shell",
+        "stars": 355335,
+        "forks": 30087,
+        "topics": [],
+        "isAiRelated": false,
+        "pushedAt": "2026-12-21T11:32:25Z"
+      },
+      {
+        "rank": 12,
+        "fullName": "awesome-selfhosted/awesome-selfhosted",
+        "owner": "awesome-selfhosted",
+        "name": "awesome-selfhosted",
+        "url": "https://github.com/awesome-selfhosted/awesome-selfhosted",
+        "description": "A list of Free Software network services and web applications which can be hosted on your own servers",
+        "language": "Multi",
+        "stars": 348784,
+        "forks": 16239,
+        "topics": [
+          "awesome",
+          "awesome-list",
+          "cloud",
+          "free-software",
+          "hosting"
+        ],
+        "isAiRelated": false,
+        "pushedAt": "2026-12-20T13:57:17Z"
+      },
+      {
+        "rank": 13,
+        "fullName": "obra/superpowers",
+        "owner": "obra",
+        "name": "superpowers",
+        "url": "https://github.com/obra/superpowers",
+        "description": "An agentic skills framework & software development methodology that works.",
+        "language": "Shell",
+        "stars": 342272,
+        "forks": 30322,
+        "topics": [
+          "ai",
+          "brainstorming",
+          "coding",
+          "obra",
+          "sdlc"
+        ],
+        "isAiRelated": true,
+        "pushedAt": "2026-12-18T17:52:18Z"
+      },
+      {
+        "rank": 14,
+        "fullName": "vinta/awesome-python",
+        "owner": "vinta",
+        "name": "awesome-python",
+        "url": "https://github.com/vinta/awesome-python",
+        "description": "The definitive list that answers \"I want to do X in Python, which tool should I use?\"",
+        "language": "Python",
+        "stars": 341770,
+        "forks": 29289,
+        "topics": [
+          "awesome",
+          "awesome-list",
+          "python",
+          "python-frameworks",
+          "python-libraries"
+        ],
+        "isAiRelated": false,
+        "pushedAt": "2026-12-22T14:54:06Z"
+      },
+      {
+        "rank": 15,
+        "fullName": "affaan-m/ECC",
+        "owner": "affaan-m",
+        "name": "ECC",
+        "url": "https://github.com/affaan-m/ECC",
+        "description": "The agent harness performance optimization system. Skills, instincts, memory, security, and research-first development for Claude Code, Codex, Opencode, Cursor and beyond.",
+        "language": "JavaScript",
+        "stars": 326717,
+        "forks": 47686,
+        "topics": [
+          "ai-agents",
+          "anthropic",
+          "claude",
+          "claude-code",
+          "developer-tools"
+        ],
+        "isAiRelated": true,
+        "pushedAt": "2026-12-22T11:17:20Z"
+      },
+      {
+        "rank": 16,
+        "fullName": "deepseek-ai/deepseek-harness",
+        "owner": "deepseek-ai",
+        "name": "deepseek-harness",
+        "url": "https://github.com/deepseek-ai/deepseek-harness",
+        "description": "DeepSeek Harness: Everything is a Plugin.",
+        "language": "TypeScript",
+        "stars": 298781,
+        "forks": 37673,
+        "topics": [
+          "ai-agents",
+          "cordis",
+          "dsh",
+          "dsh-plugin"
+        ],
+        "isAiRelated": true,
+        "pushedAt": "2026-12-17T11:51:47Z"
+      },
+      {
+        "rank": 17,
+        "fullName": "practical-tutorials/project-based-learning",
+        "owner": "practical-tutorials",
+        "name": "project-based-learning",
+        "url": "https://github.com/practical-tutorials/project-based-learning",
+        "description": "Curated list of project-based tutorials",
+        "language": "Python",
+        "stars": 292073,
+        "forks": 36964,
+        "topics": [
+          "beginner-project",
+          "cpp",
+          "golang",
+          "javascript",
+          "project"
+        ],
+        "isAiRelated": false,
+        "pushedAt": "2026-12-21T06:37:58Z"
+      },
+      {
+        "rank": 18,
+        "fullName": "996icu/996.ICU",
+        "owner": "996icu",
+        "name": "996.ICU",
+        "url": "https://github.com/996icu/996.ICU",
+        "description": "Repo for counting stars and contributing. Press F to pay respect to glorious developers.",
+        "language": "Multi",
+        "stars": 277194,
+        "forks": 20568,
+        "topics": [],
+        "isAiRelated": false,
+        "pushedAt": "2025-08-22T06:01:29Z"
+      },
+      {
+        "rank": 19,
+        "fullName": "NousResearch/hermes-agent",
+        "owner": "NousResearch",
+        "name": "hermes-agent",
+        "url": "https://github.com/NousResearch/hermes-agent",
+        "description": "The agent that grows with you",
+        "language": "Python",
+        "stars": 275449,
+        "forks": 63027,
+        "topics": [
+          "ai",
+          "ai-agent",
+          "ai-agents",
+          "anthropic",
+          "chatgpt"
+        ],
+        "isAiRelated": true,
+        "pushedAt": "2026-12-22T18:53:02Z"
+      },
+      {
+        "rank": 20,
+        "fullName": "trimstray/the-book-of-secret-knowledge",
+        "owner": "trimstray",
+        "name": "the-book-of-secret-knowledge",
+        "url": "https://github.com/trimstray/the-book-of-secret-knowledge",
+        "description": "A collection of inspiring lists, manuals, cheatsheets, blogs, hacks, one-liners, cli/web tools and more.",
+        "language": "Multi",
+        "stars": 268004,
+        "forks": 15188,
+        "topics": [
+          "awesome",
+          "awesome-list",
+          "bsd",
+          "cheatsheets",
+          "devops"
+        ],
+        "isAiRelated": false,
+        "pushedAt": "2024-11-19T14:00:38Z"
+      },
+      {
+        "rank": 21,
+        "fullName": "torvalds/linux",
+        "owner": "torvalds",
+        "name": "linux",
+        "url": "https://github.com/torvalds/linux",
+        "description": "Linux kernel source tree",
+        "language": "C",
+        "stars": 257620,
+        "forks": 66806,
+        "topics": [],
+        "isAiRelated": false,
+        "pushedAt": "2026-12-22T17:58:46Z"
+      },
+      {
+        "rank": 22,
+        "fullName": "react/react",
+        "owner": "react",
+        "name": "react",
+        "url": "https://github.com/react/react",
+        "description": "The library for web and native user interfaces.",
+        "language": "JavaScript",
+        "stars": 251580,
+        "forks": 51942,
+        "topics": [
+          "declarative",
+          "frontend",
+          "javascript",
+          "library",
+          "react"
+        ],
+        "isAiRelated": false,
+        "pushedAt": "2026-12-22T08:10:52Z"
+      },
+      {
+        "rank": 23,
+        "fullName": "multica-ai/andrej-karpathy-skills",
+        "owner": "multica-ai",
+        "name": "andrej-karpathy-skills",
+        "url": "https://github.com/multica-ai/andrej-karpathy-skills",
+        "description": "A single CLAUDE.md file to improve Claude Code behavior, derived from Andrej Karpathy's observations on LLM coding pitfalls.",
+        "language": "Multi",
+        "stars": 242653,
+        "forks": 24162,
+        "topics": [],
+        "isAiRelated": true,
+        "pushedAt": "2026-04-20T10:05:04Z"
+      },
+      {
+        "rank": 24,
+        "fullName": "anomalyco/opencode",
+        "owner": "anomalyco",
+        "name": "opencode",
+        "url": "https://github.com/anomalyco/opencode",
+        "description": "The open source coding agent.",
+        "language": "Rust",
+        "stars": 235319,
+        "forks": 32424,
+        "topics": [],
+        "isAiRelated": true,
+        "pushedAt": "2026-12-22T18:57:24Z"
+      },
+      {
+        "rank": 25,
+        "fullName": "TheAlgorithms/Python",
+        "owner": "TheAlgorithms",
+        "name": "Python",
+        "url": "https://github.com/TheAlgorithms/Python",
+        "description": "All Algorithms implemented in Python",
+        "language": "Python",
+        "stars": 226938,
+        "forks": 51405,
+        "topics": [
+          "algorithm",
+          "algorithm-competitions",
+          "algorithms-implemented",
+          "algos",
+          "community-driven"
+        ],
+        "isAiRelated": false,
+        "pushedAt": "2026-12-22T04:56:11Z"
+      },
+      {
+        "rank": 26,
+        "fullName": "firecrawl/firecrawl",
+        "owner": "firecrawl",
+        "name": "firecrawl",
+        "url": "https://github.com/firecrawl/firecrawl",
+        "description": "Firecrawl is the knowledge infrastructure to make your agents smarter. It connects your agents to the web, and to Alexandria, our library of everything else.",
+        "language": "TypeScript",
+        "stars": 223029,
+        "forks": 11627,
+        "topics": [
+          "ai",
+          "ai-agents",
+          "ai-crawler",
+          "ai-scraping",
+          "ai-search"
+        ],
+        "isAiRelated": true,
+        "pushedAt": "2026-12-22T17:05:15Z"
+      },
+      {
+        "rank": 27,
+        "fullName": "DietrichGebert/ponytail",
+        "owner": "DietrichGebert",
+        "name": "ponytail",
+        "url": "https://github.com/DietrichGebert/ponytail",
+        "description": "Makes your AI agent think like the laziest senior dev in the room. The best code is the code you never wrote.",
+        "language": "JavaScript",
+        "stars": 218226,
+        "forks": 12884,
+        "topics": [
+          "agent-skills",
+          "ai-agents",
+          "claude",
+          "claude-code",
+          "claude-code-plugin"
+        ],
+        "isAiRelated": true,
+        "pushedAt": "2026-12-14T17:44:57Z"
+      },
+      {
+        "rank": 28,
+        "fullName": "yt-dlp/yt-dlp",
+        "owner": "yt-dlp",
+        "name": "yt-dlp",
+        "url": "https://github.com/yt-dlp/yt-dlp",
+        "description": "A feature-rich command-line audio/video downloader",
+        "language": "Python",
+        "stars": 217539,
+        "forks": 19314,
+        "topics": [
+          "cli",
+          "downloader",
+          "python",
+          "sponsorblock",
+          "youtube-dl"
+        ],
+        "isAiRelated": false,
+        "pushedAt": "2026-12-22T16:42:30Z"
+      },
+      {
+        "rank": 29,
+        "fullName": "n8n-io/n8n",
+        "owner": "n8n-io",
+        "name": "n8n",
+        "url": "https://github.com/n8n-io/n8n",
+        "description": "Fair-code workflow automation platform with native AI capabilities. Combine visual building with custom code, self-host or cloud, 400+ integrations.",
+        "language": "TypeScript",
+        "stars": 214983,
+        "forks": 61935,
+        "topics": [
+          "ai",
+          "apis",
+          "automation",
+          "cli",
+          "data-flow"
+        ],
+        "isAiRelated": true,
+        "pushedAt": "2026-12-22T18:43:49Z"
+      },
+      {
+        "rank": 30,
+        "fullName": "ossu/computer-science",
+        "owner": "ossu",
+        "name": "computer-science",
+        "url": "https://github.com/ossu/computer-science",
+        "description": "🎓 Path to a free self-taught education in Computer Science!",
+        "language": "HTML",
+        "stars": 213912,
+        "forks": 26589,
+        "topics": [
+          "awesome-list",
+          "computer-science",
+          "courses",
+          "curriculum"
+        ],
+        "isAiRelated": false,
+        "pushedAt": "2026-12-09T03:50:07Z"
+      },
+      {
+        "rank": 31,
+        "fullName": "DigitalPlatDev/FreeDomain",
+        "owner": "DigitalPlatDev",
+        "name": "FreeDomain",
+        "url": "https://github.com/DigitalPlatDev/FreeDomain",
+        "description": "Free domain registration and practical DNS learning resources for everyone.",
+        "language": "Markdown",
+        "stars": 212057,
+        "forks": 4753,
+        "topics": [
+          "digitalplat",
+          "dns",
+          "dns-tutorial",
+          "documentation",
+          "domain"
+        ],
+        "isAiRelated": false,
+        "pushedAt": "2026-08-12T10:36:46Z"
+      },
+      {
+        "rank": 32,
+        "fullName": "anthropics/skills",
+        "owner": "anthropics",
+        "name": "skills",
+        "url": "https://github.com/anthropics/skills",
+        "description": "Public repository for Agent Skills",
+        "language": "Python",
+        "stars": 210850,
+        "forks": 24611,
+        "topics": [
+          "agent-skills"
+        ],
+        "isAiRelated": true,
+        "pushedAt": "2026-12-22T17:26:00Z"
+      },
+      {
+        "rank": 33,
+        "fullName": "vuejs/vue",
+        "owner": "vuejs",
+        "name": "vue",
+        "url": "https://github.com/vuejs/vue",
+        "description": "This is the repo for Vue 2. For Vue 3, go to https://github.com/vuejs/core",
+        "language": "TypeScript",
+        "stars": 210589,
+        "forks": 33594,
+        "topics": [
+          "framework",
+          "frontend",
+          "javascript",
+          "vue"
+        ],
+        "isAiRelated": false,
+        "pushedAt": "2024-10-10T07:24:15Z"
+      },
+      {
+        "rank": 34,
+        "fullName": "stablyai/orca",
+        "owner": "stablyai",
+        "name": "orca",
+        "url": "https://github.com/stablyai/orca",
+        "description": "Orca lets you run a fleet of bots with your own subscription (e.g. Claude Code, Grok, Agy, Codex). Available on desktop, mobile and remote runtime.",
+        "language": "TypeScript",
+        "stars": 204574,
+        "forks": 13274,
+        "topics": [
+          "ade",
+          "agent-ide",
+          "ai-agents",
+          "automation",
+          "bot"
+        ],
+        "isAiRelated": true,
+        "pushedAt": "2026-12-22T18:58:04Z"
+      },
+      {
+        "rank": 35,
+        "fullName": "massgravel/Microsoft-Activation-Scripts",
+        "owner": "massgravel",
+        "name": "Microsoft-Activation-Scripts",
+        "url": "https://github.com/massgravel/Microsoft-Activation-Scripts",
+        "description": "Open-source Windows and Office activator featuring HWID, Ohook, TSforge, and Online KMS activation methods, along with advanced troubleshooting.",
+        "language": "Batchfile",
+        "stars": 204229,
+        "forks": 19136,
+        "topics": [
+          "activator",
+          "hwid",
+          "kms",
+          "kms38",
+          "massgrave"
+        ],
+        "isAiRelated": false,
+        "pushedAt": "2026-11-11T14:30:12Z"
+      },
+      {
+        "rank": 36,
+        "fullName": "microsoft/markitdown",
+        "owner": "microsoft",
+        "name": "markitdown",
+        "url": "https://github.com/microsoft/markitdown",
+        "description": "Python tool for converting files and office documents to Markdown.",
+        "language": "Python",
+        "stars": 203682,
+        "forks": 15656,
+        "topics": [
+          "autogen",
+          "autogen-extension",
+          "langchain",
+          "markdown",
+          "microsoft-office"
+        ],
+        "isAiRelated": true,
+        "pushedAt": "2026-12-14T08:12:46Z"
+      },
+      {
+        "rank": 37,
+        "fullName": "avelino/awesome-go",
+        "owner": "avelino",
+        "name": "awesome-go",
+        "url": "https://github.com/avelino/awesome-go",
+        "description": "A curated list of awesome Go frameworks, libraries and software",
+        "language": "Go",
+        "stars": 201178,
+        "forks": 13896,
+        "topics": [
+          "awesome",
+          "awesome-list",
+          "go",
+          "golang",
+          "golang-library"
+        ],
+        "isAiRelated": false,
+        "pushedAt": "2026-12-22T13:17:35Z"
+      },
+      {
+        "rank": 38,
+        "fullName": "tensorflow/tensorflow",
+        "owner": "tensorflow",
+        "name": "tensorflow",
+        "url": "https://github.com/tensorflow/tensorflow",
+        "description": "An Open Source Machine Learning Framework for Everyone",
+        "language": "C++",
+        "stars": 200310,
+        "forks": 76851,
+        "topics": [
+          "deep-learning",
+          "deep-neural-networks",
+          "distributed",
+          "machine-learning",
+          "ml"
+        ],
+        "isAiRelated": true,
+        "pushedAt": "2026-12-22T18:54:41Z"
+      },
+      {
+        "rank": 39,
+        "fullName": "521xueweihan/HelloGitHub",
+        "owner": "521xueweihan",
+        "name": "HelloGitHub",
+        "url": "https://github.com/521xueweihan/HelloGitHub",
+        "description": ":octocat: 分享 GitHub 上有趣、入门级的开源项目。Share interesting, entry-level open source projects on GitHub.",
+        "language": "Python",
+        "stars": 197197,
+        "forks": 13586,
+        "topics": [
+          "awesome",
+          "github",
+          "hellogithub",
+          "python"
+        ],
+        "isAiRelated": false,
+        "pushedAt": "2026-11-27T12:50:49Z"
+      },
+      {
+        "rank": 40,
+        "fullName": "trekhleb/javascript-algorithms",
+        "owner": "trekhleb",
+        "name": "javascript-algorithms",
+        "url": "https://github.com/trekhleb/javascript-algorithms",
+        "description": "📝 Algorithms and data structures implemented in JavaScript with explanations and links to further readings",
+        "language": "JavaScript",
+        "stars": 196787,
+        "forks": 30949,
+        "topics": [
+          "algorithm",
+          "algorithms",
+          "computer-science",
+          "data-structures",
+          "interview"
+        ],
+        "isAiRelated": false,
+        "pushedAt": "2026-07-26T02:43:08Z"
+      },
+      {
+        "rank": 41,
+        "fullName": "microsoft/vscode",
+        "owner": "microsoft",
+        "name": "vscode",
+        "url": "https://github.com/microsoft/vscode",
+        "description": "Visual Studio Code",
+        "language": "TypeScript",
+        "stars": 194657,
+        "forks": 43496,
+        "topics": [
+          "editor",
+          "electron",
+          "microsoft",
+          "typescript",
+          "visual-studio-code"
+        ],
+        "isAiRelated": false,
+        "pushedAt": "2026-12-22T18:51:47Z"
+      },
+      {
+        "rank": 42,
+        "fullName": "ultraworkers/claw-code",
+        "owner": "ultraworkers",
+        "name": "claw-code",
+        "url": "https://github.com/ultraworkers/claw-code",
+        "description": "An agent-managed museum exhibit, built in Rust with Gajae-Code / LazyCodex — developed and maintained with no human intervention.",
+        "language": "Rust",
+        "stars": 194181,
+        "forks": 106496,
+        "topics": [],
+        "isAiRelated": true,
+        "pushedAt": "2026-12-22T18:20:20Z"
+      },
+      {
+        "rank": 43,
+        "fullName": "ohmyzsh/ohmyzsh",
+        "owner": "ohmyzsh",
+        "name": "ohmyzsh",
+        "url": "https://github.com/ohmyzsh/ohmyzsh",
+        "description": "🙃 A delightful, community-driven framework for managing your zsh configuration. Built by 2,600+ contributors, with hundreds of plugins (git, rails, laravel, node, python, docker, kubectl, aws, and more), themes to spic…",
+        "language": "Shell",
+        "stars": 191501,
+        "forks": 26509,
+        "topics": [
+          "cli",
+          "cli-app",
+          "oh-my-zsh",
+          "oh-my-zsh-plugin",
+          "oh-my-zsh-theme"
+        ],
+        "isAiRelated": false,
+        "pushedAt": "2026-12-22T12:13:36Z"
+      },
+      {
+        "rank": 44,
+        "fullName": "ollama/ollama",
+        "owner": "ollama",
+        "name": "ollama",
+        "url": "https://github.com/ollama/ollama",
+        "description": "Get up and running with Inkling, Kimi, GLM, MiniMax, DeepSeek, gpt-oss, Qwen, Gemma and other models.",
+        "language": "Go",
+        "stars": 191071,
+        "forks": 19816,
+        "topics": [
+          "deepseek",
+          "gemma",
+          "glm",
+          "go",
+          "golang"
+        ],
+        "isAiRelated": true,
+        "pushedAt": "2026-12-22T18:53:07Z"
+      },
+      {
+        "rank": 45,
+        "fullName": "Significant-Gravitas/AutoGPT",
+        "owner": "Significant-Gravitas",
+        "name": "AutoGPT",
+        "url": "https://github.com/Significant-Gravitas/AutoGPT",
+        "description": "AutoGPT gives you a team of AI experts for research, content, sales, and operations. Use the managed platform or self-host with your own infrastructure and model access.",
+        "language": "Python",
+        "stars": 188675,
+        "forks": 45768,
+        "topics": [
+          "agentic-ai",
+          "agentic-workflow",
+          "agents",
+          "ai",
+          "ai-agent-builder"
+        ],
+        "isAiRelated": true,
+        "pushedAt": "2026-12-22T18:53:33Z"
+      },
+      {
+        "rank": 46,
+        "fullName": "jackfrued/Python-100-Days",
+        "owner": "jackfrued",
+        "name": "Python-100-Days",
+        "url": "https://github.com/jackfrued/Python-100-Days",
+        "description": "Python - 100天从新手到大师",
+        "language": "Jupyter Notebook",
+        "stars": 188214,
+        "forks": 55577,
+        "topics": [],
+        "isAiRelated": false,
+        "pushedAt": "2026-07-29T15:18:29Z"
+      },
+      {
+        "rank": 47,
+        "fullName": "CyC2018/CS-Notes",
+        "owner": "CyC2018",
+        "name": "CS-Notes",
+        "url": "https://github.com/CyC2018/CS-Notes",
+        "description": ":books: 技术面试必备基础知识、Leetcode、计算机操作系统、计算机网络、系统设计",
+        "language": "JavaScript",
+        "stars": 186734,
+        "forks": 50499,
+        "topics": [
+          "algorithm",
+          "computer-science",
+          "cpp",
+          "interview",
+          "java"
+        ],
+        "isAiRelated": false,
+        "pushedAt": "2026-11-27T19:44:25Z"
+      },
+      {
+        "rank": 48,
+        "fullName": "getify/You-Dont-Know-JS",
+        "owner": "getify",
+        "name": "You-Dont-Know-JS",
+        "url": "https://github.com/getify/You-Dont-Know-JS",
+        "description": "A book series (2 published editions) on the JS language.",
+        "language": "Multi",
+        "stars": 184846,
+        "forks": 33257,
+        "topics": [
+          "async",
+          "book",
+          "book-series",
+          "closures",
+          "education"
+        ],
+        "isAiRelated": false,
+        "pushedAt": "2026-10-31T16:14:40Z"
+      },
+      {
+        "rank": 49,
+        "fullName": "flutter/flutter",
+        "owner": "flutter",
+        "name": "flutter",
+        "url": "https://github.com/flutter/flutter",
+        "description": "Flutter makes it easy and fast to build beautiful apps for mobile and beyond",
+        "language": "Dart",
+        "stars": 181770,
+        "forks": 31539,
+        "topics": [
+          "android",
+          "app-framework",
+          "cross-platform",
+          "dart",
+          "dart-platform"
+        ],
+        "isAiRelated": false,
+        "pushedAt": "2026-12-22T18:29:15Z"
+      },
+      {
+        "rank": 50,
+        "fullName": "f/prompts.chat",
+        "owner": "f",
+        "name": "prompts.chat",
+        "url": "https://github.com/f/prompts.chat",
+        "description": "f.k.a. Awesome ChatGPT Prompts. Share, discover, and collect prompts from the community. Free and open source — self-host for your organization with complete privacy.",
+        "language": "MDX",
+        "stars": 180566,
+        "forks": 22892,
+        "topics": [
+          "ai",
+          "artificial-intelligence",
+          "awesome-list",
+          "chatgpt",
+          "chatgpt-prompts"
+        ],
+        "isAiRelated": true,
+        "pushedAt": "2026-12-22T07:02:49Z"
+      },
+      {
+        "rank": 51,
+        "fullName": "msitarzewski/agency-agents",
+        "owner": "msitarzewski",
+        "name": "agency-agents",
+        "url": "https://github.com/msitarzewski/agency-agents",
+        "description": "A complete AI agency at your fingertips - From frontend wizards to Reddit community ninjas, from whimsy injectors to reality checkers. Each agent is a specialized expert with personality, processes, and proven deliverab…",
+        "language": "Shell",
+        "stars": 177337,
+        "forks": 29008,
+        "topics": [],
+        "isAiRelated": true,
+        "pushedAt": "2026-12-22T05:35:02Z"
+      },
+      {
+        "rank": 52,
+        "fullName": "github/gitignore",
+        "owner": "github",
+        "name": "gitignore",
+        "url": "https://github.com/github/gitignore",
+        "description": "A collection of useful .gitignore templates",
+        "language": "Multi",
+        "stars": 176655,
+        "forks": 81862,
+        "topics": [
+          "git",
+          "gitignore"
+        ],
+        "isAiRelated": false,
+        "pushedAt": "2026-12-11T21:20:32Z"
+      },
+      {
+        "rank": 53,
+        "fullName": "twbs/bootstrap",
+        "owner": "twbs",
+        "name": "bootstrap",
+        "url": "https://github.com/twbs/bootstrap",
+        "description": "The most popular HTML, CSS, and JavaScript framework for developing responsive, mobile first projects on the web.",
+        "language": "JavaScript",
+        "stars": 175327,
+        "forks": 78671,
+        "topics": [
+          "bootstrap",
+          "css",
+          "css-framework",
+          "html",
+          "javascript"
+        ],
+        "isAiRelated": false,
+        "pushedAt": "2026-12-22T12:19:01Z"
+      },
+      {
+        "rank": 54,
+        "fullName": "huggingface/transformers",
+        "owner": "huggingface",
+        "name": "transformers",
+        "url": "https://github.com/huggingface/transformers",
+        "description": "🤗 Transformers: the model-definition framework for state-of-the-art machine learning models in text, vision, audio, and multimodal models, for both inference and training.",
+        "language": "Python",
+        "stars": 170154,
+        "forks": 35582,
+        "topics": [
+          "audio",
+          "deep-learning",
+          "deepseek",
+          "gemma",
+          "glm"
+        ],
+        "isAiRelated": true,
+        "pushedAt": "2026-12-22T18:26:02Z"
+      },
+      {
+        "rank": 55,
+        "fullName": "nextlevelbuilder/ui-ux-pro-max-skill",
+        "owner": "nextlevelbuilder",
+        "name": "ui-ux-pro-max-skill",
+        "url": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill",
+        "description": "An AI skill that provides design intelligence for building professional UI/UX across multiple platforms.",
+        "language": "Python",
+        "stars": 167080,
+        "forks": 17487,
+        "topics": [
+          "ai-skills",
+          "antigravity",
+          "claude",
+          "claude-code",
+          "codex"
+        ],
+        "isAiRelated": true,
+        "pushedAt": "2026-12-22T13:04:50Z"
+      },
+      {
+        "rank": 56,
+        "fullName": "clash-verge-rev/clash-verge-rev",
+        "owner": "clash-verge-rev",
+        "name": "clash-verge-rev",
+        "url": "https://github.com/clash-verge-rev/clash-verge-rev",
+        "description": "A modern GUI client based on Tauri, designed to run in Windows, macOS and Linux for tailored proxy experience",
+        "language": "Rust",
+        "stars": 166757,
+        "forks": 11917,
+        "topics": [
+          "clash",
+          "clash-meta",
+          "clash-verge",
+          "linux",
+          "mac"
+        ],
+        "isAiRelated": false,
+        "pushedAt": "2026-12-22T16:49:04Z"
+      },
+      {
+        "rank": 57,
+        "fullName": "AUTOMATIC1111/stable-diffusion-webui",
+        "owner": "AUTOMATIC1111",
+        "name": "stable-diffusion-webui",
+        "url": "https://github.com/AUTOMATIC1111/stable-diffusion-webui",
+        "description": "Stable Diffusion web UI",
+        "language": "Python",
+        "stars": 165480,
+        "forks": 30381,
+        "topics": [
+          "ai",
+          "ai-art",
+          "deep-learning",
+          "diffusion",
+          "gradio"
+        ],
+        "isAiRelated": true,
+        "pushedAt": "2026-03-02T07:00:53Z"
+      },
+      {
+        "rank": 58,
+        "fullName": "Graphify-Labs/graphify",
+        "owner": "Graphify-Labs",
+        "name": "graphify",
+        "url": "https://github.com/Graphify-Labs/graphify",
+        "description": "Turn any codebase, with its docs, SQL schemas, configs, and PDFs, into a queryable knowledge graph. A /graphify skill for Claude Code, Cursor, Codex, and Gemini CLI: local deterministic AST parsing, every edge explained…",
+        "language": "Python",
+        "stars": 163920,
+        "forks": 15850,
+        "topics": [
+          "ai-agents",
+          "antigravity",
+          "ast",
+          "claude-code",
+          "code-analysis"
+        ],
+        "isAiRelated": true,
+        "pushedAt": "2026-12-20T21:13:47Z"
+      },
+      {
+        "rank": 59,
+        "fullName": "langgenius/dify",
+        "owner": "langgenius",
+        "name": "dify",
+        "url": "https://github.com/langgenius/dify",
+        "description": "Build Agentic workflows, RAG pipelines, with rich AI model and tool support on one collaborative workspace. Deploy on cloud, VPC, or self-hosted, so teams move from prototype to production without rebuilding the stack.",
+        "language": "Python",
+        "stars": 163551,
+        "forks": 25942,
+        "topics": [
+          "agent",
+          "agentic-ai",
+          "agentic-framework",
+          "agentic-workflow",
+          "ai"
+        ],
+        "isAiRelated": true,
+        "pushedAt": "2026-12-22T17:42:56Z"
+      },
+      {
+        "rank": 60,
+        "fullName": "farion1231/cc-switch",
+        "owner": "farion1231",
+        "name": "cc-switch",
+        "url": "https://github.com/farion1231/cc-switch",
+        "description": "A cross-platform desktop All-in-One assistant for Claude Code, Codex, OpenCode,DeepSeek Harness and more. Only official website: ccswitch.io",
+        "language": "Rust",
+        "stars": 163223,
+        "forks": 10584,
+        "topics": [
+          "ai-tools",
+          "claude-code",
+          "codex",
+          "deepseek-harness",
+          "desktop-app"
+        ],
+        "isAiRelated": true,
+        "pushedAt": "2026-12-22T14:12:17Z"
+      },
+      {
+        "rank": 61,
+        "fullName": "jlevy/the-art-of-command-line",
+        "owner": "jlevy",
+        "name": "the-art-of-command-line",
+        "url": "https://github.com/jlevy/the-art-of-command-line",
+        "description": "Master the command line, in one page",
+        "language": "Multi",
+        "stars": 162957,
+        "forks": 14841,
+        "topics": [
+          "bash",
+          "documentation",
+          "linux",
+          "macos",
+          "unix"
+        ],
+        "isAiRelated": false,
+        "pushedAt": "2024-06-25T18:13:44Z"
+      },
+      {
+        "rank": 62,
+        "fullName": "open-webui/open-webui",
+        "owner": "open-webui",
+        "name": "open-webui",
+        "url": "https://github.com/open-webui/open-webui",
+        "description": "User-friendly AI Interface (Supports Ollama, OpenAI API, ...)",
+        "language": "Svelte",
+        "stars": 161747,
+        "forks": 23458,
+        "topics": [
+          "ai",
+          "llm",
+          "llm-ui",
+          "llm-webui",
+          "llms"
+        ],
+        "isAiRelated": true,
+        "pushedAt": "2026-12-21T19:00:52Z"
+      },
+      {
+        "rank": 63,
+        "fullName": "anthropics/claude-code",
+        "owner": "anthropics",
+        "name": "claude-code",
+        "url": "https://github.com/anthropics/claude-code",
+        "description": "Claude Code is an agentic coding tool that lives in your terminal, understands your codebase, and helps you code faster by executing routine tasks, explaining complex code, and handling git workflows - all through natur…",
+        "language": "TypeScript",
+        "stars": 160120,
+        "forks": 24842,
+        "topics": [],
+        "isAiRelated": true,
+        "pushedAt": "2026-12-22T18:45:17Z"
+      },
+      {
+        "rank": 64,
+        "fullName": "Snailclimb/JavaGuide",
+        "owner": "Snailclimb",
+        "name": "JavaGuide",
+        "url": "https://github.com/Snailclimb/JavaGuide",
+        "description": "后端+AI 全栈面试指南，覆盖Java、Go、计算机基础、数据库、分布式、高并发、系统设计、 AI 应用开发和 AI 编程。",
+        "language": "JavaScript",
+        "stars": 159946,
+        "forks": 46050,
+        "topics": [
+          "agent",
+          "ai",
+          "context-engineering",
+          "deepseek",
+          "interview"
+        ],
+        "isAiRelated": true,
+        "pushedAt": "2026-12-22T15:40:48Z"
+      },
+      {
+        "rank": 65,
+        "fullName": "Genymobile/scrcpy",
+        "owner": "Genymobile",
+        "name": "scrcpy",
+        "url": "https://github.com/Genymobile/scrcpy",
+        "description": "Display and control your Android device",
+        "language": "C",
+        "stars": 158860,
+        "forks": 14521,
+        "topics": [
+          "android",
+          "c",
+          "camera",
+          "ffmpeg",
+          "libav"
+        ],
+        "isAiRelated": false,
+        "pushedAt": "2026-12-22T14:17:26Z"
+      },
+      {
+        "rank": 66,
+        "fullName": "langflow-ai/langflow",
+        "owner": "langflow-ai",
+        "name": "langflow",
+        "url": "https://github.com/langflow-ai/langflow",
+        "description": "Langflow is a powerful tool for building and deploying AI-powered agents and workflows.",
+        "language": "Python",
+        "stars": 157437,
+        "forks": 10535,
+        "topics": [
+          "agents",
+          "chatgpt",
+          "generative-ai",
+          "large-language-models",
+          "multiagent"
+        ],
+        "isAiRelated": true,
+        "pushedAt": "2026-12-22T18:33:09Z"
+      },
+      {
+        "rank": 67,
+        "fullName": "github/spec-kit",
+        "owner": "github",
+        "name": "spec-kit",
+        "url": "https://github.com/github/spec-kit",
+        "description": "💫 Toolkit to help you get started with SDD or any other process!",
+        "language": "Python",
+        "stars": 156577,
+        "forks": 14041,
+        "topics": [
+          "ai",
+          "copilot",
+          "development",
+          "engineering",
+          "prd"
+        ],
+        "isAiRelated": true,
+        "pushedAt": "2026-12-22T16:27:22Z"
+      },
+      {
+        "rank": 68,
+        "fullName": "Comfy-Org/ComfyUI",
+        "owner": "Comfy-Org",
+        "name": "ComfyUI",
+        "url": "https://github.com/Comfy-Org/ComfyUI",
+        "description": "The most powerful and modular diffusion model GUI, api and backend with a graph/nodes interface. The fastest local inference engine in the world.",
+        "language": "Python",
+        "stars": 152528,
+        "forks": 18422,
+        "topics": [
+          "ai",
+          "comfy",
+          "comfyui",
+          "python",
+          "pytorch"
+        ],
+        "isAiRelated": true,
+        "pushedAt": "2026-12-22T18:55:06Z"
+      },
+      {
+        "rank": 69,
+        "fullName": "langchain-ai/langchain",
+        "owner": "langchain-ai",
+        "name": "langchain",
+        "url": "https://github.com/langchain-ai/langchain",
+        "description": "The agent engineering platform.",
+        "language": "Python",
+        "stars": 151098,
+        "forks": 25388,
+        "topics": [
+          "agents",
+          "ai",
+          "ai-agents",
+          "anthropic",
+          "chatgpt"
+        ],
+        "isAiRelated": true,
+        "pushedAt": "2026-12-22T18:24:56Z"
+      },
+      {
+        "rank": 70,
+        "fullName": "harry0703/MoneyPrinterTurbo",
+        "owner": "harry0703",
+        "name": "MoneyPrinterTurbo",
+        "url": "https://github.com/harry0703/MoneyPrinterTurbo",
+        "description": "利用 AI 大模型和自动化工作流，根据主题或关键词一键生成高清短视频。Generate HD short videos from a topic or keyword with an automated AI workflow.",
+        "language": "Python",
+        "stars": 150327,
+        "forks": 24301,
+        "topics": [
+          "ai-video-generator",
+          "content-creation",
+          "ffmpeg",
+          "instagram-reels",
+          "llm"
+        ],
+        "isAiRelated": true,
+        "pushedAt": "2026-12-22T02:56:53Z"
+      },
+      {
+        "rank": 71,
+        "fullName": "Shubhamsaboo/awesome-llm-apps",
+        "owner": "Shubhamsaboo",
+        "name": "awesome-llm-apps",
+        "url": "https://github.com/Shubhamsaboo/awesome-llm-apps",
+        "description": "100+ AI Agents, Agent Skills and RAG Apps - Free and Open Source.",
+        "language": "Python",
+        "stars": 148908,
+        "forks": 21980,
+        "topics": [
+          "agents",
+          "llms",
+          "python",
+          "rag"
+        ],
+        "isAiRelated": true,
+        "pushedAt": "2026-12-22T07:19:47Z"
+      },
+      {
+        "rank": 72,
+        "fullName": "airbnb/javascript",
+        "owner": "airbnb",
+        "name": "javascript",
+        "url": "https://github.com/airbnb/javascript",
+        "description": "JavaScript Style Guide",
+        "language": "JavaScript",
+        "stars": 148029,
+        "forks": 26446,
+        "topics": [
+          "arrow-functions",
+          "es2015",
+          "es2016",
+          "es2017",
+          "es2018"
+        ],
+        "isAiRelated": false,
+        "pushedAt": "2026-04-16T19:24:09Z"
+      },
+      {
+        "rank": 73,
+        "fullName": "iptv-org/iptv",
+        "owner": "iptv-org",
+        "name": "iptv",
+        "url": "https://github.com/iptv-org/iptv",
+        "description": "Collection of publicly available IPTV channels from all over the world",
+        "language": "TypeScript",
+        "stars": 147393,
+        "forks": 8803,
+        "topics": [
+          "iptv",
+          "m3u",
+          "playlist",
+          "streams",
+          "tv"
+        ],
+        "isAiRelated": false,
+        "pushedAt": "2026-12-22T18:21:35Z"
+      },
+      {
+        "rank": 74,
+        "fullName": "ripienaar/free-for-dev",
+        "owner": "ripienaar",
+        "name": "free-for-dev",
+        "url": "https://github.com/ripienaar/free-for-dev",
+        "description": "A list of SaaS, PaaS and IaaS offerings that have free tiers of interest to devops and infradev",
+        "language": "HTML",
+        "stars": 146317,
+        "forks": 15943,
+        "topics": [
+          "awesome-list",
+          "free-for-developers"
+        ],
+        "isAiRelated": false,
+        "pushedAt": "2026-12-22T09:26:48Z"
+      },
+      {
+        "rank": 75,
+        "fullName": "garrytan/gstack",
+        "owner": "garrytan",
+        "name": "gstack",
+        "url": "https://github.com/garrytan/gstack",
+        "description": "Ship agent-written code you can trust: review, QA, a destructive-command guard and PRs that carry their own evidence, for Claude Code and other coding agents.",
+        "language": "TypeScript",
+        "stars": 145404,
+        "forks": 21500,
+        "topics": [
+          "agent-skills",
+          "ai-agents",
+          "claude-code",
+          "code-review",
+          "codex"
+        ],
+        "isAiRelated": true,
+        "pushedAt": "2026-12-22T18:40:27Z"
+      },
+      {
+        "rank": 76,
+        "fullName": "x1xhlol/system-prompts-and-models-of-ai-tools",
+        "owner": "x1xhlol",
+        "name": "system-prompts-and-models-of-ai-tools",
+        "url": "https://github.com/x1xhlol/system-prompts-and-models-of-ai-tools",
+        "description": "FULL Augment Code, Claude Code, Cluely, CodeBuddy, Comet, Cursor, Devin AI, Junie, Kiro, Leap.new, Lovable, Manus, NotionAI, Orchids.app, Perplexity, Poke, Qoder, Replit, Same.dev, Trae, Traycer AI, VSCode Agent, Warp.d…",
+        "language": "Multi",
+        "stars": 145265,
+        "forks": 34545,
+        "topics": [
+          "ai",
+          "bolt",
+          "cluely",
+          "copilot",
+          "cursor"
+        ],
+        "isAiRelated": true,
+        "pushedAt": "2026-10-12T15:19:01Z"
+      },
+      {
+        "rank": 77,
+        "fullName": "VoltAgent/awesome-design-md",
+        "owner": "VoltAgent",
+        "name": "awesome-design-md",
+        "url": "https://github.com/VoltAgent/awesome-design-md",
+        "description": "A collection of DESIGN.md files analysis by popular brand design systems. Drop one into your project and let coding agents generate a matching UI.",
+        "language": "Multi",
+        "stars": 144268,
+        "forks": 15490,
+        "topics": [
+          "awesome-list",
+          "design-md",
+          "design-system",
+          "design-tokens",
+          "figma"
+        ],
+        "isAiRelated": false,
+        "pushedAt": "2026-12-21T15:13:32Z"
+      },
+      {
+        "rank": 78,
+        "fullName": "vercel/next.js",
+        "owner": "vercel",
+        "name": "next.js",
+        "url": "https://github.com/vercel/next.js",
+        "description": "The React Framework",
+        "language": "JavaScript",
+        "stars": 144133,
+        "forks": 32200,
+        "topics": [
+          "blog",
+          "browser",
+          "compiler",
+          "components",
+          "hybrid"
+        ],
+        "isAiRelated": false,
+        "pushedAt": "2026-12-22T18:51:49Z"
+      },
+      {
+        "rank": 79,
+        "fullName": "yangshun/tech-interview-handbook",
+        "owner": "yangshun",
+        "name": "tech-interview-handbook",
+        "url": "https://github.com/yangshun/tech-interview-handbook",
+        "description": "Curated coding interview preparation materials for busy software engineers",
+        "language": "TypeScript",
+        "stars": 144100,
+        "forks": 16924,
+        "topics": [
+          "algorithm",
+          "algorithm-interview",
+          "algorithm-interview-questions",
+          "algorithms",
+          "behavioral-interviews"
+        ],
+        "isAiRelated": false,
+        "pushedAt": "2026-12-21T13:44:54Z"
+      },
+      {
+        "rank": 80,
+        "fullName": "microsoft/PowerToys",
+        "owner": "microsoft",
+        "name": "PowerToys",
+        "url": "https://github.com/microsoft/PowerToys",
+        "description": "Microsoft PowerToys is a collection of utilities that supercharge productivity and customization on Windows",
+        "language": "C",
+        "stars": 142741,
+        "forks": 8799,
+        "topics": [
+          "advanced-paste",
+          "color-picker",
+          "command-palette",
+          "desktop",
+          "fancyzones"
+        ],
+        "isAiRelated": false,
+        "pushedAt": "2026-12-22T17:54:45Z"
+      },
+      {
+        "rank": 81,
+        "fullName": "ytdl-org/youtube-dl",
+        "owner": "ytdl-org",
+        "name": "youtube-dl",
+        "url": "https://github.com/ytdl-org/youtube-dl",
+        "description": "Command-line program to download videos from YouTube.com and other video sites",
+        "language": "Python",
+        "stars": 141835,
+        "forks": 10686,
+        "topics": [],
+        "isAiRelated": false,
+        "pushedAt": "2026-11-28T17:21:40Z"
+      },
+      {
+        "rank": 82,
+        "fullName": "ggml-org/llama.cpp",
+        "owner": "ggml-org",
+        "name": "llama.cpp",
+        "url": "https://github.com/ggml-org/llama.cpp",
+        "description": "LLM inference in C/C++",
+        "language": "C++",
+        "stars": 140245,
+        "forks": 27634,
+        "topics": [
+          "ggml"
+        ],
+        "isAiRelated": true,
+        "pushedAt": "2026-12-22T18:46:51Z"
+      },
+      {
+        "rank": 83,
+        "fullName": "openai/codex",
+        "owner": "openai",
+        "name": "codex",
+        "url": "https://github.com/openai/codex",
+        "description": "Coding agent that runs in your terminal",
+        "language": "Rust",
+        "stars": 139654,
+        "forks": 22125,
+        "topics": [],
+        "isAiRelated": true,
+        "pushedAt": "2026-12-22T18:45:54Z"
+      },
+      {
+        "rank": 84,
+        "fullName": "golang/go",
+        "owner": "golang",
+        "name": "go",
+        "url": "https://github.com/golang/go",
+        "description": "The Go programming language",
+        "language": "Go",
+        "stars": 138444,
+        "forks": 19644,
+        "topics": [
+          "go",
+          "golang",
+          "language",
+          "programming-language"
+        ],
+        "isAiRelated": false,
+        "pushedAt": "2026-12-22T18:28:07Z"
+      },
+      {
+        "rank": 85,
+        "fullName": "excalidraw/excalidraw",
+        "owner": "excalidraw",
+        "name": "excalidraw",
+        "url": "https://github.com/excalidraw/excalidraw",
+        "description": "Virtual whiteboard for sketching hand-drawn like diagrams",
+        "language": "TypeScript",
+        "stars": 137881,
+        "forks": 16722,
+        "topics": [
+          "canvas",
+          "collaboration",
+          "diagrams",
+          "drawing",
+          "hacktoberfest"
+        ],
+        "isAiRelated": false,
+        "pushedAt": "2026-12-22T15:33:53Z"
+      },
+      {
+        "rank": 86,
+        "fullName": "rustdesk/rustdesk",
+        "owner": "rustdesk",
+        "name": "rustdesk",
+        "url": "https://github.com/rustdesk/rustdesk",
+        "description": "An open-source remote desktop application designed for self-hosting, as an alternative to TeamViewer.",
+        "language": "Rust",
+        "stars": 136965,
+        "forks": 22657,
+        "topics": [
+          "android",
+          "anydesk",
+          "dart",
+          "flatpak",
+          "flutter"
+        ],
+        "isAiRelated": false,
+        "pushedAt": "2026-12-22T17:21:26Z"
+      },
+      {
+        "rank": 87,
+        "fullName": "labuladong/fucking-algorithm",
+        "owner": "labuladong",
+        "name": "fucking-algorithm",
+        "url": "https://github.com/labuladong/fucking-algorithm",
+        "description": "Crack LeetCode, not only how, but also why.",
+        "language": "Markdown",
+        "stars": 136162,
+        "forks": 23452,
+        "topics": [
+          "algorithms",
+          "computer-science",
+          "data-structures",
+          "dynamic-programming",
+          "dynamic-programming-algorithm"
+        ],
+        "isAiRelated": false,
+        "pushedAt": "2026-10-18T11:43:51Z"
+      },
+      {
+        "rank": 88,
+        "fullName": "debpalash/VoiceStudio",
+        "owner": "debpalash",
+        "name": "VoiceStudio",
+        "url": "https://github.com/debpalash/VoiceStudio",
+        "description": "VoiceStudio is the open-source, fully-local ElevenLabs alternative — voice cloning, voice design, video dubbing, dictation, transcription & audiobook creation in 646 languages.",
+        "language": "Python",
+        "stars": 134090,
+        "forks": 15032,
+        "topics": [
+          "ai",
+          "audiobook",
+          "cuda",
+          "dubbing",
+          "elevenlabs-alternative"
+        ],
+        "isAiRelated": true,
+        "pushedAt": "2026-12-22T18:55:49Z"
+      },
+      {
+        "rank": 89,
+        "fullName": "krahets/hello-algo",
+        "owner": "krahets",
+        "name": "hello-algo",
+        "url": "https://github.com/krahets/hello-algo",
+        "description": "《Hello 算法》：动画图解、一键运行的数据结构与算法教程。支持简中、繁中、English、日本語，提供 Python, Java, C++, C, C#, JS, Go, Swift, Rust, Ruby, Kotlin, TS, Dart 等代码实现",
+        "language": "Python",
+        "stars": 133500,
+        "forks": 15603,
+        "topics": [
+          "algo",
+          "algorithm",
+          "algorithms",
+          "book",
+          "data-structure"
+        ],
+        "isAiRelated": false,
+        "pushedAt": "2026-12-22T12:37:05Z"
+      },
+      {
+        "rank": 90,
+        "fullName": "Leonxlnx/taste-skill",
+        "owner": "Leonxlnx",
+        "name": "taste-skill",
+        "url": "https://github.com/Leonxlnx/taste-skill",
+        "description": "Agent skills that give coding agents taste: art direction, reference images and a browser check instead of generic AI pages",
+        "language": "JavaScript",
+        "stars": 132390,
+        "forks": 9013,
+        "topics": [
+          "agent-skills",
+          "ai-agents",
+          "anti-slop",
+          "claude-code",
+          "codex"
+        ],
+        "isAiRelated": true,
+        "pushedAt": "2026-12-22T13:22:26Z"
+      },
+      {
+        "rank": 91,
+        "fullName": "shadcn-ui/ui",
+        "owner": "shadcn-ui",
+        "name": "ui",
+        "url": "https://github.com/shadcn-ui/ui",
+        "description": "Composable, accessible components with thoughtful defaults. Build your own component library with code you can customize, extend, and make your own.",
+        "language": "TypeScript",
+        "stars": 131326,
+        "forks": 11139,
+        "topics": [
+          "ai",
+          "base-ui",
+          "components",
+          "gen-ui",
+          "generative-ai"
+        ],
+        "isAiRelated": true,
+        "pushedAt": "2026-12-19T08:16:40Z"
+      },
+      {
+        "rank": 92,
+        "fullName": "Chalarangelo/30-seconds-of-code",
+        "owner": "Chalarangelo",
+        "name": "30-seconds-of-code",
+        "url": "https://github.com/Chalarangelo/30-seconds-of-code",
+        "description": "Coding articles to level up your development skills",
+        "language": "JavaScript",
+        "stars": 129830,
+        "forks": 12513,
+        "topics": [
+          "astro",
+          "awesome-list",
+          "css",
+          "education",
+          "es6-javascript"
+        ],
+        "isAiRelated": false,
+        "pushedAt": "2026-12-17T09:51:34Z"
+      },
+      {
+        "rank": 93,
+        "fullName": "pbakaus/impeccable",
+        "owner": "pbakaus",
+        "name": "impeccable",
+        "url": "https://github.com/pbakaus/impeccable",
+        "description": "The design vocabulary for your coding agent. Steer with polish and bolder, review with critique and audit, catch AI slop before it ships.",
+        "language": "Rust",
+        "stars": 129663,
+        "forks": 7931,
+        "topics": [
+          "agent-skills",
+          "ai",
+          "anti-slop",
+          "design",
+          "slop"
+        ],
+        "isAiRelated": true,
+        "pushedAt": "2026-12-22T18:48:51Z"
+      },
+      {
+        "rank": 94,
+        "fullName": "Hack-with-Github/Awesome-Hacking",
+        "owner": "Hack-with-Github",
+        "name": "Awesome-Hacking",
+        "url": "https://github.com/Hack-with-Github/Awesome-Hacking",
+        "description": "A collection of various awesome lists for hackers, pentesters and security researchers",
+        "language": "Multi",
+        "stars": 128878,
+        "forks": 11216,
+        "topics": [
+          "android",
+          "awesome",
+          "bug-bounty",
+          "fuzzing",
+          "hacking"
+        ],
+        "isAiRelated": false,
+        "pushedAt": "2026-10-27T01:45:58Z"
+      },
+      {
+        "rank": 95,
+        "fullName": "earendil-works/pi",
+        "owner": "earendil-works",
+        "name": "pi",
+        "url": "https://github.com/earendil-works/pi",
+        "description": "AI agent toolkit: unified LLM API, agent loop, TUI, coding agent CLI",
+        "language": "TypeScript",
+        "stars": 128455,
+        "forks": 16703,
+        "topics": [],
+        "isAiRelated": true,
+        "pushedAt": "2026-12-22T18:53:43Z"
+      },
+      {
+        "rank": 96,
+        "fullName": "JuliusBrussee/caveman",
+        "owner": "JuliusBrussee",
+        "name": "caveman",
+        "url": "https://github.com/JuliusBrussee/caveman",
+        "description": "why use many token when few token do trick. Skill + local proxy for coding agents: shorter answers, smaller tool output, every original recoverable.",
+        "language": "Go",
+        "stars": 128233,
+        "forks": 7521,
+        "topics": [
+          "ai",
+          "anthropic",
+          "caveman",
+          "claude",
+          "claude-code"
+        ],
+        "isAiRelated": true,
+        "pushedAt": "2026-12-16T05:14:27Z"
+      },
+      {
+        "rank": 97,
+        "fullName": "kubernetes/kubernetes",
+        "owner": "kubernetes",
+        "name": "kubernetes",
+        "url": "https://github.com/kubernetes/kubernetes",
+        "description": "Production-Grade Container Scheduling and Management",
+        "language": "Go",
+        "stars": 127879,
+        "forks": 44634,
+        "topics": [
+          "cncf",
+          "containers",
+          "go",
+          "kubernetes"
+        ],
+        "isAiRelated": false,
+        "pushedAt": "2026-12-22T16:42:01Z"
+      },
+      {
+        "rank": 98,
+        "fullName": "react/react-native",
+        "owner": "react",
+        "name": "react-native",
+        "url": "https://github.com/react/react-native",
+        "description": "A framework for building native applications using React",
+        "language": "C++",
+        "stars": 127215,
+        "forks": 25525,
+        "topics": [
+          "android",
+          "app-framework",
+          "cross-platform",
+          "ios",
+          "mobile"
+        ],
+        "isAiRelated": false,
+        "pushedAt": "2026-12-22T18:48:12Z"
+      },
+      {
+        "rank": 99,
+        "fullName": "TauricResearch/TradingAgents",
+        "owner": "TauricResearch",
+        "name": "TradingAgents",
+        "url": "https://github.com/TauricResearch/TradingAgents",
+        "description": "TradingAgents: Towards Agentic Finance Research",
+        "language": "TypeScript",
+        "stars": 127068,
+        "forks": 24231,
+        "topics": [
+          "agent",
+          "finance",
+          "investment",
+          "llm",
+          "multiagent"
+        ],
+        "isAiRelated": true,
+        "pushedAt": "2026-12-15T21:48:11Z"
+      },
+      {
+        "rank": 100,
+        "fullName": "addyosmani/agent-skills",
+        "owner": "addyosmani",
+        "name": "agent-skills",
+        "url": "https://github.com/addyosmani/agent-skills",
+        "description": "Production-grade engineering skills for AI coding agents.",
+        "language": "JavaScript",
+        "stars": 126255,
+        "forks": 13126,
+        "topics": [
+          "agent-skills",
+          "antigravity",
+          "claude-code",
+          "codex",
+          "cursor"
+        ],
+        "isAiRelated": true,
+        "pushedAt": "2026-12-19T18:46:25Z"
+      }
+    ],
+    "hourlyVelocityTop50": [
+      {
+        "rank": 1,
+        "fullName": "the-shop/mitnc",
+        "owner": "the-shop",
+        "name": "mitnc",
+        "url": "https://github.com/the-shop/mitnc",
+        "description": "MIT + NO CLAUDE License (MITNC-1.0): MIT-style permissive terms for everyone except Anthropic, PBC",
+        "language": "Multi",
+        "stars": 21681,
+        "forks": 596,
+        "starsPerHour": 279.5,
+        "starsDelta": 280,
+        "velocitySource": "new-repo-rate",
+        "sparkline": [
+          16,
+          100
+        ],
+        "isAiRelated": true,
+        "createdAt": "2026-12-19T13:24:49Z"
+      },
+      {
+        "rank": 2,
+        "fullName": "anthropics/rattle",
+        "owner": "anthropics",
+        "name": "rattle",
+        "url": "https://github.com/anthropics/rattle",
+        "description": "近期快速增长的开源项目 anthropics/rattle",
+        "language": "Rust",
+        "stars": 31303,
+        "forks": 2576,
+        "starsPerHour": 252.9,
+        "starsDelta": 253,
+        "velocitySource": "new-repo-rate",
+        "sparkline": [
+          16,
+          100
+        ],
+        "isAiRelated": false,
+        "createdAt": "2026-12-17T15:10:54Z"
+      },
+      {
+        "rank": 3,
+        "fullName": "walidboulanouar/freefall",
+        "owner": "walidboulanouar",
+        "name": "freefall",
+        "url": "https://github.com/walidboulanouar/freefall",
+        "description": "The #1 open-source alternative to OpenAI Skydive. Talk, it clicks. Voice + screen agent for macOS that works with any model.",
+        "language": "Python",
+        "stars": 39953,
+        "forks": 6707,
+        "starsPerHour": 213.7,
+        "starsDelta": 214,
+        "velocitySource": "new-repo-rate",
+        "sparkline": [
+          16,
+          100
+        ],
+        "isAiRelated": true,
+        "createdAt": "2026-12-15T00:03:35Z"
+      },
+      {
+        "rank": 4,
+        "fullName": "stablyai/orca",
+        "owner": "stablyai",
+        "name": "orca",
+        "url": "https://github.com/stablyai/orca",
+        "description": "Orca lets you run a fleet of bots with your own subscription (e.g. Claude Code, Grok, Agy, Codex). Available on desktop, mobile and remote runtime.",
+        "language": "TypeScript",
+        "stars": 204574,
+        "forks": 0,
+        "starsPerHour": 157,
+        "starsDelta": 157,
+        "starsToday": 2978,
+        "velocitySource": "trending-avg",
+        "sparkline": [
+          24,
+          48,
+          48,
+          67,
+          86,
+          100
+        ],
+        "isAiRelated": true
+      },
+      {
+        "rank": 5,
+        "fullName": "NVIDIA/NOCA",
+        "owner": "NVIDIA",
+        "name": "NOCA",
+        "url": "https://github.com/NVIDIA/NOCA",
+        "description": "NVIDIA Open Computer Agent (NOCA): a computer-use agent and CLI for desktop, browser, and terminal workflows on isolated target machines.",
+        "language": "Python",
+        "stars": 8155,
+        "forks": 0,
+        "starsPerHour": 131.5,
+        "starsDelta": 132,
+        "starsToday": 2494,
+        "velocitySource": "trending-avg",
+        "sparkline": [
+          16,
+          100
+        ],
+        "isAiRelated": true
+      },
+      {
+        "rank": 6,
+        "fullName": "google/GNM",
+        "owner": "google",
+        "name": "GNM",
+        "url": "https://github.com/google/GNM",
+        "description": "An open ecosystem of parametric human models and perception stacks, starting with GNM Head.",
+        "language": "Python",
+        "stars": 8057,
+        "forks": 0,
+        "starsPerHour": 121.3,
+        "starsDelta": 121,
+        "starsToday": 2300,
+        "velocitySource": "trending-avg",
+        "sparkline": [
+          16,
+          100
+        ],
+        "isAiRelated": false
+      },
+      {
+        "rank": 7,
+        "fullName": "Leonxlnx/cinetic",
+        "owner": "Leonxlnx",
+        "name": "cinetic",
+        "url": "https://github.com/Leonxlnx/cinetic",
+        "description": "Cinematic launch films and motion design from code, directed by your coding agent.",
+        "language": "TypeScript",
+        "stars": 10217,
+        "forks": 0,
+        "starsPerHour": 101.9,
+        "starsDelta": 102,
+        "starsToday": 1932,
+        "velocitySource": "trending-avg",
+        "sparkline": [
+          16,
+          100
+        ],
+        "isAiRelated": true
+      },
+      {
+        "rank": 8,
+        "fullName": "Ray-lea/Argus",
+        "owner": "Ray-lea",
+        "name": "Argus",
+        "url": "https://github.com/Ray-lea/Argus",
+        "description": "现代 Windows 任务管理器 · A modern task manager for Windows, built with Rust and GPUI Kit.",
+        "language": "Rust",
+        "stars": 32690,
+        "forks": 0,
+        "starsPerHour": 99,
+        "starsDelta": 99,
+        "starsToday": 1877,
+        "velocitySource": "trending-avg",
+        "sparkline": [
+          28,
+          46,
+          50,
+          72,
+          88,
+          100
+        ],
+        "isAiRelated": false
+      },
+      {
+        "rank": 9,
+        "fullName": "jonathanmuller/NoModem",
+        "owner": "jonathanmuller",
+        "name": "NoModem",
+        "url": "https://github.com/jonathanmuller/NoModem",
+        "description": "LTE on a $5 ESP32-S3: no modem chip, no SIM card. The Wi-Fi radio becomes a software-defined LTE phone with a SoftSIM, real IP, UDP and TCP sockets. Includes a receive-only cell scanner.",
+        "language": "C",
+        "stars": 10453,
+        "forks": 1338,
+        "starsPerHour": 80.3,
+        "starsDelta": 80,
+        "velocitySource": "new-repo-rate",
+        "sparkline": [
+          16,
+          100
+        ],
+        "isAiRelated": false,
+        "createdAt": "2026-12-17T08:51:46Z"
+      },
+      {
+        "rank": 10,
+        "fullName": "twobirdsfly/Hentai-Park",
+        "owner": "twobirdsfly",
+        "name": "Hentai-Park",
+        "url": "https://github.com/twobirdsfly/Hentai-Park",
+        "description": "跨平台成人内容聚合客户端：图集、视频、音声、小说与游戏资源，支持聚合搜索、排行榜、阅读播放、订阅追更、离线下载与隐私保护 | Cross-platform adult content client for images, videos, asmr, novels and game resources; unified search, rankings, reading, playback, subscriptions, offline downloads and privacy controls",
+        "language": "TypeScript",
+        "stars": 24323,
+        "forks": 0,
+        "starsPerHour": 79.2,
+        "starsDelta": 79,
+        "starsToday": 1503,
+        "velocitySource": "trending-avg",
+        "sparkline": [
+          34,
+          40,
+          52,
+          78,
+          82,
+          100
+        ],
+        "isAiRelated": false
+      },
+      {
+        "rank": 11,
+        "fullName": "ruvnet/RuView",
+        "owner": "ruvnet",
+        "name": "RuView",
+        "url": "https://github.com/ruvnet/RuView",
+        "description": "π RuView turns commodity WiFi signals into real-time spatial intelligence, vital sign monitoring, and presence detection — all without a single pixel of video.",
+        "language": "Rust",
+        "stars": 109540,
+        "forks": 0,
+        "starsPerHour": 65.2,
+        "starsDelta": 65,
+        "starsToday": 1237,
+        "velocitySource": "trending-avg",
+        "sparkline": [
+          23,
+          36,
+          51,
+          67,
+          83,
+          100
+        ],
+        "isAiRelated": false
+      },
+      {
+        "rank": 12,
+        "fullName": "21ar/open-ui",
+        "owner": "21ar",
+        "name": "open-ui",
+        "url": "https://github.com/21ar/open-ui",
+        "description": "近期快速增长的开源项目 21ar/open-ui",
+        "language": "Swift",
+        "stars": 2354,
+        "forks": 276,
+        "starsPerHour": 64.1,
+        "starsDelta": 64,
+        "velocitySource": "new-repo-rate",
+        "sparkline": [
+          16,
+          100
+        ],
+        "isAiRelated": false,
+        "createdAt": "2026-12-21T06:15:06Z"
+      },
+      {
+        "rank": 13,
+        "fullName": "openhackai/OpenHack",
+        "owner": "openhackai",
+        "name": "OpenHack",
+        "url": "https://github.com/openhackai/OpenHack",
+        "description": "The #1 Open Source Pentest Harness",
+        "language": "TypeScript",
+        "stars": 4795,
+        "forks": 0,
+        "starsPerHour": 57.4,
+        "starsDelta": 57,
+        "starsToday": 1088,
+        "velocitySource": "trending-avg",
+        "sparkline": [
+          16,
+          100
+        ],
+        "isAiRelated": false
+      },
+      {
+        "rank": 14,
+        "fullName": "NVIDIA/garak",
+        "owner": "NVIDIA",
+        "name": "garak",
+        "url": "https://github.com/NVIDIA/garak",
+        "description": "the LLM vulnerability scanner",
+        "language": "Python",
+        "stars": 12422,
+        "forks": 0,
+        "starsPerHour": 54,
+        "starsDelta": 54,
+        "starsToday": 1024,
+        "velocitySource": "trending-avg",
+        "sparkline": [
+          16,
+          100
+        ],
+        "isAiRelated": true
+      },
+      {
+        "rank": 15,
+        "fullName": "MengTo/Skills",
+        "owner": "MengTo",
+        "name": "Skills",
+        "url": "https://github.com/MengTo/Skills",
+        "description": "Agent skills for designers and builders using Codex, Claude, Cursor, and other AI coding agents. At DesignCode, I teach courses on using AI tools to build apps and games.",
+        "language": "HTML",
+        "stars": 13035,
+        "forks": 0,
+        "starsPerHour": 48.4,
+        "starsDelta": 48,
+        "starsToday": 918,
+        "velocitySource": "trending-avg",
+        "sparkline": [
+          16,
+          100
+        ],
+        "isAiRelated": true
+      },
+      {
+        "rank": 16,
+        "fullName": "HKUDS/Vibe-Trading",
+        "owner": "HKUDS",
+        "name": "Vibe-Trading",
+        "url": "https://github.com/HKUDS/Vibe-Trading",
+        "description": "\"Vibe-Trading: Your Personal Trading Agent\"",
+        "language": "Python",
+        "stars": 42304,
+        "forks": 0,
+        "starsPerHour": 43.7,
+        "starsDelta": 44,
+        "starsToday": 829,
+        "velocitySource": "trending-avg",
+        "sparkline": [
+          16,
+          100
+        ],
+        "isAiRelated": true
+      },
+      {
+        "rank": 17,
+        "fullName": "fastrepl/anarlog",
+        "owner": "fastrepl",
+        "name": "anarlog",
+        "url": "https://github.com/fastrepl/anarlog",
+        "description": "Open-source, local-first AI notepad for private meetings. Bot-free, local SQLite, BYOK & native Rust/GPUI alternative to Granola.",
+        "language": "Rust",
+        "stars": 13118,
+        "forks": 0,
+        "starsPerHour": 42.3,
+        "starsDelta": 42,
+        "starsToday": 803,
+        "velocitySource": "trending-avg",
+        "sparkline": [
+          16,
+          100
+        ],
+        "isAiRelated": true
+      },
+      {
+        "rank": 18,
+        "fullName": "azakhary/humanoit",
+        "owner": "azakhary",
+        "name": "humanoit",
+        "url": "https://github.com/azakhary/humanoit",
+        "description": "Open-source 3D character editor for body and face sculpting, strand-based hair grooming, garment design and animation.",
+        "language": "JavaScript",
+        "stars": 6716,
+        "forks": 972,
+        "starsPerHour": 39.3,
+        "starsDelta": 39,
+        "velocitySource": "new-repo-rate",
+        "sparkline": [
+          16,
+          100
+        ],
+        "isAiRelated": false,
+        "createdAt": "2026-12-15T16:09:30Z"
+      },
+      {
+        "rank": 19,
+        "fullName": "ZhuLinsen/daily_stock_analysis",
+        "owner": "ZhuLinsen",
+        "name": "daily_stock_analysis",
+        "url": "https://github.com/ZhuLinsen/daily_stock_analysis",
+        "description": "LLM 驱动的多市场股票智能分析系统：多源行情、实时新闻、决策看板与自动推送，支持零成本定时运行。 LLM-powered multi-market stock analysis system with multi-source market data, real-time news, decision dashboard, automated notifications, and cost-free scheduled runs.",
+        "language": "Python",
+        "stars": 78536,
+        "forks": 0,
+        "starsPerHour": 37.3,
+        "starsDelta": 37,
+        "starsToday": 708,
+        "velocitySource": "trending-avg",
+        "sparkline": [
+          20,
+          100
+        ],
+        "isAiRelated": true
+      },
+      {
+        "rank": 20,
+        "fullName": "Bndrwe/bob",
+        "owner": "Bndrwe",
+        "name": "bob",
+        "url": "https://github.com/Bndrwe/bob",
+        "description": "A 3D modeling, lighting and rendering engine for AI agents. One 1.16 MB file, no dependencies.",
+        "language": "Python",
+        "stars": 3003,
+        "forks": 264,
+        "starsPerHour": 31.9,
+        "starsDelta": 32,
+        "velocitySource": "new-repo-rate",
+        "sparkline": [
+          16,
+          100
+        ],
+        "isAiRelated": true,
+        "createdAt": "2026-12-18T20:56:48Z"
+      },
+      {
+        "rank": 21,
+        "fullName": "lymvista/DeskDive",
+        "owner": "lymvista",
+        "name": "DeskDive",
+        "url": "https://github.com/lymvista/DeskDive",
+        "description": "Open-source ~10-14 MB Rust alternative to OpenAI Skydive for Linux, Windows & macOS. <6 ms capture, DeepSeek / Gemini Live / Ollama / any model + stdio MCP.",
+        "language": "Rust",
+        "stars": 5313,
+        "forks": 602,
+        "starsPerHour": 30,
+        "starsDelta": 30,
+        "velocitySource": "new-repo-rate",
+        "sparkline": [
+          16,
+          100
+        ],
+        "isAiRelated": true,
+        "createdAt": "2026-12-15T09:45:49Z"
+      },
+      {
+        "rank": 22,
+        "fullName": "deepseek-ai/3FS",
+        "owner": "deepseek-ai",
+        "name": "3FS",
+        "url": "https://github.com/deepseek-ai/3FS",
+        "description": "A high-performance distributed file system designed to address the challenges of AI training and inference workloads.",
+        "language": "C++",
+        "stars": 12050,
+        "forks": 0,
+        "starsPerHour": 29.9,
+        "starsDelta": 30,
+        "starsToday": 568,
+        "velocitySource": "trending-avg",
+        "sparkline": [
+          16,
+          100
+        ],
+        "isAiRelated": true
+      },
+      {
+        "rank": 23,
+        "fullName": "google-research/harness2",
+        "owner": "google-research",
+        "name": "harness2",
+        "url": "https://github.com/google-research/harness2",
+        "description": "GitHub 热门开源仓库 google-research/harness2（今日新增 516 Stars）。",
+        "language": "Python",
+        "stars": 32186,
+        "forks": 0,
+        "starsPerHour": 27.2,
+        "starsDelta": 27,
+        "starsToday": 516,
+        "velocitySource": "trending-avg",
+        "sparkline": [
+          16,
+          100
+        ],
+        "isAiRelated": false
+      },
+      {
+        "rank": 24,
+        "fullName": "whstudio123/ChipCell",
+        "owner": "whstudio123",
+        "name": "ChipCell",
+        "url": "https://github.com/whstudio123/ChipCell",
+        "description": "A single-chip LTE base station on ESP32-S31. One microcontroller authenticates a test SIM and serves a web page to a phone over 4G. Tested on iPhone 16 and vivo S17t in a shielded lab.",
+        "language": "C",
+        "stars": 892,
+        "forks": 179,
+        "starsPerHour": 27.1,
+        "starsDelta": 27,
+        "velocitySource": "new-repo-rate",
+        "sparkline": [
+          16,
+          100
+        ],
+        "isAiRelated": false,
+        "createdAt": "2026-12-21T10:00:52Z"
+      },
+      {
+        "rank": 25,
+        "fullName": "pbakaus/impeccable",
+        "owner": "pbakaus",
+        "name": "impeccable",
+        "url": "https://github.com/pbakaus/impeccable",
+        "description": "The design vocabulary for your coding agent. Steer with polish and bolder, review with critique and audit, catch AI slop before it ships.",
+        "language": "Rust",
+        "stars": 129663,
+        "forks": 0,
+        "starsPerHour": 25.4,
+        "starsDelta": 25,
+        "starsToday": 482,
+        "velocitySource": "trending-avg",
+        "sparkline": [
+          16,
+          100
+        ],
+        "isAiRelated": true
+      },
+      {
+        "rank": 26,
+        "fullName": "khanhduytran0/3uFPSync",
+        "owner": "khanhduytran0",
+        "name": "3uFPSync",
+        "url": "https://github.com/khanhduytran0/3uFPSync",
+        "description": "Standalone script to install 3uTools' FairPlay creds to device, allow permasigning of delisted apps",
+        "language": "Python",
+        "stars": 2033,
+        "forks": 349,
+        "starsPerHour": 25.1,
+        "starsDelta": 25,
+        "velocitySource": "new-repo-rate",
+        "sparkline": [
+          16,
+          100
+        ],
+        "isAiRelated": false,
+        "createdAt": "2026-12-19T10:07:18Z"
+      },
+      {
+        "rank": 27,
+        "fullName": "Sudhendra/pretrain-index",
+        "owner": "Sudhendra",
+        "name": "pretrain-index",
+        "url": "https://github.com/Sudhendra/pretrain-index",
+        "description": "Markdown-first pre-training knowledge base & lite-graph: 354 specs, 1,450 edges, 24 frontier lab fleets, 1,104 live-verified sources, REST/Scalar API & MCP",
+        "language": "TypeScript",
+        "stars": 1727,
+        "forks": 459,
+        "starsPerHour": 24.8,
+        "starsDelta": 25,
+        "velocitySource": "new-repo-rate",
+        "sparkline": [
+          16,
+          100
+        ],
+        "isAiRelated": true,
+        "createdAt": "2026-12-19T21:14:14Z"
+      },
+      {
+        "rank": 28,
+        "fullName": "kalil0321/reverse-api-engineer",
+        "owner": "kalil0321",
+        "name": "reverse-api-engineer",
+        "url": "https://github.com/kalil0321/reverse-api-engineer",
+        "description": "Reverse engineer any website into a typed API client. Works with Claude Code, Codex, Cursor and OpenCode.",
+        "language": "Python",
+        "stars": 7471,
+        "forks": 0,
+        "starsPerHour": 24.1,
+        "starsDelta": 24,
+        "starsToday": 457,
+        "velocitySource": "trending-avg",
+        "sparkline": [
+          16,
+          100
+        ],
+        "isAiRelated": true
+      },
+      {
+        "rank": 29,
+        "fullName": "nextlevelbuilder/ui-ux-pro-max-skill",
+        "owner": "nextlevelbuilder",
+        "name": "ui-ux-pro-max-skill",
+        "url": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill",
+        "description": "An AI skill that provides design intelligence for building professional UI/UX across multiple platforms.",
+        "language": "Python",
+        "stars": 167080,
+        "forks": 0,
+        "starsPerHour": 21.9,
+        "starsDelta": 22,
+        "starsToday": 415,
+        "velocitySource": "trending-avg",
+        "sparkline": [
+          26,
+          34,
+          54,
+          69,
+          88,
+          100
+        ],
+        "isAiRelated": true
+      },
+      {
+        "rank": 30,
+        "fullName": "GuangYiDing/OPPO-Pad-Mini-macOS-Release",
+        "owner": "GuangYiDing",
+        "name": "OPPO-Pad-Mini-macOS-Release",
+        "url": "https://github.com/GuangYiDing/OPPO-Pad-Mini-macOS-Release",
+        "description": "Native macOS 27.3 on OPPO Pad Mini (OPD2515, 8.8-inch 2.5K 144Hz OLED) with iPadOS-grade touch UX, boot images & dual-boot guides",
+        "language": "C++",
+        "stars": 3263,
+        "forks": 490,
+        "starsPerHour": 21.9,
+        "starsDelta": 22,
+        "velocitySource": "new-repo-rate",
+        "sparkline": [
+          16,
+          100
+        ],
+        "isAiRelated": false,
+        "createdAt": "2026-12-16T14:12:21Z"
+      },
+      {
+        "rank": 31,
+        "fullName": "hacksider/Deep-Live-Cam",
+        "owner": "hacksider",
+        "name": "Deep-Live-Cam",
+        "url": "https://github.com/hacksider/Deep-Live-Cam",
+        "description": "real time face swap and one-click video deepfake with only a single image",
+        "language": "Python",
+        "stars": 100519,
+        "forks": 0,
+        "starsPerHour": 21.7,
+        "starsDelta": 22,
+        "starsToday": 412,
+        "velocitySource": "trending-avg",
+        "sparkline": [
+          26,
+          34,
+          54,
+          69,
+          88,
+          100
+        ],
+        "isAiRelated": false
+      },
+      {
+        "rank": 32,
+        "fullName": "julianpatrick73/Anime-AI-Image-Video-Generator",
+        "owner": "julianpatrick73",
+        "name": "Anime-AI-Image-Video-Generator",
+        "url": "https://github.com/julianpatrick73/Anime-AI-Image-Video-Generator",
+        "description": "Anime AI image & video generator: create anime characters, chat with them and get anime-style pictures right in the browser. Not a streaming site. 18+. Try it: https://dchai.in/g/github.com/ss",
+        "language": "Python",
+        "stars": 2232,
+        "forks": 5,
+        "starsPerHour": 18.6,
+        "starsDelta": 19,
+        "velocitySource": "new-repo-rate",
+        "sparkline": [
+          25,
+          100
+        ],
+        "isAiRelated": true,
+        "createdAt": "2026-12-17T18:51:24Z"
+      },
+      {
+        "rank": 33,
+        "fullName": "RitOnchain/opentick",
+        "owner": "RitOnchain",
+        "name": "opentick",
+        "url": "https://github.com/RitOnchain/opentick",
+        "description": "Open-source TradingView alternative in one native binary, written in Anthropic's Rattle. 130 KB UI, ~8 MB RAM, 0 dependencies. No signup, no API keys.",
+        "language": "HTML",
+        "stars": 1340,
+        "forks": 187,
+        "starsPerHour": 18.5,
+        "starsDelta": 19,
+        "velocitySource": "new-repo-rate",
+        "sparkline": [
+          16,
+          100
+        ],
+        "isAiRelated": false,
+        "createdAt": "2026-12-19T18:23:00Z"
+      },
+      {
+        "rank": 34,
+        "fullName": "grapedjuice/ytm-rs",
+        "owner": "grapedjuice",
+        "name": "ytm-rs",
+        "url": "https://github.com/grapedjuice/ytm-rs",
+        "description": "Fast, native YouTube Music desktop app for Windows, macOS and Linux, built in Rust. No Electron, synced karaoke lyrics, 30 themes.",
+        "language": "Rust",
+        "stars": 6051,
+        "forks": 0,
+        "starsPerHour": 18.1,
+        "starsDelta": 18,
+        "starsToday": 344,
+        "velocitySource": "trending-avg",
+        "sparkline": [
+          24,
+          38,
+          54,
+          68,
+          84,
+          100
+        ],
+        "isAiRelated": false
+      },
+      {
+        "rank": 35,
+        "fullName": "mvanhorn/last30days-skill",
+        "owner": "mvanhorn",
+        "name": "last30days-skill",
+        "url": "https://github.com/mvanhorn/last30days-skill",
+        "description": "The #1 agentic social search engine. AI agent skill that researches any topic across Reddit, X, YouTube, TikTok, HN, Polymarket & 15+ sources.",
+        "language": "Python",
+        "stars": 86733,
+        "forks": 0,
+        "starsPerHour": 17.7,
+        "starsDelta": 18,
+        "starsToday": 336,
+        "velocitySource": "trending-avg",
+        "sparkline": [
+          24,
+          38,
+          54,
+          68,
+          84,
+          100
+        ],
+        "isAiRelated": true
+      },
+      {
+        "rank": 36,
+        "fullName": "1jehuang/jcode",
+        "owner": "1jehuang",
+        "name": "jcode",
+        "url": "https://github.com/1jehuang/jcode",
+        "description": "High performance coding agent harness written in Rust, built for heavy multi-agent dev workflows",
+        "language": "Rust",
+        "stars": 23682,
+        "forks": 0,
+        "starsPerHour": 17.7,
+        "starsDelta": 18,
+        "starsToday": 336,
+        "velocitySource": "trending-avg",
+        "sparkline": [
+          16,
+          100
+        ],
+        "isAiRelated": true
+      },
+      {
+        "rank": 37,
+        "fullName": "SirilLM/siri-llm",
+        "owner": "SirilLM",
+        "name": "siri-llm",
+        "url": "https://github.com/SirilLM/siri-llm",
+        "description": "Siri 大模型：把 Siri 的通用问答和画图改成你自己的大模型",
+        "language": "JavaScript",
+        "stars": 2619,
+        "forks": 309,
+        "starsPerHour": 17.6,
+        "starsDelta": 18,
+        "velocitySource": "new-repo-rate",
+        "sparkline": [
+          16,
+          100
+        ],
+        "isAiRelated": true,
+        "createdAt": "2026-12-16T14:01:50Z"
+      },
+      {
+        "rank": 38,
+        "fullName": "emberian/swarmholler",
+        "owner": "emberian",
+        "name": "swarmholler",
+        "url": "https://github.com/emberian/swarmholler",
+        "description": "Search Anna’s Archive and other book and paper catalogs offline. Retrieve individual files via BitTorrent or find open-access PDFs by DOI.",
+        "language": "Python",
+        "stars": 2400,
+        "forks": 268,
+        "starsPerHour": 17,
+        "starsDelta": 17,
+        "velocitySource": "new-repo-rate",
+        "sparkline": [
+          16,
+          100
+        ],
+        "isAiRelated": false,
+        "createdAt": "2026-12-16T21:24:57Z"
+      },
+      {
+        "rank": 39,
+        "fullName": "earendil-works/pi",
+        "owner": "earendil-works",
+        "name": "pi",
+        "url": "https://github.com/earendil-works/pi",
+        "description": "AI agent toolkit: unified LLM API, agent loop, TUI, coding agent CLI",
+        "language": "TypeScript",
+        "stars": 128455,
+        "forks": 0,
+        "starsPerHour": 16.3,
+        "starsDelta": 16,
+        "starsToday": 310,
+        "velocitySource": "trending-avg",
+        "sparkline": [
+          23,
+          36,
+          51,
+          67,
+          83,
+          100
+        ],
+        "isAiRelated": true
+      },
+      {
+        "rank": 40,
+        "fullName": "THU-MAIC/OpenMAIC",
+        "owner": "THU-MAIC",
+        "name": "OpenMAIC",
+        "url": "https://github.com/THU-MAIC/OpenMAIC",
+        "description": "Open Multi-Agent Interactive Classroom — Get an immersive, multi-agent learning experience in just one click",
+        "language": "TypeScript",
+        "stars": 48717,
+        "forks": 0,
+        "starsPerHour": 15.9,
+        "starsDelta": 16,
+        "starsToday": 302,
+        "velocitySource": "trending-avg",
+        "sparkline": [
+          28,
+          46,
+          50,
+          72,
+          88,
+          100
+        ],
+        "isAiRelated": true
+      },
+      {
+        "rank": 41,
+        "fullName": "ardia-browser/ardia",
+        "owner": "ardia-browser",
+        "name": "ardia",
+        "url": "https://github.com/ardia-browser/ardia",
+        "description": "Free, open-source Chromium browser with Arc's sidebar, Dia's polish, uBlock Origin, and a CLI for your own agents. Mac, Windows, Linux, iOS & Android.",
+        "language": "Rust",
+        "stars": 5580,
+        "forks": 0,
+        "starsPerHour": 15.6,
+        "starsDelta": 16,
+        "starsToday": 296,
+        "velocitySource": "trending-avg",
+        "sparkline": [
+          16,
+          100
+        ],
+        "isAiRelated": false
+      },
+      {
+        "rank": 42,
+        "fullName": "LEXUGE/robotic",
+        "owner": "LEXUGE",
+        "name": "robotic",
+        "url": "https://github.com/LEXUGE/robotic",
+        "description": "Block known Anthropic source networks",
+        "language": "Multi",
+        "stars": 855,
+        "forks": 285,
+        "starsPerHour": 15.4,
+        "starsDelta": 15,
+        "velocitySource": "new-repo-rate",
+        "sparkline": [
+          17,
+          100
+        ],
+        "isAiRelated": false,
+        "createdAt": "2026-12-20T11:23:33Z"
+      },
+      {
+        "rank": 43,
+        "fullName": "qybaihe/skyphone",
+        "owner": "qybaihe",
+        "name": "skyphone",
+        "url": "https://github.com/qybaihe/skyphone",
+        "description": "Talk to your Android phone: a single-binary Rust CLI that streams your phone screen to ChatGPT's Skydive realtime computer-use engine over WebRTC and executes voice or text commands in real time.",
+        "language": "Rust",
+        "stars": 759,
+        "forks": 123,
+        "starsPerHour": 15.1,
+        "starsDelta": 15,
+        "velocitySource": "new-repo-rate",
+        "sparkline": [
+          16,
+          100
+        ],
+        "isAiRelated": true,
+        "createdAt": "2026-12-20T16:38:28Z"
+      },
+      {
+        "rank": 44,
+        "fullName": "adhikary97/RingScope",
+        "owner": "adhikary97",
+        "name": "RingScope",
+        "url": "https://github.com/adhikary97/RingScope",
+        "description": "Local-first iOS dashboard for Oura Ring 4 over Bluetooth",
+        "language": "Swift",
+        "stars": 324,
+        "forks": 85,
+        "starsPerHour": 14.8,
+        "starsDelta": 15,
+        "velocitySource": "new-repo-rate",
+        "sparkline": [
+          16,
+          100
+        ],
+        "isAiRelated": false,
+        "createdAt": "2026-12-21T21:01:46Z"
+      },
+      {
+        "rank": 45,
+        "fullName": "stefaniaeth2/uncensored-ai-photo-video-generator",
+        "owner": "stefaniaeth2",
+        "name": "uncensored-ai-photo-video-generator",
+        "url": "https://github.com/stefaniaeth2/uncensored-ai-photo-video-generator",
+        "description": "Best AI For Generating Images And Videos For Free. Realistic results, fast generation, and millions already using it daily here: https://aicompaniondesk.com",
+        "language": "Multi",
+        "stars": 1446,
+        "forks": 2,
+        "starsPerHour": 14.6,
+        "starsDelta": 15,
+        "velocitySource": "new-repo-rate",
+        "sparkline": [
+          100,
+          100
+        ],
+        "isAiRelated": true,
+        "createdAt": "2026-12-18T16:12:00Z"
+      },
+      {
+        "rank": 46,
+        "fullName": "soci-art/3uFPSync-iOS",
+        "owner": "soci-art",
+        "name": "3uFPSync-iOS",
+        "url": "https://github.com/soci-art/3uFPSync-iOS",
+        "description": "移植上游 3uFPSync，支持 aid 原生加密 IPA 与 3uTools c1f2 双通道安装，内置无线配对与回环。 Port of upstream 3uFPSync with aid native encrypted IPA + 3uTools c1f2 dual-channel install, on-device wireless pairing and built-in loopback.",
+        "language": "Swift",
+        "stars": 944,
+        "forks": 114,
+        "starsPerHour": 13.2,
+        "starsDelta": 13,
+        "velocitySource": "new-repo-rate",
+        "sparkline": [
+          16,
+          100
+        ],
+        "isAiRelated": false,
+        "createdAt": "2026-12-19T19:41:53Z"
+      },
+      {
+        "rank": 47,
+        "fullName": "TiElixir/blender-anything",
+        "owner": "TiElixir",
+        "name": "blender-anything",
+        "url": "https://github.com/TiElixir/blender-anything",
+        "description": "Film a place on your phone, get it back in Blender at real size. An agent skill that measures first and labels its guesses.",
+        "language": "Python",
+        "stars": 1955,
+        "forks": 150,
+        "starsPerHour": 13,
+        "starsDelta": 13,
+        "velocitySource": "new-repo-rate",
+        "sparkline": [
+          16,
+          100
+        ],
+        "isAiRelated": true,
+        "createdAt": "2026-12-16T12:56:18Z"
+      },
+      {
+        "rank": 48,
+        "fullName": "51bodila/101-percent-of-astra-6.3",
+        "owner": "51bodila",
+        "name": "101-percent-of-astra-6.3",
+        "url": "https://github.com/51bodila/101-percent-of-astra-6.3",
+        "description": "unlock 101% of GPT-6.3 Astra, set up the way OpenAI's engineers recommend. full AGENTS.md, one install",
+        "language": "PowerShell",
+        "stars": 1536,
+        "forks": 87,
+        "starsPerHour": 12.7,
+        "starsDelta": 13,
+        "velocitySource": "new-repo-rate",
+        "sparkline": [
+          16,
+          100
+        ],
+        "isAiRelated": true,
+        "createdAt": "2026-12-17T17:43:09Z"
+      },
+      {
+        "rank": 49,
+        "fullName": "Destroyerterbarn/PClabs",
+        "owner": "Destroyerterbarn",
+        "name": "PClabs",
+        "url": "https://github.com/Destroyerterbarn/PClabs",
+        "description": "近期快速增长的开源项目 Destroyerterbarn/PClabs",
+        "language": "Perl",
+        "stars": 272,
+        "forks": 0,
+        "starsPerHour": 12.3,
+        "starsDelta": 12,
+        "velocitySource": "new-repo-rate",
+        "sparkline": [
+          100,
+          100
+        ],
+        "isAiRelated": false,
+        "createdAt": "2026-12-21T20:56:34Z"
+      },
+      {
+        "rank": 50,
+        "fullName": "l0ng-ai/openidea",
+        "owner": "l0ng-ai",
+        "name": "openidea",
+        "url": "https://github.com/l0ng-ai/openidea",
+        "description": "The IDE you know, rebuilt in Rust. IntelliJ IDEA–style keymap, tool windows and search-everywhere in a fast native app: editor, code insight, debugger, Git, terminal, database and HTTP clients for 60+ languages.",
+        "language": "TypeScript",
+        "stars": 16385,
+        "forks": 0,
+        "starsPerHour": 12,
+        "starsDelta": 12,
+        "starsToday": 227,
+        "velocitySource": "trending-avg",
+        "sparkline": [
+          27,
+          44,
+          63,
+          71,
+          87,
+          100
+        ],
+        "isAiRelated": true
+      }
+    ]
+  },
+  "dailyViralPick": {
+    "sourceItemId": "youtube_b20162e1107c",
+    "sourceTitle": "【大V发言视频 · Lex Fridman】Threat of Superintelligent AI and the Future of Human Civilization | Lex Fridman 播客对谈 #506",
+    "sourceAuthor": "Lex Fridman",
+    "sourcePlatform": "youtube",
+    "sourceUrl": "https://www.youtube.com/watch?v=69lmLakvDdE",
+    "viralTopicType": "kol-hot-take",
+    "viralScore": 79,
+    "whyItWillGoViral": "具备「一线科技大V犀利言论」高破圈基因（传播潜力 79/100）：自带 YouTube 高互动背书与清晰痛点反差，既适合程序员/职场人收藏，也极易在评论区引发观点碰撞。",
+    "oneSentenceShareHook": "快看这条：Lex Fridman 刚拆解了「Threat of Superintelligent AI an」，看完直接明白这波 AI 趋势该往哪使劲！",
+    "candidateItemIds": [
+      "youtube_b20162e1107c",
+      "bilibili_3a054c16a629",
+      "rss_db01495243dc",
+      "youtube_c0aa64b85a3f",
+      "youtube_8e9ebe5ae89d",
+      "github_465418f55897"
+    ],
+    "xiaohongshu": {
+      "titles": [
+        "🔥 圈内顶级大V刚放出大实话！Threat of Superintelligent AI an，看完直接省走半年弯路",
+        "💥 刚刷爆 YouTube：Lex Fridman 最新重磅分享，普通人怎么抓住这波红利？",
+        "⚠️ 别再按老方法卷了！关于「Threat of Superintelligent AI an」的 3 个真实真相"
+      ],
+      "body": "姐妹/兄弟们，今天刷 YouTube 看到这条直接头皮发麻 👇\n\n📌 发生了什么？\nLex Fridman 刚刚放出一个在圈内疯传的新动态：「Threat of Superintelligent AI and the Future of Human Civilization | Lex Fridman 播客对谈 #506」\n\n🔥 最炸裂的核心看点：\nLex Fridman（顶级 AI 掌门人与科学家深度长访谈）最新视频发言：深度拆解一线 AI 技术演进与行业风向，支持站内直接播放。\n\n💡 为什么这件事和你息息相关？（3 个直接落地场景）\n1️⃣ 构建高精度企业知识库问答与代码库智能检索系统\n2️⃣ 科技自媒体与内容创作者追踪当日破圈热议选题\n3️⃣ 创业者与技术管理者把握 AI 行业竞争格局变化\n\n🧠 我的 3 句大白话总结：\n• 过去大家拼的是信息差和堆时间，但是现在真正的分水岭是“会不会借力新范式”\n• 越早上手验证的人，越容易吃到第一波效率与薪资溢价\n• 建议先点赞收藏，今天抽 10 分钟照着原帖实测一遍！\n\n👇 评论区聊聊：你觉得这个趋势会最快改变哪个岗位？蹲一个神回复！",
+      "slides": [
+        {
+          "page": 1,
+          "heading": "圈内顶级大V刚放出大实话！",
+          "subtext": "Threat of Superintelligent AI an",
+          "visualHint": "高对比杂志大字封面：大号黑体主标题 + 亮色数据角标（如热度/大V认证）"
+        },
+        {
+          "page": 2,
+          "heading": "为什么全网都在转？",
+          "subtext": "Lex Fridman（顶级 AI 掌门人与科学家深度长访谈）最新视频发言：深度拆解一线 AI 技术演进与行业风向，",
+          "visualHint": "原帖关键截图拼贴 + 红框圈出核心金句与 YouTube 爆款互动数据"
+        },
+        {
+          "page": 3,
+          "heading": "普通人最直接的 3 个机会",
+          "subtext": "构建高精度企业知识库问答与代码库智能检索系统；科技自媒体与内容创作者追踪当日破圈热议选题",
+          "visualHint": "三栏极简清单卡片，每条配一个醒目编号与痛点对比"
+        },
+        {
+          "page": 4,
+          "heading": "今天立刻能做的 1 件事",
+          "subtext": "收藏保存原链接，挑一个真实工作场景跑通最小闭环",
+          "visualHint": "极简行动清单 + 底部引导评论区互动提问"
+        }
+      ],
+      "hashtags": [
+        "#AI前沿",
+        "#科技大V观点",
+        "#大模型",
+        "#AIAgent",
+        "#科技热议",
+        "#认知升级",
+        "#人工智能",
+        "#大V发言",
+        "#YouTube"
+      ],
+      "pinnedComment": "原帖出处与完整实操清单已整理好！大家对「Threat of Superintelligent AI an」还有什么疑问，评论区扣【清单】或直接留言交流～"
+    },
+    "douyin": {
+      "title": "圈内顶级大V刚放出大实话！Threat of Superintelligent AI an，看完少走半年弯路 #AI前沿 #科技大V观点 #大模型 #AIAgent",
+      "stopHook": "停一下！别再用去年的老思路看 AI 了——Lex Fridman 刚在 YouTube 扔出一颗炸弹，半天刷爆全网！",
+      "stayGap": "很多人看完第一反应是焦虑，但是最反常识的真相，其实藏在最后那个绝大多数人没注意到的细节里。",
+      "emotionalArc": "跌→升（戳破行业常见误区 → 抛出大V一线真实判断 → 给出普通人实操建议）",
+      "scriptBeats": [
+        {
+          "timeRange": "00:00 - 00:03",
+          "visual": "首帧大号花字居中弹出 + 轻快音效卡点，右上角贴「每日一线情报官」权威标签",
+          "voiceover": "停一下！别再用去年的老思路看 AI 了——Lex Fridman 刚在 YouTube 扔出一颗炸弹，半天刷爆全网！",
+          "beatLogic": "STOP 0.5s 停滑 + 权威捷径（不开场硬广）"
+        },
+        {
+          "timeRange": "00:03 - 00:10",
+          "visual": "快速切入 YouTube 原帖高赞数据截图放大特写，红笔高亮关键句",
+          "voiceover": "很多人看完第一反应是焦虑，但是最反常识的真相，其实藏在最后那个绝大多数人没注意到的细节里。 原帖核心就一句话：Lex Fridman（顶级 AI 掌门人与科学家深度长访谈）最新视频发言：深度拆解一线 AI 技术演进与行业风向，支持站内直接播放。",
+          "beatLogic": "STAY 信息缺口（抛出悬念，答案留到后半段）"
+        },
+        {
+          "timeRange": "00:10 - 00:28",
+          "visual": "左右分屏对比图：左边“传统耗时做法”灰暗，右边“新范式结果”高亮弹出数字",
+          "voiceover": "以前大家总觉得这只是极客圈的自嗨，但是这次完全不一样！你看它真正戳中的场景：第一，构建高精度企业知识库问答与代码库智能检索系统；第二，科技自媒体与内容创作者追踪当日破圈热议选题。",
+          "beatLogic": "FEEL Layer-3 情绪共鸣（但是 — 打破预期制造冲突）"
+        },
+        {
+          "timeRange": "00:28 - 00:42",
+          "visual": "节奏加快，3 张极简要点卡片依次拍入画面，配清脆打字机音效",
+          "voiceover": "因此，真正拉开差距的从来不是谁会背概念，而是谁今天就把这件事跑进自己的工作流。原帖细节和清单我都整理好了，先点个收藏免得划走找不到。",
+          "beatLogic": "FINISH 契诃夫之枪回收（因此 — 因果落地）"
+        },
+        {
+          "timeRange": "00:42 - 00:50",
+          "visual": "回到主画面定格，底部弹出互动投票花字：“A 立刻上手 / B 先观望”",
+          "voiceover": "最后问一句：面对这波变化，你会第一时间切入，还是继续观望？评论区打个 1 或 2，顺手转给你最卷的那个同事看看！",
+          "beatLogic": "SEND 社交货币 + 评论区互动钩子"
+        }
+      ],
+      "hashtags": [
+        "#AI前沿",
+        "#科技大V观点",
+        "#大模型",
+        "#AIAgent",
+        "#科技热议",
+        "#认知升级",
+        "#人工智能",
+        "#大V发言",
+        "#YouTube"
+      ],
+      "pinnedComment": "这波变化你站哪一边？评论区留下你的行业/岗位，我抽 5 位帮你拆解具体落地用法 👇"
+    }
+  },
+  "items": [
+    {
+      "id": "huggingface_ab82d2415ae9",
+      "platform": "huggingface",
+      "sourceName": "Hugging Face Daily Papers",
+      "isDemo": false,
+      "titleZh": "【前沿论文】Hidden Positives: Why Code Retrieval 性能实测 Underestimate Model Quality",
+      "originalTitle": "Hidden Positives: Why Code Retrieval Benchmarks Underestimate Model Quality",
+      "attractiveHook": "前沿研究给出清晰可复现的新思路与基准提升，适合快速跟踪下一代模型方向。",
+      "summaryZh": "【中文精炼】来自 Hugging Face Daily Papers（Upvotes 37 / 讨论 3）。前沿研究给出清晰可复现的新思路与基准提升，适合快速跟踪下一代模型方向。 典型适用于：算法工程师/研究者快速追踪前沿论文架构与实验结论。 原文核心要点：A unified LLM-judged evaluation protocol and a 193M-pair semantically curated dataset enable code retrieval embedding models …",
+      "useCases": [
+        "算法工程师/研究者快速追踪前沿论文架构与实验结论",
+        "每天 5 分钟跟进 AI 领域最新高价值工程实战经验",
+        "作为团队内部分享或技术周报的精选参考素材"
+      ],
+      "keyTakeaways": [
+        "社区热度：Upvotes 37，讨论 3",
+        "A unified LLM-judged evaluation protocol and a 193M-pair semantically curated dataset enable code retrieval embedding mo"
+      ],
+      "url": "https://huggingface.co/papers/2612.33656",
+      "author": {
+        "name": "Maria Ivanova et al.",
+        "handle": "含开源代码"
+      },
+      "media": {
+        "type": "image",
+        "thumbnailUrl": "https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/2612.33656.png"
+      },
+      "metrics": {
+        "primaryLabel": "Upvotes",
+        "primaryValue": 37,
+        "secondaryLabel": "讨论",
+        "secondaryValue": 3
+      },
+      "category": "research-papers",
+      "tags": [
+        "LLM judge",
+        "Paper"
+      ],
+      "aiScore": 9.6,
+      "viralScore": 47,
+      "normalizedHotScore": 91,
+      "publishedAt": "2026-12-19T19:00:00.000Z",
+      "fetchedAt": "2026-12-22T18:58:29.524Z",
+      "isLastHour": false,
+      "language": "en"
+    },
+    {
+      "id": "bilibili_3a054c16a629",
+      "platform": "bilibili",
+      "sourceName": "B站全站综合热门",
+      "isDemo": false,
+      "titleZh": "当灭霸想请一天病假，贾维斯直接给他销户了【AI整活放映厅】",
+      "originalTitle": "当灭霸想请一天病假，贾维斯直接给他销户了【AI整活放映厅】",
+      "attractiveHook": "B站高热科技/知识区视频（1,291,310 播放），直击国内一线 AI 趋势与开发者关注焦点，支持站内嵌播。",
+      "summaryZh": "本来只是想请一天病假，结果贾维斯直接办理了死亡手续，火箭开始继承遗产，奇异大专当场认爹，古一要求死者本人签字。 签字证明你还活着，不签字就按旷课处理。 灭霸：这学校真他妈惜才。",
+      "useCases": [
+        "科技自媒体与内容创作者追踪当日破圈热议选题",
+        "创业者与技术管理者把握 AI 行业竞争格局变化"
+      ],
+      "keyTakeaways": [
+        "社区热度：播放 1,291,310，点赞 125,873",
+        "本来只是想请一天病假，结果贾维斯直接办理了死亡手续，火箭开始继承遗产，奇异大专当场认爹，古一要求死者本人签字。",
+        "签字证明你还活着，不签字就按旷课处理。"
+      ],
+      "url": "https://www.bilibili.com/video/BV1AKSwzDEug",
+      "author": {
+        "name": "头条号1960765322160",
+        "avatarUrl": "https://i1.hdslb.com/bfs/face/b039f1bd8272fad0682c08a84d997324c4a20caf.jpg"
+      },
+      "media": {
+        "type": "video",
+        "thumbnailUrl": "https://i2.hdslb.com/bfs/archive/05bd6686cd4a72634dbf8e7d9d1f26c60e3a5105.jpg",
+        "durationSec": 81,
+        "embedUrl": "https://player.bilibili.com/player.html?bvid=BV1AKSwzDEug&high_quality=1&autoplay=0&danmaku=0",
+        "videoId": "BV1AKSwzDEug",
+        "videoTopic": "ai-trends"
+      },
+      "metrics": {
+        "primaryLabel": "播放",
+        "primaryValue": 1291310,
+        "secondaryLabel": "点赞",
+        "secondaryValue": 125873
+      },
+      "category": "industry-trends",
+      "tags": [
+        "AI趋势",
+        "B站",
+        "搞笑"
+      ],
+      "aiScore": 8.7,
+      "viralScore": 64,
+      "normalizedHotScore": 96,
+      "publishedAt": "2026-12-21T11:31:59.000Z",
+      "fetchedAt": "2026-12-22T18:58:29.524Z",
+      "isLastHour": false,
+      "language": "zh"
+    },
+    {
+      "id": "youtube_b20162e1107c",
+      "platform": "youtube",
+      "sourceName": "YouTube · Lex Fridman",
+      "isDemo": false,
+      "titleZh": "【大V发言视频 · Lex Fridman】Threat of Superintelligent AI and the Future of Human Civilization | Lex Fridman 播客对谈 #506",
+      "originalTitle": "Threat of Superintelligent AI and the Future of Human Civilization | Lex Fridman Podcast #506",
+      "attractiveHook": "Lex Fridman（顶级 AI 掌门人与科学家深度长访谈）最新视频发言：深度拆解一线 AI 技术演进与行业风向，支持站内直接播放。",
+      "summaryZh": "【中文精炼】来自 YouTube · Lex Fridman（观看 1,387,910 / 点赞 11,360）。Lex Fridman（顶级 AI 掌门人与科学家深度长访谈）最新视频发言：深度拆解一线 AI 技术演进与行业风向，支持站内直接播放。 典型适用于：构建高精度企业知识库问答与代码库智能检索系统。 原文核心要点：Daniel Kokotajlo is an AI researcher, executive director of the AI Futures Project, lead author of AI 2027 and co-author of A…",
+      "useCases": [
+        "构建高精度企业知识库问答与代码库智能检索系统",
+        "科技自媒体与内容创作者追踪当日破圈热议选题",
+        "创业者与技术管理者把握 AI 行业竞争格局变化"
+      ],
+      "keyTakeaways": [
+        "社区热度：观看 1,387,910，点赞 11,360",
+        "Daniel Kokotajlo is an AI researcher, executive director of the AI Futures Project, lead author of AI 2027 and co-author",
+        "Thank you for listening ❤ Check out our sponsors: https://lexfridman.com/sponsors/ep506-sb See below for timestamps, tra"
+      ],
+      "url": "https://www.youtube.com/watch?v=69lmLakvDdE",
+      "author": {
+        "name": "Lex Fridman",
+        "handle": "@lexfridman"
+      },
+      "kolMeta": {
+        "kolId": "lexfridman",
+        "name": "Lex Fridman",
+        "region": "global",
+        "role": "顶级 AI 掌门人与科学家深度长访谈",
+        "avatarFallback": "LF",
+        "accentHex": "#171717",
+        "keyQuote": "Daniel Kokotajlo is an AI researcher, executive director of the AI Futures Project, lead author of AI 2027 and co-auth…",
+        "stance": "bullish"
+      },
+      "media": {
+        "type": "video",
+        "thumbnailUrl": "https://i.ytimg.com/vi/69lmLakvDdE/hqdefault.jpg",
+        "embedUrl": "https://www.youtube-nocookie.com/embed/69lmLakvDdE?rel=0",
+        "videoId": "69lmLakvDdE",
+        "videoTopic": "kol-talk"
+      },
+      "metrics": {
+        "primaryLabel": "观看",
+        "primaryValue": 1387910,
+        "secondaryLabel": "点赞",
+        "secondaryValue": 11360
+      },
+      "category": "industry-trends",
+      "tags": [
+        "大V发言",
+        "YouTube",
+        "Lex Fridman"
+      ],
+      "aiScore": 9.3,
+      "viralScore": 79,
+      "normalizedHotScore": 91,
+      "publishedAt": "2026-12-01T20:53:53.000Z",
+      "fetchedAt": "2026-12-22T18:58:29.524Z",
+      "isLastHour": false,
+      "language": "en"
+    },
+    {
+      "id": "huggingface_6deb7d935018",
+      "platform": "huggingface",
+      "sourceName": "Hugging Face Daily Papers",
+      "isDemo": false,
+      "titleZh": "【前沿论文】Keep Moving, Robot",
+      "originalTitle": "Keep Moving, Robot",
+      "attractiveHook": "前沿研究给出清晰可复现的新思路与基准提升，适合快速跟踪下一代模型方向。",
+      "summaryZh": "【中文精炼】来自 Hugging Face Daily Papers（Upvotes 37 / 讨论 2）。前沿研究给出清晰可复现的新思路与基准提升，适合快速跟踪下一代模型方向。 典型适用于：搭建个人或团队自动化 AI Agent 工作流与工具调用链路。 原文核心要点：AsyncRUA is an asynchronous framework for vision-language robot-use agents that uses speculative forecasting, command correct…",
+      "useCases": [
+        "搭建个人或团队自动化 AI Agent 工作流与工具调用链路",
+        "算法工程师/研究者快速追踪前沿论文架构与实验结论"
+      ],
+      "keyTakeaways": [
+        "社区热度：Upvotes 37，讨论 2",
+        "AsyncRUA is an asynchronous framework for vision-language robot-use agents that uses speculative forecasting, command co"
+      ],
+      "url": "https://huggingface.co/papers/2612.35234",
+      "author": {
+        "name": "Shihua Zhang et al.",
+        "handle": "含开源代码"
+      },
+      "media": {
+        "type": "image",
+        "thumbnailUrl": "https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/2612.35234.png"
+      },
+      "metrics": {
+        "primaryLabel": "Upvotes",
+        "primaryValue": 37,
+        "secondaryLabel": "讨论",
+        "secondaryValue": 2
+      },
+      "category": "research-papers",
+      "tags": [
+        "synchronous loop",
+        "Paper"
+      ],
+      "aiScore": 9.6,
+      "viralScore": 46,
+      "normalizedHotScore": 89,
+      "publishedAt": "2026-12-20T19:00:00.000Z",
+      "fetchedAt": "2026-12-22T18:58:29.524Z",
+      "isLastHour": false,
+      "language": "en"
+    },
+    {
+      "id": "github_465418f55897",
+      "platform": "github",
+      "sourceName": "GitHub Trending",
+      "isDemo": false,
+      "titleZh": "【开源飙升】earendil-works/pi — AI 智能体 toolkit: unified LLM API, agent loop, TUI, AI 编程智能体 CLI",
+      "originalTitle": "earendil-works/pi — AI agent toolkit: unified LLM API, agent loop, TUI, coding agent CLI",
+      "attractiveHook": "单日暴涨 +310 Stars（总计 128,454），社区开发者正在密集上手的爆款开源项目。",
+      "summaryZh": "【中文精炼】来自 GitHub Trending（Stars 128,454 / 今日新增 310）。单日暴涨 +310 Stars（总计 128,454），社区开发者正在密集上手的爆款开源项目。 典型适用于：搭建个人或团队自动化 AI Agent 工作流与工具调用链路。 原文核心要点：AI agent toolkit: unified LLM API, agent loop, TUI, coding agent CLI…",
+      "useCases": [
+        "搭建个人或团队自动化 AI Agent 工作流与工具调用链路",
+        "提升 AI 辅助编程代码质量、界面美学与大型仓库重构效率"
+      ],
+      "keyTakeaways": [
+        "社区热度：Stars 128,454，今日新增 310",
+        "AI agent toolkit: unified LLM API, agent loop, TUI, coding agent CLI"
+      ],
+      "url": "https://github.com/earendil-works/pi",
+      "author": {
+        "name": "earendil-works",
+        "handle": "@earendil-works",
+        "avatarUrl": "https://github.com/earendil-works.png?size=80"
+      },
+      "media": {
+        "type": "repo_card",
+        "thumbnailUrl": "https://opengraph.githubassets.com/1/earendil-works/pi"
+      },
+      "metrics": {
+        "primaryLabel": "Stars",
+        "primaryValue": 128454,
+        "secondaryLabel": "今日新增",
+        "secondaryValue": 310
+      },
+      "category": "ai-agents",
+      "tags": [
+        "AI Agent",
+        "AI Coding",
+        "TypeScript",
+        "GitHub Trending"
+      ],
+      "aiScore": 8.5,
+      "viralScore": 49,
+      "normalizedHotScore": 94,
+      "publishedAt": "2026-12-22T18:58:29.524Z",
+      "fetchedAt": "2026-12-22T18:58:29.524Z",
+      "isLastHour": false,
+      "language": "en"
+    },
+    {
+      "id": "huggingface_e0cf7f85fd76",
+      "platform": "huggingface",
+      "sourceName": "Hugging Face Daily Papers",
+      "isDemo": false,
+      "titleZh": "【前沿论文】LLScenes: A Dataset of High-Fidelity 3D Scenes Modeled Agentically from Real-World Scans",
+      "originalTitle": "LLScenes: A Dataset of High-Fidelity 3D Scenes Modeled Agentically from Real-World Scans",
+      "attractiveHook": "前沿研究给出清晰可复现的新思路与基准提升，适合快速跟踪下一代模型方向。",
+      "summaryZh": "【中文精炼】来自 Hugging Face Daily Papers（Upvotes 34 / 讨论 2）。前沿研究给出清晰可复现的新思路与基准提升，适合快速跟踪下一代模型方向。 典型适用于：搭建个人或团队自动化 AI Agent 工作流与工具调用链路。 原文核心要点：We present LLScenes, a collection of editable 3D scenes reconstructed from images of real environments. The models reproduce …",
+      "useCases": [
+        "搭建个人或团队自动化 AI Agent 工作流与工具调用链路",
+        "提升 AI 辅助编程代码质量、界面美学与大型仓库重构效率",
+        "算法工程师/研究者快速追踪前沿论文架构与实验结论"
+      ],
+      "keyTakeaways": [
+        "社区热度：Upvotes 34，讨论 2",
+        "We present LLScenes, a collection of editable 3D scenes reconstructed from images of real environments.",
+        "The models reproduce the captured views and provide a starting point for physical simulation."
+      ],
+      "url": "https://huggingface.co/papers/2612.34577",
+      "author": {
+        "name": "Yuheng Liu et al.",
+        "handle": "含开源代码"
+      },
+      "media": {
+        "type": "image",
+        "thumbnailUrl": "https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/2612.34577.png"
+      },
+      "metrics": {
+        "primaryLabel": "Upvotes",
+        "primaryValue": 34,
+        "secondaryLabel": "讨论",
+        "secondaryValue": 2
+      },
+      "category": "research-papers",
+      "tags": [
+        "AI Agent",
+        "AI Coding",
+        "Python",
+        "Paper"
+      ],
+      "aiScore": 9.6,
+      "viralScore": 42,
+      "normalizedHotScore": 81,
+      "publishedAt": "2026-12-20T19:00:00.000Z",
+      "fetchedAt": "2026-12-22T18:58:29.524Z",
+      "isLastHour": false,
+      "language": "en"
+    },
+    {
+      "id": "hackernews_dd90dd1773f2",
+      "platform": "hackernews",
+      "sourceName": "Hacker News",
+      "isDemo": false,
+      "titleZh": "【硅谷热议】Ask HN: Where did you move to from Claude Code",
+      "originalTitle": "Ask HN: Where did you move to from Claude Code",
+      "attractiveHook": "聚焦自主 Agent 工程化落地与多步任务闭环，直接压缩人工干预与试错成本（HN 热度 1,020 Points）。",
+      "summaryZh": "【中文精炼】来自 Hacker News（Points 1,020 / 评论 441）。聚焦自主 Agent 工程化落地与多步任务闭环，直接压缩人工干预与试错成本（HN 热度 1,020 Points）。 典型适用于：搭建个人或团队自动化 AI Agent 工作流与工具调用链路。 原文核心要点：For the past year I’ve been paying Anthropic for a max subscription, and was very happy with the results. With the recent gua…",
+      "useCases": [
+        "搭建个人或团队自动化 AI Agent 工作流与工具调用链路",
+        "提升 AI 辅助编程代码质量、界面美学与大型仓库重构效率"
+      ],
+      "keyTakeaways": [
+        "社区热度：Points 1,020，评论 441",
+        "For the past year I’ve been paying Anthropic for a max subscription, and was very happy with the results.",
+        "With the recent guardrails changes, I no longer trust the model to write secure code."
+      ],
+      "url": "https://news.ycombinator.com/item?id=51002896",
+      "author": {
+        "name": "fnoef",
+        "handle": "@fnoef"
+      },
+      "media": {
+        "type": "none"
+      },
+      "metrics": {
+        "primaryLabel": "Points",
+        "primaryValue": 1020,
+        "secondaryLabel": "评论",
+        "secondaryValue": 441
+      },
+      "category": "ai-agents",
+      "tags": [
+        "Claude",
+        "AI Agent",
+        "AI Coding",
+        "Hacker News"
+      ],
+      "aiScore": 9.6,
+      "viralScore": 42,
+      "normalizedHotScore": 80,
+      "publishedAt": "2026-12-22T07:21:28.000Z",
+      "fetchedAt": "2026-12-22T18:58:29.524Z",
+      "isLastHour": false,
+      "language": "en"
+    },
+    {
+      "id": "github_1712c115088a",
+      "platform": "github",
+      "sourceName": "GitHub Trending",
+      "isDemo": false,
+      "titleZh": "【开源飙升】alibaba/open-code-review — Secure, fast, efficient, battle-tested at Alibaba's scale. Hybrid 架…",
+      "originalTitle": "alibaba/open-code-review — Secure, fast, efficient, battle-tested at Alibaba's scale. Hybrid architecture code review",
+      "attractiveHook": "单日暴涨 +55 Stars（总计 59,917），社区开发者正在密集上手的爆款开源项目。",
+      "summaryZh": "【中文精炼】来自 GitHub Trending（Stars 59,917 / 今日新增 55）。单日暴涨 +55 Stars（总计 59,917），社区开发者正在密集上手的爆款开源项目。 典型适用于：搭建个人或团队自动化 AI Agent 工作流与工具调用链路。 原文核心要点：Secure, fast, efficient, battle-tested at Alibaba's scale. Hybrid architecture code review tool: deterministic pipelines + LL…",
+      "useCases": [
+        "搭建个人或团队自动化 AI Agent 工作流与工具调用链路",
+        "每天 5 分钟跟进 AI 领域最新高价值工程实战经验",
+        "作为团队内部分享或技术周报的精选参考素材"
+      ],
+      "keyTakeaways": [
+        "社区热度：Stars 59,917，今日新增 55",
+        "Secure, fast, efficient, battle-tested at Alibaba's scale.",
+        "Hybrid architecture code review tool: deterministic pipelines + LLM Agent, precise line-level comments, built-in multi-l"
+      ],
+      "url": "https://github.com/alibaba/open-code-review",
+      "author": {
+        "name": "alibaba",
+        "handle": "@alibaba",
+        "avatarUrl": "https://github.com/alibaba.png?size=80"
+      },
+      "media": {
+        "type": "repo_card",
+        "thumbnailUrl": "https://opengraph.githubassets.com/1/alibaba/open-code-review"
+      },
+      "metrics": {
+        "primaryLabel": "Stars",
+        "primaryValue": 59917,
+        "secondaryLabel": "今日新增",
+        "secondaryValue": 55
+      },
+      "category": "ai-agents",
+      "tags": [
+        "OpenAI",
+        "AI Agent",
+        "Go",
+        "GitHub Trending"
+      ],
+      "aiScore": 9.6,
+      "viralScore": 42,
+      "normalizedHotScore": 80,
+      "publishedAt": "2026-12-22T18:58:29.524Z",
+      "fetchedAt": "2026-12-22T18:58:29.524Z",
+      "isLastHour": false,
+      "language": "en"
+    },
+    {
+      "id": "rss_db01495243dc",
+      "platform": "rss",
+      "sourceName": "OpenAI News",
+      "isDemo": false,
+      "titleZh": "【行业动态】Opening an OpenAI Office in Canada",
+      "originalTitle": "Opening an OpenAI Office in Canada",
+      "attractiveHook": "直击 AI 时代招聘门槛、薪资结构与岗位洗牌真相，拆解高溢价核心能力与职场突围路径（博客 100 精选推荐）。",
+      "summaryZh": "【中文精炼】来自 OpenAI News（精选推荐 100）。直击 AI 时代招聘门槛、薪资结构与岗位洗牌真相，拆解高溢价核心能力与职场突围路径（博客 100 精选推荐）。 典型适用于：准备 AI / 研发岗位跳槽、面试复盘与薪资谈判的职场人。 原文核心要点：OpenAI is opening an office in Toronto and hiring locally. See how Canadian companies use AI to manage inventory and review f…",
+      "useCases": [
+        "准备 AI / 研发岗位跳槽、面试复盘与薪资谈判的职场人",
+        "想调整技术栈方向、避开被自动化替代岗位的开发者"
+      ],
+      "keyTakeaways": [
+        "来源信号：OpenAI News（精选推荐 100）",
+        "OpenAI is opening an office in Toronto and hiring locally.",
+        "See how Canadian companies use AI to manage inventory and review financial documents."
+      ],
+      "url": "https://openai.com/index/opening-an-openai-office-in-canada",
+      "author": {
+        "name": "OpenAI News"
+      },
+      "media": {
+        "type": "none"
+      },
+      "metrics": {
+        "primaryLabel": "精选推荐",
+        "primaryValue": 100
+      },
+      "category": "industry-trends",
+      "tags": [
+        "OpenAI",
+        "OpenAI News"
+      ],
+      "aiScore": 8.5,
+      "viralScore": 56,
+      "normalizedHotScore": 77,
+      "publishedAt": "2026-12-22T00:00:00.000Z",
+      "fetchedAt": "2026-12-22T18:58:29.524Z",
+      "isLastHour": false,
+      "language": "en"
+    },
+    {
+      "id": "hackernews_2a441178f167",
+      "platform": "hackernews",
+      "sourceName": "Hacker News",
+      "isDemo": false,
+      "titleZh": "【硅谷热议】I'm canceling my Anthropic Max subscription",
+      "originalTitle": "I'm canceling my Anthropic Max subscription",
+      "attractiveHook": "引发海内外科技圈密集讨论的高关注热点，折射 AI 行业最新竞争与产品风向（HN 热度 1,208 Points）。",
+      "summaryZh": "【中文精炼】来自 Hacker News（Points 1,208 / 评论 335）。引发海内外科技圈密集讨论的高关注热点，折射 AI 行业最新竞争与产品风向（HN 热度 1,208 Points）。 典型适用于：构建高精度企业知识库问答与代码库智能检索系统。 原文核心要点：In light of Anthropic’s recent restrictions on mathematics, research, biology, and security, I’ve decided I can no longer con…",
+      "useCases": [
+        "构建高精度企业知识库问答与代码库智能检索系统",
+        "科技自媒体与内容创作者追踪当日破圈热议选题",
+        "创业者与技术管理者把握 AI 行业竞争格局变化"
+      ],
+      "keyTakeaways": [
+        "社区热度：Points 1,208，评论 335",
+        "In light of Anthropic’s recent restrictions on mathematics, research, biology, and security, I’ve decided I can no longe"
+      ],
+      "url": "https://news.ycombinator.com/item?id=51002983",
+      "author": {
+        "name": "Can_K",
+        "handle": "@Can_K"
+      },
+      "media": {
+        "type": "none"
+      },
+      "metrics": {
+        "primaryLabel": "Points",
+        "primaryValue": 1208,
+        "secondaryLabel": "评论",
+        "secondaryValue": 335
+      },
+      "category": "industry-trends",
+      "tags": [
+        "Hacker News"
+      ],
+      "aiScore": 7.3,
+      "viralScore": 41,
+      "normalizedHotScore": 79,
+      "publishedAt": "2026-12-22T07:34:38.000Z",
+      "fetchedAt": "2026-12-22T18:58:29.524Z",
+      "isLastHour": false,
+      "language": "en"
+    },
+    {
+      "id": "github_3f5dd2afca95",
+      "platform": "github",
+      "sourceName": "GitHub Trending",
+      "isDemo": false,
+      "titleZh": "【开源飙升】HKUDS/Vibe-Trading — \"Vibe-Trading: Your Personal Trading Agent\"",
+      "originalTitle": "HKUDS/Vibe-Trading — \"Vibe-Trading: Your Personal Trading Agent\"",
+      "attractiveHook": "单日暴涨 +829 Stars（总计 42,303），社区开发者正在密集上手的爆款开源项目。",
+      "summaryZh": "【中文精炼】来自 GitHub Trending（Stars 42,303 / 今日新增 829）。单日暴涨 +829 Stars（总计 42,303），社区开发者正在密集上手的爆款开源项目。 典型适用于：搭建个人或团队自动化 AI Agent 工作流与工具调用链路。 原文核心要点：\"Vibe-Trading: Your Personal Trading Agent\"…",
+      "useCases": [
+        "搭建个人或团队自动化 AI Agent 工作流与工具调用链路",
+        "每天 5 分钟跟进 AI 领域最新高价值工程实战经验",
+        "作为团队内部分享或技术周报的精选参考素材"
+      ],
+      "keyTakeaways": [
+        "社区热度：Stars 42,303，今日新增 829",
+        "\"Vibe-Trading: Your Personal Trading Agent\""
+      ],
+      "url": "https://github.com/HKUDS/Vibe-Trading",
+      "author": {
+        "name": "HKUDS",
+        "handle": "@HKUDS",
+        "avatarUrl": "https://github.com/HKUDS.png?size=80"
+      },
+      "media": {
+        "type": "repo_card",
+        "thumbnailUrl": "https://opengraph.githubassets.com/1/HKUDS/Vibe-Trading"
+      },
+      "metrics": {
+        "primaryLabel": "Stars",
+        "primaryValue": 42303,
+        "secondaryLabel": "今日新增",
+        "secondaryValue": 829
+      },
+      "category": "ai-agents",
+      "tags": [
+        "AI Agent",
+        "Python",
+        "GitHub Trending"
+      ],
+      "aiScore": 7.2,
+      "viralScore": 44,
+      "normalizedHotScore": 74,
+      "publishedAt": "2026-12-22T18:58:29.524Z",
+      "fetchedAt": "2026-12-22T18:58:29.524Z",
+      "isLastHour": false,
+      "language": "en"
+    },
+    {
+      "id": "github_179c3f6dc9ea",
+      "platform": "github",
+      "sourceName": "GitHub Trending",
+      "isDemo": false,
+      "titleZh": "【开源飙升】MengTo/Skills — Agent skills for designers and builders using Codex, Claude, Cursor, and other…",
+      "originalTitle": "MengTo/Skills — Agent skills for designers and builders using Codex, Claude, Cursor, and other AI coding a",
+      "attractiveHook": "单日暴涨 +918 Stars（总计 13,035），社区开发者正在密集上手的爆款开源项目。",
+      "summaryZh": "【中文精炼】来自 GitHub Trending（Stars 13,035 / 今日新增 918）。单日暴涨 +918 Stars（总计 13,035），社区开发者正在密集上手的爆款开源项目。 典型适用于：搭建个人或团队自动化 AI Agent 工作流与工具调用链路。 原文核心要点：Agent skills for designers and builders using Codex, Claude, Cursor, and other AI coding agents. At DesignCode, I teach cours…",
+      "useCases": [
+        "搭建个人或团队自动化 AI Agent 工作流与工具调用链路",
+        "提升 AI 辅助编程代码质量、界面美学与大型仓库重构效率"
+      ],
+      "keyTakeaways": [
+        "社区热度：Stars 13,035，今日新增 918",
+        "Agent skills for designers and builders using Codex, Claude, Cursor, and other AI coding agents.",
+        "At DesignCode, I teach courses on using AI tools to build apps and games."
+      ],
+      "url": "https://github.com/MengTo/Skills",
+      "author": {
+        "name": "MengTo",
+        "handle": "@MengTo",
+        "avatarUrl": "https://github.com/MengTo.png?size=80"
+      },
+      "media": {
+        "type": "repo_card",
+        "thumbnailUrl": "https://opengraph.githubassets.com/1/MengTo/Skills"
+      },
+      "metrics": {
+        "primaryLabel": "Stars",
+        "primaryValue": 13035,
+        "secondaryLabel": "今日新增",
+        "secondaryValue": 918
+      },
+      "category": "ai-agents",
+      "tags": [
+        "Claude",
+        "AI Agent",
+        "AI Coding",
+        "HTML"
+      ],
+      "aiScore": 9.3,
+      "viralScore": 35,
+      "normalizedHotScore": 54,
+      "publishedAt": "2026-12-22T18:58:29.524Z",
+      "fetchedAt": "2026-12-22T18:58:29.524Z",
+      "isLastHour": false,
+      "language": "en"
+    },
+    {
+      "id": "hackernews_2802fce19e67",
+      "platform": "hackernews",
+      "sourceName": "Hacker News",
+      "isDemo": false,
+      "titleZh": "【硅谷热议】Mistral Discovery: Frontier AI in the hands of scientists",
+      "originalTitle": "Mistral Discovery: Frontier AI in the hands of scientists",
+      "attractiveHook": "展示最新大模型推理加速、架构演进或本地低成本部署方案，实操参考价值极高（HN 热度 696 Points）。",
+      "summaryZh": "【中文精炼】来自 Hacker News（Points 696 / 评论 135）。展示最新大模型推理加速、架构演进或本地低成本部署方案，实操参考价值极高（HN 热度 696 Points）。 典型适用于：技术选型决策者对比不同底座模型能力与 API 性价比。 原文核心要点：Hacker News 热议话题（696 分，135 条技术讨论）。…",
+      "useCases": [
+        "技术选型决策者对比不同底座模型能力与 API 性价比",
+        "关注大模型最新能力边界的产品经理与创业者"
+      ],
+      "keyTakeaways": [
+        "社区热度：Points 696，评论 135",
+        "Hacker News 热议话题（696 分，135 条技术讨论）。"
+      ],
+      "url": "https://mistral.ai/news/mistral-discovery/",
+      "author": {
+        "name": "notfried",
+        "handle": "@notfried"
+      },
+      "media": {
+        "type": "none"
+      },
+      "metrics": {
+        "primaryLabel": "Points",
+        "primaryValue": 696,
+        "secondaryLabel": "评论",
+        "secondaryValue": 135
+      },
+      "category": "llm-models",
+      "tags": [
+        "Hacker News"
+      ],
+      "aiScore": 7.4,
+      "viralScore": 35,
+      "normalizedHotScore": 62,
+      "publishedAt": "2026-12-22T15:58:09.000Z",
+      "fetchedAt": "2026-12-22T18:58:29.524Z",
+      "isLastHour": false,
+      "language": "en"
+    },
+    {
+      "id": "github_473bd32ca792",
+      "platform": "github",
+      "sourceName": "GitHub Trending",
+      "isDemo": false,
+      "titleZh": "【开源飙升】google/skills — Agent Skills for Google products and technologies",
+      "originalTitle": "google/skills — Agent Skills for Google products and technologies",
+      "attractiveHook": "单日暴涨 +109 Stars（总计 26,639），社区开发者正在密集上手的爆款开源项目。",
+      "summaryZh": "【中文精炼】来自 GitHub Trending（Stars 26,639 / 今日新增 109）。单日暴涨 +109 Stars（总计 26,639），社区开发者正在密集上手的爆款开源项目。 典型适用于：搭建个人或团队自动化 AI Agent 工作流与工具调用链路。 原文核心要点：Agent Skills for Google products and technologies…",
+      "useCases": [
+        "搭建个人或团队自动化 AI Agent 工作流与工具调用链路",
+        "每天 5 分钟跟进 AI 领域最新高价值工程实战经验",
+        "作为团队内部分享或技术周报的精选参考素材"
+      ],
+      "keyTakeaways": [
+        "社区热度：Stars 26,639，今日新增 109",
+        "Agent Skills for Google products and technologies"
+      ],
+      "url": "https://github.com/google/skills",
+      "author": {
+        "name": "google",
+        "handle": "@google",
+        "avatarUrl": "https://github.com/google.png?size=80"
+      },
+      "media": {
+        "type": "repo_card",
+        "thumbnailUrl": "https://opengraph.githubassets.com/1/google/skills"
+      },
+      "metrics": {
+        "primaryLabel": "Stars",
+        "primaryValue": 26639,
+        "secondaryLabel": "今日新增",
+        "secondaryValue": 109
+      },
+      "category": "ai-agents",
+      "tags": [
+        "AI Agent",
+        "Python",
+        "GitHub Trending"
+      ],
+      "aiScore": 7.1,
+      "viralScore": 35,
+      "normalizedHotScore": 64,
+      "publishedAt": "2026-12-22T18:58:29.524Z",
+      "fetchedAt": "2026-12-22T18:58:29.524Z",
+      "isLastHour": false,
+      "language": "en"
+    },
+    {
+      "id": "huggingface_b4e7ab9113eb",
+      "platform": "huggingface",
+      "sourceName": "Hugging Face Daily Papers",
+      "isDemo": false,
+      "titleZh": "【前沿论文】Spatial Intelligence: Foundations, Architectures, Methodologies, Applications and Challenges",
+      "originalTitle": "Spatial Intelligence: Foundations, Architectures, Methodologies, Applications and Challenges",
+      "attractiveHook": "前沿研究给出清晰可复现的新思路与基准提升，适合快速跟踪下一代模型方向。",
+      "summaryZh": "【中文精炼】来自 Hugging Face Daily Papers（Upvotes 28 / 讨论 1）。前沿研究给出清晰可复现的新思路与基准提升，适合快速跟踪下一代模型方向。 典型适用于：搭建个人或团队自动化 AI Agent 工作流与工具调用链路。 原文核心要点：The pursuit of spatial intelligence, i.e., enabling agents to perceive, represent, reason about, and act within complex envir…",
+      "useCases": [
+        "搭建个人或团队自动化 AI Agent 工作流与工具调用链路",
+        "构建高精度企业知识库问答与代码库智能检索系统",
+        "算法工程师/研究者快速追踪前沿论文架构与实验结论"
+      ],
+      "keyTakeaways": [
+        "社区热度：Upvotes 28，讨论 1",
+        "The pursuit of spatial intelligence, i.e., enabling agents to perceive, represent, reason about, and act within complex ",
+        "From embodied perception to multimodal understanding and interactive world modeling, spatial intelligence spans a broad "
+      ],
+      "url": "https://huggingface.co/papers/2612.31362",
+      "author": {
+        "name": "Shengqiong Wu et al.",
+        "handle": "含开源代码"
+      },
+      "media": {
+        "type": "image",
+        "thumbnailUrl": "https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/2612.31362.png"
+      },
+      "metrics": {
+        "primaryLabel": "Upvotes",
+        "primaryValue": 28,
+        "secondaryLabel": "讨论",
+        "secondaryValue": 1
+      },
+      "category": "research-papers",
+      "tags": [
+        "Multimodal",
+        "Paper"
+      ],
+      "aiScore": 9.3,
+      "viralScore": 35,
+      "normalizedHotScore": 47,
+      "publishedAt": "2026-12-17T19:00:00.000Z",
+      "fetchedAt": "2026-12-22T18:58:29.524Z",
+      "isLastHour": false,
+      "language": "en"
+    },
+    {
+      "id": "youtube_8e9ebe5ae89d",
+      "platform": "youtube",
+      "sourceName": "YouTube · Two Minute Papers",
+      "isDemo": false,
+      "titleZh": "【AI 趋势视频 · Two Minute Papers】The Universe Is Too Small To Solve This Equation",
+      "originalTitle": "The Universe Is Too Small To Solve This Equation",
+      "attractiveHook": "Two Minute Papers（AI 顶会论文与突破性趋势可视化解读）最新视频发言：深度拆解一线 AI 技术演进与行业风向，支持站内直接播放。",
+      "summaryZh": "【中文精炼】来自 YouTube · Two Minute Papers（观看 5,312 / 点赞 414）。Two Minute Papers（AI 顶会论文与突破性趋势可视化解读）最新视频发言：深度拆解一线 AI 技术演进与行业风向，支持站内直接播放。 典型适用于：算法工程师/研究者快速追踪前沿论文架构与实验结论。 原文核心要点：❤️ Check out Lambda here and sign up for their GPU Cloud: https://lambda.com/papers 📝 The paper iis available here: https://…",
+      "useCases": [
+        "算法工程师/研究者快速追踪前沿论文架构与实验结论",
+        "每天 5 分钟跟进 AI 领域最新高价值工程实战经验",
+        "作为团队内部分享或技术周报的精选参考素材"
+      ],
+      "keyTakeaways": [
+        "社区热度：观看 5,312，点赞 414",
+        "❤️ Check out Lambda here and sign up for their GPU Cloud: https://lambda.com/papers 📝 The paper iis available here: htt"
+      ],
+      "url": "https://www.youtube.com/watch?v=DUvM458rSL4",
+      "author": {
+        "name": "Two Minute Papers",
+        "handle": "@twominutepapers"
+      },
+      "kolMeta": {
+        "kolId": "twominutepapers",
+        "name": "Two Minute Papers",
+        "region": "global",
+        "role": "AI 顶会论文与突破性趋势可视化解读",
+        "avatarFallback": "TM",
+        "accentHex": "#8b5cf6",
+        "keyQuote": "❤️ Check out Lambda here and sign up for their GPU Cloud: https://lambda.com/papers 📝 The paper iis available here: h…",
+        "stance": "insight"
+      },
+      "media": {
+        "type": "video",
+        "thumbnailUrl": "https://i.ytimg.com/vi/DUvM458rSL4/hqdefault.jpg",
+        "embedUrl": "https://www.youtube-nocookie.com/embed/DUvM458rSL4?rel=0",
+        "videoId": "DUvM458rSL4",
+        "videoTopic": "ai-trends"
+      },
+      "metrics": {
+        "primaryLabel": "观看",
+        "primaryValue": 5312,
+        "secondaryLabel": "点赞",
+        "secondaryValue": 414
+      },
+      "category": "research-papers",
+      "tags": [
+        "OpenAI",
+        "AI趋势",
+        "YouTube",
+        "Two Minute Papers"
+      ],
+      "aiScore": 9.3,
+      "viralScore": 50,
+      "normalizedHotScore": 46,
+      "publishedAt": "2026-12-22T17:09:08.000Z",
+      "fetchedAt": "2026-12-22T18:58:29.524Z",
+      "isLastHour": false,
+      "language": "en"
+    },
+    {
+      "id": "youtube_c0aa64b85a3f",
+      "platform": "youtube",
+      "sourceName": "YouTube · Dwarkesh Patel",
+      "isDemo": false,
+      "titleZh": "【大V发言视频 · Dwarkesh Patel】Are the big labs about to eat robotics? – Sergey Levine",
+      "originalTitle": "Are the big labs about to eat robotics? – Sergey Levine",
+      "attractiveHook": "Dwarkesh Patel（硅谷最硬核 AI 趋势与模型领袖对谈）最新视频发言：深度拆解一线 AI 技术演进与行业风向，支持站内直接播放。",
+      "summaryZh": "【中文精炼】来自 YouTube · Dwarkesh Patel（观看 6,133 / 点赞 284）。Dwarkesh Patel（硅谷最硬核 AI 趋势与模型领袖对谈）最新视频发言：深度拆解一线 AI 技术演进与行业风向，支持站内直接播放。 典型适用于：科技自媒体与内容创作者追踪当日破圈热议选题。 原文核心要点：Sergey Levine is a co-founder of Physical Intelligence and a professor at UC Berkeley. He did some of the foundational work o…",
+      "useCases": [
+        "科技自媒体与内容创作者追踪当日破圈热议选题",
+        "创业者与技术管理者把握 AI 行业竞争格局变化"
+      ],
+      "keyTakeaways": [
+        "社区热度：观看 6,133，点赞 284",
+        "Sergey Levine is a co-founder of Physical Intelligence and a professor at UC Berkeley.",
+        "He did some of the foundational work on deep reinforcement learning, and is widely regarded as one of the world’s leadin"
+      ],
+      "url": "https://www.youtube.com/watch?v=ZEheHVY89Iw",
+      "author": {
+        "name": "Dwarkesh Patel",
+        "handle": "@dwarkesh"
+      },
+      "kolMeta": {
+        "kolId": "dwarkesh",
+        "name": "Dwarkesh Patel",
+        "region": "global",
+        "role": "硅谷最硬核 AI 趋势与模型领袖对谈",
+        "avatarFallback": "DP",
+        "accentHex": "#7928ca",
+        "keyQuote": "Sergey Levine is a co-founder of Physical Intelligence and a professor at UC Berkeley.",
+        "stance": "technical"
+      },
+      "media": {
+        "type": "video",
+        "thumbnailUrl": "https://i.ytimg.com/vi/ZEheHVY89Iw/hqdefault.jpg",
+        "embedUrl": "https://www.youtube-nocookie.com/embed/ZEheHVY89Iw?rel=0",
+        "videoId": "ZEheHVY89Iw",
+        "videoTopic": "kol-talk"
+      },
+      "metrics": {
+        "primaryLabel": "观看",
+        "primaryValue": 6133,
+        "secondaryLabel": "点赞",
+        "secondaryValue": 284
+      },
+      "category": "industry-trends",
+      "tags": [
+        "大V发言",
+        "YouTube",
+        "Dwarkesh Patel"
+      ],
+      "aiScore": 9,
+      "viralScore": 50,
+      "normalizedHotScore": 47,
+      "publishedAt": "2026-12-22T17:45:41.000Z",
+      "fetchedAt": "2026-12-22T18:58:29.524Z",
+      "isLastHour": false,
+      "language": "en"
+    },
+    {
+      "id": "github_7a51de5c7225",
+      "platform": "github",
+      "sourceName": "GitHub Trending",
+      "isDemo": false,
+      "titleZh": "【开源飙升】kalil0321/reverse-api-engineer — Reverse engineer any website into a typed API client. Works w…",
+      "originalTitle": "kalil0321/reverse-api-engineer — Reverse engineer any website into a typed API client. Works with Claude Code, Codex, Curso",
+      "attractiveHook": "单日暴涨 +457 Stars（总计 7,469），社区开发者正在密集上手的爆款开源项目。",
+      "summaryZh": "【中文精炼】来自 GitHub Trending（Stars 7,469 / 今日新增 457）。单日暴涨 +457 Stars（总计 7,469），社区开发者正在密集上手的爆款开源项目。 典型适用于：提升 AI 辅助编程代码质量、界面美学与大型仓库重构效率。 原文核心要点：Reverse engineer any website into a typed API client. Works with Claude Code, Codex, Cursor and OpenCode.…",
+      "useCases": [
+        "提升 AI 辅助编程代码质量、界面美学与大型仓库重构效率",
+        "每天 5 分钟跟进 AI 领域最新高价值工程实战经验",
+        "作为团队内部分享或技术周报的精选参考素材"
+      ],
+      "keyTakeaways": [
+        "社区热度：Stars 7,469，今日新增 457",
+        "Reverse engineer any website into a typed API client.",
+        "Works with Claude Code, Codex, Cursor and OpenCode."
+      ],
+      "url": "https://github.com/kalil0321/reverse-api-engineer",
+      "author": {
+        "name": "kalil0321",
+        "handle": "@kalil0321",
+        "avatarUrl": "https://github.com/kalil0321.png?size=80"
+      },
+      "media": {
+        "type": "repo_card",
+        "thumbnailUrl": "https://opengraph.githubassets.com/1/kalil0321/reverse-api-engineer"
+      },
+      "metrics": {
+        "primaryLabel": "Stars",
+        "primaryValue": 7469,
+        "secondaryLabel": "今日新增",
+        "secondaryValue": 457
+      },
+      "category": "dev-tools",
+      "tags": [
+        "Claude",
+        "AI Coding",
+        "Python",
+        "GitHub Trending"
+      ],
+      "aiScore": 8.9,
+      "viralScore": 35,
+      "normalizedHotScore": 43,
+      "publishedAt": "2026-12-22T18:58:29.524Z",
+      "fetchedAt": "2026-12-22T18:58:29.524Z",
+      "isLastHour": false,
+      "language": "en"
+    },
+    {
+      "id": "youtube_5083da252ba8",
+      "platform": "youtube",
+      "sourceName": "YouTube · Y Combinator",
+      "isDemo": false,
+      "titleZh": "【大V发言视频 · Y Combinator】Xendit Built A Company Doing $70B In Payments By Starting With Lego",
+      "originalTitle": "Xendit Built A Company Doing $70B In Payments By Starting With Lego",
+      "attractiveHook": "Y Combinator（硅谷 AI 创业趋势、团队组建与招聘标准）最新视频发言：深度拆解一线 AI 技术演进与行业风向，支持站内直接播放。",
+      "summaryZh": "【中文精炼】来自 YouTube · Y Combinator（观看 3,934 / 点赞 40）。Y Combinator（硅谷 AI 创业趋势、团队组建与招聘标准）最新视频发言：深度拆解一线 AI 技术演进与行业风向，支持站内直接播放。 典型适用于：科技自媒体与内容创作者追踪当日破圈热议选题。 原文核心要点：Xendit (S15) works on the payments infrastructure for Southeast Asia, processing about $70 billion across seven countries. At…",
+      "useCases": [
+        "科技自媒体与内容创作者追踪当日破圈热议选题",
+        "创业者与技术管理者把握 AI 行业竞争格局变化"
+      ],
+      "keyTakeaways": [
+        "社区热度：观看 3,934，点赞 40",
+        "Xendit (S15) works on the payments infrastructure for Southeast Asia, processing about $70 billion across seven countrie",
+        "At Startup School Taipei, co-founder and CEO Moses Lo sat down with YC General Partner Ankit Gupta to share how two pivo"
+      ],
+      "url": "https://www.youtube.com/watch?v=EgWnOHcr_XQ",
+      "author": {
+        "name": "Y Combinator",
+        "handle": "@ycombinator"
+      },
+      "kolMeta": {
+        "kolId": "ycombinator",
+        "name": "Y Combinator",
+        "region": "global",
+        "role": "硅谷 AI 创业趋势、团队组建与招聘标准",
+        "avatarFallback": "YC",
+        "accentHex": "#ff6600",
+        "keyQuote": "Xendit (S15) works on the payments infrastructure for Southeast Asia, processing about $70 billion across seven countr…",
+        "stance": "insight"
+      },
+      "media": {
+        "type": "video",
+        "thumbnailUrl": "https://i.ytimg.com/vi/EgWnOHcr_XQ/hqdefault.jpg",
+        "embedUrl": "https://www.youtube-nocookie.com/embed/EgWnOHcr_XQ?rel=0",
+        "videoId": "EgWnOHcr_XQ",
+        "videoTopic": "kol-talk"
+      },
+      "metrics": {
+        "primaryLabel": "观看",
+        "primaryValue": 3934,
+        "secondaryLabel": "点赞",
+        "secondaryValue": 40
+      },
+      "category": "industry-trends",
+      "tags": [
+        "大V发言",
+        "YouTube",
+        "Y Combinator"
+      ],
+      "aiScore": 9.2,
+      "viralScore": 47,
+      "normalizedHotScore": 41,
+      "publishedAt": "2026-12-22T15:00:07.000Z",
+      "fetchedAt": "2026-12-22T18:58:29.524Z",
+      "isLastHour": false,
+      "language": "en"
+    },
+    {
+      "id": "hackernews_788385bdc8d8",
+      "platform": "hackernews",
+      "sourceName": "Hacker News",
+      "isDemo": false,
+      "titleZh": "【硅谷热议】Claude Opus 5.6 requires data retention by default",
+      "originalTitle": "Claude Opus 5.6 requires data retention by default",
+      "attractiveHook": "展示最新大模型推理加速、架构演进或本地低成本部署方案，实操参考价值极高（HN 热度 364 Points）。",
+      "summaryZh": "【中文精炼】来自 Hacker News（Points 364 / 评论 190）。展示最新大模型推理加速、架构演进或本地低成本部署方案，实操参考价值极高（HN 热度 364 Points）。 典型适用于：技术选型决策者对比不同底座模型能力与 API 性价比。 原文核心要点：Hacker News 热议话题（364 分，190 条技术讨论）。…",
+      "useCases": [
+        "技术选型决策者对比不同底座模型能力与 API 性价比",
+        "关注大模型最新能力边界的产品经理与创业者"
+      ],
+      "keyTakeaways": [
+        "社区热度：Points 364，评论 190",
+        "Hacker News 热议话题（364 分，190 条技术讨论）。"
+      ],
+      "url": "https://claude.com/changelog/claude-opus-5-6-data-retention",
+      "author": {
+        "name": "borisjabes",
+        "handle": "@borisjabes"
+      },
+      "media": {
+        "type": "none"
+      },
+      "metrics": {
+        "primaryLabel": "Points",
+        "primaryValue": 364,
+        "secondaryLabel": "评论",
+        "secondaryValue": 190
+      },
+      "category": "llm-models",
+      "tags": [
+        "Claude",
+        "Hacker News"
+      ],
+      "aiScore": 6.9,
+      "viralScore": 35,
+      "normalizedHotScore": 56,
+      "publishedAt": "2026-12-22T17:21:32.000Z",
+      "fetchedAt": "2026-12-22T18:58:29.524Z",
+      "isLastHour": false,
+      "language": "en"
+    },
+    {
+      "id": "youtube_585e644aed5c",
+      "platform": "youtube",
+      "sourceName": "YouTube · Matthew Berman",
+      "isDemo": false,
+      "titleZh": "【AI 趋势视频 · Matthew Berman】We’re Further Into the AI Race Than You Think",
+      "originalTitle": "We’re Further Into the AI Race Than You Think",
+      "attractiveHook": "Matthew Berman（开源大模型、AI Agent 与前沿实测大V）最新视频发言：深度拆解一线 AI 技术演进与行业风向，支持站内直接播放。",
+      "summaryZh": "【中文精炼】来自 YouTube · Matthew Berman（观看 3,338 / 点赞 163）。Matthew Berman（开源大模型、AI Agent 与前沿实测大V）最新视频发言：深度拆解一线 AI 技术演进与行业风向，支持站内直接播放。 典型适用于：科技自媒体与内容创作者追踪当日破圈热议选题。 原文核心要点：Join My Newsletter for Regular AI Updates 👇🏼 https://forwardfuture.com My Links 🔗 👉🏻 X: https://x.com/matthewberman 👉🏻…",
+      "useCases": [
+        "科技自媒体与内容创作者追踪当日破圈热议选题",
+        "创业者与技术管理者把握 AI 行业竞争格局变化"
+      ],
+      "keyTakeaways": [
+        "社区热度：观看 3,338，点赞 163",
+        "Join My Newsletter for Regular AI Updates 👇🏼 https://forwardfuture.com My Links 🔗 👉🏻 X: https://x.com/matthewberman"
+      ],
+      "url": "https://www.youtube.com/watch?v=sMg2W7Zg8Eo",
+      "author": {
+        "name": "Matthew Berman",
+        "handle": "@matthewberman"
+      },
+      "kolMeta": {
+        "kolId": "matthewberman",
+        "name": "Matthew Berman",
+        "region": "global",
+        "role": "开源大模型、AI Agent 与前沿实测大V",
+        "avatarFallback": "MB",
+        "accentHex": "#06b6d4",
+        "keyQuote": "Join My Newsletter for Regular AI Updates 👇🏼 https://forwardfuture.com My Links 🔗 👉🏻 X: https://x.com/matthewberm…",
+        "stance": "bullish"
+      },
+      "media": {
+        "type": "video",
+        "thumbnailUrl": "https://i.ytimg.com/vi/sMg2W7Zg8Eo/hqdefault.jpg",
+        "embedUrl": "https://www.youtube-nocookie.com/embed/sMg2W7Zg8Eo?rel=0",
+        "videoId": "sMg2W7Zg8Eo",
+        "videoTopic": "ai-trends"
+      },
+      "metrics": {
+        "primaryLabel": "观看",
+        "primaryValue": 3338,
+        "secondaryLabel": "点赞",
+        "secondaryValue": 163
+      },
+      "category": "industry-trends",
+      "tags": [
+        "AI趋势",
+        "YouTube",
+        "Matthew Berman"
+      ],
+      "aiScore": 9.1,
+      "viralScore": 47,
+      "normalizedHotScore": 41,
+      "publishedAt": "2026-12-22T16:06:52.000Z",
+      "fetchedAt": "2026-12-22T18:58:29.524Z",
+      "isLastHour": false,
+      "language": "en"
+    },
+    {
+      "id": "youtube_982d79c5f511",
+      "platform": "youtube",
+      "sourceName": "YouTube · Lenny's Podcast",
+      "isDemo": false,
+      "titleZh": "【AI 趋势视频 · Lenny's Podcast】Why AI is creating a boom of new artists | Inside the next creator economy",
+      "originalTitle": "Why AI is creating a boom of new artists | Inside the next creator economy",
+      "attractiveHook": "Lenny's Podcast（硅谷 AI 产品、增长与科技职场招聘风向标）最新视频发言：深度拆解一线 AI 技术演进与行业风向，支持站内直接播放。",
+      "summaryZh": "【中文精炼】来自 YouTube · Lenny's Podcast（观看 3,409 / 点赞 37）。Lenny's Podcast（硅谷 AI 产品、增长与科技职场招聘风向标）最新视频发言：深度拆解一线 AI 技术演进与行业风向，支持站内直接播放。 典型适用于：提升 AI 辅助编程代码质量、界面美学与大型仓库重构效率。 原文核心要点：Suno is one of the fastest-growing consumer businesses of all time and one of the most under-the-radar success stories in AI.…",
+      "useCases": [
+        "提升 AI 辅助编程代码质量、界面美学与大型仓库重构效率",
+        "科技自媒体与内容创作者追踪当日破圈热议选题",
+        "创业者与技术管理者把握 AI 行业竞争格局变化"
+      ],
+      "keyTakeaways": [
+        "社区热度：观看 3,409，点赞 37",
+        "Suno is one of the fastest-growing consumer businesses of all time and one of the most under-the-radar success stories i",
+        "Jack Brody is its chief product officer, leading product, design, growth, and data science."
+      ],
+      "url": "https://www.youtube.com/watch?v=jYb8SDka3aw",
+      "author": {
+        "name": "Lenny's Podcast",
+        "handle": "@lenny"
+      },
+      "kolMeta": {
+        "kolId": "lenny",
+        "name": "Lenny's Podcast",
+        "region": "global",
+        "role": "硅谷 AI 产品、增长与科技职场招聘风向标",
+        "avatarFallback": "LP",
+        "accentHex": "#29bc9b",
+        "keyQuote": "Suno is one of the fastest-growing consumer businesses of all time and one of the most under-the-radar success stories…",
+        "stance": "insight"
+      },
+      "media": {
+        "type": "video",
+        "thumbnailUrl": "https://i.ytimg.com/vi/jYb8SDka3aw/hqdefault.jpg",
+        "embedUrl": "https://www.youtube-nocookie.com/embed/jYb8SDka3aw?rel=0",
+        "videoId": "jYb8SDka3aw",
+        "videoTopic": "ai-trends"
+      },
+      "metrics": {
+        "primaryLabel": "观看",
+        "primaryValue": 3409,
+        "secondaryLabel": "点赞",
+        "secondaryValue": 37
+      },
+      "category": "industry-trends",
+      "tags": [
+        "AI趋势",
+        "YouTube",
+        "Lenny's Podcast"
+      ],
+      "aiScore": 9,
+      "viralScore": 47,
+      "normalizedHotScore": 40,
+      "publishedAt": "2026-12-22T13:30:00.000Z",
+      "fetchedAt": "2026-12-22T18:58:29.524Z",
+      "isLastHour": false,
+      "language": "en"
+    },
+    {
+      "id": "github_fdc907bcc814",
+      "platform": "github",
+      "sourceName": "GitHub Trending",
+      "isDemo": false,
+      "titleZh": "【开源飙升】NVIDIA/NOCA — NVIDIA Open Computer Agent (NOCA): a computer-use agent and CLI for desktop, bro…",
+      "originalTitle": "NVIDIA/NOCA — NVIDIA Open Computer Agent (NOCA): a computer-use agent and CLI for desktop, browser, and ",
+      "attractiveHook": "单日暴涨 +2,494 Stars（总计 8,150），社区开发者正在密集上手的爆款开源项目。",
+      "summaryZh": "【中文精炼】来自 GitHub Trending（Stars 8,150 / 今日新增 2,494）。单日暴涨 +2,494 Stars（总计 8,150），社区开发者正在密集上手的爆款开源项目。 典型适用于：搭建个人或团队自动化 AI Agent 工作流与工具调用链路。 原文核心要点：NVIDIA Open Computer Agent (NOCA): a computer-use agent and CLI for desktop, browser, and terminal workflows on isolated targ…",
+      "useCases": [
+        "搭建个人或团队自动化 AI Agent 工作流与工具调用链路",
+        "每天 5 分钟跟进 AI 领域最新高价值工程实战经验",
+        "作为团队内部分享或技术周报的精选参考素材"
+      ],
+      "keyTakeaways": [
+        "社区热度：Stars 8,150，今日新增 2,494",
+        "NVIDIA Open Computer Agent (NOCA): a computer-use agent and CLI for desktop, browser, and terminal workflows on isolated"
+      ],
+      "url": "https://github.com/NVIDIA/NOCA",
+      "author": {
+        "name": "NVIDIA",
+        "handle": "@NVIDIA",
+        "avatarUrl": "https://github.com/NVIDIA.png?size=80"
+      },
+      "media": {
+        "type": "repo_card",
+        "thumbnailUrl": "https://opengraph.githubassets.com/1/NVIDIA/NOCA"
+      },
+      "metrics": {
+        "primaryLabel": "Stars",
+        "primaryValue": 8150,
+        "secondaryLabel": "今日新增",
+        "secondaryValue": 2494
+      },
+      "category": "ai-agents",
+      "tags": [
+        "AI Agent",
+        "Python",
+        "GitHub Trending"
+      ],
+      "aiScore": 7.2,
+      "viralScore": 35,
+      "normalizedHotScore": 52,
+      "publishedAt": "2026-12-22T18:58:29.524Z",
+      "fetchedAt": "2026-12-22T18:58:29.524Z",
+      "isLastHour": false,
+      "language": "en"
+    },
+    {
+      "id": "github_49a96d5e188d",
+      "platform": "github",
+      "sourceName": "GitHub Trending",
+      "isDemo": false,
+      "titleZh": "【开源飙升】NVIDIA/garak — the LLM vulnerability scanner",
+      "originalTitle": "NVIDIA/garak — the LLM vulnerability scanner",
+      "attractiveHook": "单日暴涨 +1,024 Stars（总计 12,421），社区开发者正在密集上手的爆款开源项目。",
+      "summaryZh": "【中文精炼】来自 GitHub Trending（Stars 12,421 / 今日新增 1,024）。单日暴涨 +1,024 Stars（总计 12,421），社区开发者正在密集上手的爆款开源项目。 典型适用于：快速评估可直接集成到业务中的高星开源组件。 原文核心要点：the LLM vulnerability scanner…",
+      "useCases": [
+        "快速评估可直接集成到业务中的高星开源组件",
+        "独立开发者寻找二次开发灵感与参考架构"
+      ],
+      "keyTakeaways": [
+        "社区热度：Stars 12,421，今日新增 1,024",
+        "the LLM vulnerability scanner"
+      ],
+      "url": "https://github.com/NVIDIA/garak",
+      "author": {
+        "name": "NVIDIA",
+        "handle": "@NVIDIA",
+        "avatarUrl": "https://github.com/NVIDIA.png?size=80"
+      },
+      "media": {
+        "type": "repo_card",
+        "thumbnailUrl": "https://opengraph.githubassets.com/1/NVIDIA/garak"
+      },
+      "metrics": {
+        "primaryLabel": "Stars",
+        "primaryValue": 12421,
+        "secondaryLabel": "今日新增",
+        "secondaryValue": 1024
+      },
+      "category": "open-source",
+      "tags": [
+        "Python",
+        "GitHub Trending"
+      ],
+      "aiScore": 6.9,
+      "viralScore": 35,
+      "normalizedHotScore": 53,
+      "publishedAt": "2026-12-22T18:58:29.524Z",
+      "fetchedAt": "2026-12-22T18:58:29.524Z",
+      "isLastHour": false,
+      "language": "en"
+    },
+    {
+      "id": "github_a65f56903d0f",
+      "platform": "github",
+      "sourceName": "GitHub Trending",
+      "isDemo": false,
+      "titleZh": "【开源飙升】Leonxlnx/cinetic — Cinematic launch films and motion design from code, directed by your AI 编程智…",
+      "originalTitle": "Leonxlnx/cinetic — Cinematic launch films and motion design from code, directed by your coding agent.",
+      "attractiveHook": "单日暴涨 +1,932 Stars（总计 10,216），社区开发者正在密集上手的爆款开源项目。",
+      "summaryZh": "【中文精炼】来自 GitHub Trending（Stars 10,216 / 今日新增 1,932）。单日暴涨 +1,932 Stars（总计 10,216），社区开发者正在密集上手的爆款开源项目。 典型适用于：搭建个人或团队自动化 AI Agent 工作流与工具调用链路。 原文核心要点：Cinematic launch films and motion design from code, directed by your coding agent.…",
+      "useCases": [
+        "搭建个人或团队自动化 AI Agent 工作流与工具调用链路",
+        "提升 AI 辅助编程代码质量、界面美学与大型仓库重构效率"
+      ],
+      "keyTakeaways": [
+        "社区热度：Stars 10,216，今日新增 1,932",
+        "Cinematic launch films and motion design from code, directed by your coding agent."
+      ],
+      "url": "https://github.com/Leonxlnx/cinetic",
+      "author": {
+        "name": "Leonxlnx",
+        "handle": "@Leonxlnx",
+        "avatarUrl": "https://github.com/Leonxlnx.png?size=80"
+      },
+      "media": {
+        "type": "repo_card",
+        "thumbnailUrl": "https://opengraph.githubassets.com/1/Leonxlnx/cinetic"
+      },
+      "metrics": {
+        "primaryLabel": "Stars",
+        "primaryValue": 10216,
+        "secondaryLabel": "今日新增",
+        "secondaryValue": 1932
+      },
+      "category": "ai-agents",
+      "tags": [
+        "AI Agent",
+        "AI Coding",
+        "TypeScript",
+        "GitHub Trending"
+      ],
+      "aiScore": 6.9,
+      "viralScore": 35,
+      "normalizedHotScore": 53,
+      "publishedAt": "2026-12-22T18:58:29.524Z",
+      "fetchedAt": "2026-12-22T18:58:29.524Z",
+      "isLastHour": false,
+      "language": "en"
+    },
+    {
+      "id": "github_44bda3f660bd",
+      "platform": "github",
+      "sourceName": "GitHub Trending",
+      "isDemo": false,
+      "titleZh": "【开源飙升】fastrepl/anarlog — 开源, local-first AI notepad for private meetings. Bot-free, local SQLite, BY…",
+      "originalTitle": "fastrepl/anarlog — Open-source, local-first AI notepad for private meetings. Bot-free, local SQLite, BYOK & n",
+      "attractiveHook": "单日暴涨 +803 Stars（总计 13,118），社区开发者正在密集上手的爆款开源项目。",
+      "summaryZh": "【中文精炼】来自 GitHub Trending（Stars 13,118 / 今日新增 803）。单日暴涨 +803 Stars（总计 13,118），社区开发者正在密集上手的爆款开源项目。 典型适用于：快速评估可直接集成到业务中的高星开源组件。 原文核心要点：Open-source, local-first AI notepad for private meetings. Bot-free, local SQLite, BYOK & native Rust/GPUI alternative to Gran…",
+      "useCases": [
+        "快速评估可直接集成到业务中的高星开源组件",
+        "独立开发者寻找二次开发灵感与参考架构"
+      ],
+      "keyTakeaways": [
+        "社区热度：Stars 13,118，今日新增 803",
+        "Open-source, local-first AI notepad for private meetings.",
+        "Bot-free, local SQLite, BYOK & native Rust/GPUI alternative to Granola."
+      ],
+      "url": "https://github.com/fastrepl/anarlog",
+      "author": {
+        "name": "fastrepl",
+        "handle": "@fastrepl",
+        "avatarUrl": "https://github.com/fastrepl.png?size=80"
+      },
+      "media": {
+        "type": "repo_card",
+        "thumbnailUrl": "https://opengraph.githubassets.com/1/fastrepl/anarlog"
+      },
+      "metrics": {
+        "primaryLabel": "Stars",
+        "primaryValue": 13118,
+        "secondaryLabel": "今日新增",
+        "secondaryValue": 803
+      },
+      "category": "open-source",
+      "tags": [
+        "Rust",
+        "Open Source",
+        "GitHub Trending"
+      ],
+      "aiScore": 6.8,
+      "viralScore": 35,
+      "normalizedHotScore": 53,
+      "publishedAt": "2026-12-22T18:58:29.524Z",
+      "fetchedAt": "2026-12-22T18:58:29.524Z",
+      "isLastHour": false,
+      "language": "en"
+    },
+    {
+      "id": "hackernews_dcc491c0c1f2",
+      "platform": "hackernews",
+      "sourceName": "Hacker News",
+      "isDemo": false,
+      "titleZh": "【硅谷热议】Astra refuses to write code",
+      "originalTitle": "Astra refuses to write code",
+      "attractiveHook": "引发海内外科技圈密集讨论的高关注热点，折射 AI 行业最新竞争与产品风向（HN 热度 330 Points）。",
+      "summaryZh": "【中文精炼】来自 Hacker News（Points 330 / 评论 143）。引发海内外科技圈密集讨论的高关注热点，折射 AI 行业最新竞争与产品风向（HN 热度 330 Points）。 典型适用于：科技自媒体与内容创作者追踪当日破圈热议选题。 原文核心要点：This is my fourth month developing MARK, my SAT solver, with ChatGPT, DS and GIN. Today, I had an idea about approaching the …",
+      "useCases": [
+        "科技自媒体与内容创作者追踪当日破圈热议选题",
+        "创业者与技术管理者把握 AI 行业竞争格局变化"
+      ],
+      "keyTakeaways": [
+        "社区热度：Points 330，评论 143",
+        "This is my fourth month developing MARK, my SAT solver, with ChatGPT, DS and GIN.",
+        "Today, I had an idea about approaching the problem of polynomial time from a different perspective."
+      ],
+      "url": "https://news.ycombinator.com/item?id=51004152",
+      "author": {
+        "name": "8lamaster8",
+        "handle": "@8lamaster8"
+      },
+      "media": {
+        "type": "none"
+      },
+      "metrics": {
+        "primaryLabel": "Points",
+        "primaryValue": 330,
+        "secondaryLabel": "评论",
+        "secondaryValue": 143
+      },
+      "category": "industry-trends",
+      "tags": [
+        "Hacker News"
+      ],
+      "aiScore": 6.9,
+      "viralScore": 35,
+      "normalizedHotScore": 51,
+      "publishedAt": "2026-12-22T09:46:26.000Z",
+      "fetchedAt": "2026-12-22T18:58:29.524Z",
+      "isLastHour": false,
+      "language": "en"
+    },
+    {
+      "id": "huggingface_043f9357bfab",
+      "platform": "huggingface",
+      "sourceName": "Hugging Face Daily Papers",
+      "isDemo": false,
+      "titleZh": "【前沿论文】Intellect-4",
+      "originalTitle": "Intellect-4",
+      "attractiveHook": "前沿研究给出清晰可复现的新思路与基准提升，适合快速跟踪下一代模型方向。",
+      "summaryZh": "【中文精炼】来自 Hugging Face Daily Papers（Upvotes 19 / 讨论 3）。前沿研究给出清晰可复现的新思路与基准提升，适合快速跟踪下一代模型方向。 典型适用于：搭建个人或团队自动化 AI Agent 工作流与工具调用链路。 原文核心要点：How well open-weight models handle long-running agentic work depends on co-designing post-training data, environments, agent …",
+      "useCases": [
+        "搭建个人或团队自动化 AI Agent 工作流与工具调用链路",
+        "提升 AI 辅助编程代码质量、界面美学与大型仓库重构效率",
+        "算法工程师/研究者快速追踪前沿论文架构与实验结论"
+      ],
+      "keyTakeaways": [
+        "社区热度：Upvotes 19，讨论 3",
+        "How well open-weight models handle long-running agentic work depends on co-designing post-training data, environments, a",
+        "We present INTELLECT-4, a 284B-parameter Mixture-of-Experts model post-trained from DeepSeek-V4-Flash-Base on a single u"
+      ],
+      "url": "https://huggingface.co/papers/2612.35428",
+      "author": {
+        "name": "Prime Intellect Team et al.",
+        "handle": "arXiv:2612.35428"
+      },
+      "media": {
+        "type": "image",
+        "thumbnailUrl": "https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/2612.35428.png"
+      },
+      "metrics": {
+        "primaryLabel": "Upvotes",
+        "primaryValue": 19,
+        "secondaryLabel": "讨论",
+        "secondaryValue": 3
+      },
+      "category": "research-papers",
+      "tags": [
+        "DeepSeek",
+        "AI Agent",
+        "Open Source",
+        "Paper"
+      ],
+      "aiScore": 9.1,
+      "viralScore": 35,
+      "normalizedHotScore": 36,
+      "publishedAt": "2026-12-20T19:00:00.000Z",
+      "fetchedAt": "2026-12-22T18:58:29.524Z",
+      "isLastHour": false,
+      "language": "en"
+    },
+    {
+      "id": "bilibili_39391ed4c853",
+      "platform": "bilibili",
+      "sourceName": "B站全站综合热门",
+      "isDemo": false,
+      "titleZh": "日族人和夜族人（续集）【AI全民制作人】",
+      "originalTitle": "日族人和夜族人（续集）【AI全民制作人】",
+      "attractiveHook": "B站高热科技/知识区视频（604,242 播放），直击国内一线 AI 趋势与开发者关注焦点，支持站内嵌播。",
+      "summaryZh": "B站全站综合热门 热门视频（UP主：CZKP，分区：日常）：日族人和夜族人（续集）【AI全民制作人】",
+      "useCases": [
+        "科技自媒体与内容创作者追踪当日破圈热议选题",
+        "创业者与技术管理者把握 AI 行业竞争格局变化"
+      ],
+      "keyTakeaways": [
+        "社区热度：播放 604,242，点赞 79,219",
+        "B站全站综合热门 热门视频（UP主：CZKP，分区：日常）：日族人和夜族人（续集）【AI全民制作人】"
+      ],
+      "url": "https://www.bilibili.com/video/BV1umUoz7EnH",
+      "author": {
+        "name": "CZKP",
+        "avatarUrl": "https://i1.hdslb.com/bfs/face/99377122fbcc21fa7186e1ca60965841e07bbb0a.jpg"
+      },
+      "media": {
+        "type": "video",
+        "thumbnailUrl": "https://i2.hdslb.com/bfs/archive/3b349598ee0789e10e25004b205aecc6be0c80b4.jpg",
+        "durationSec": 186,
+        "embedUrl": "https://player.bilibili.com/player.html?bvid=BV1umUoz7EnH&high_quality=1&autoplay=0&danmaku=0",
+        "videoId": "BV1umUoz7EnH",
+        "videoTopic": "ai-trends"
+      },
+      "metrics": {
+        "primaryLabel": "播放",
+        "primaryValue": 604242,
+        "secondaryLabel": "点赞",
+        "secondaryValue": 79219
+      },
+      "category": "industry-trends",
+      "tags": [
+        "AI趋势",
+        "B站",
+        "日常"
+      ],
+      "aiScore": 7.8,
+      "viralScore": 35,
+      "normalizedHotScore": 36,
+      "publishedAt": "2026-12-21T04:14:40.000Z",
+      "fetchedAt": "2026-12-22T18:58:29.524Z",
+      "isLastHour": false,
+      "language": "zh"
+    },
+    {
+      "id": "github_7a8ad42061d5",
+      "platform": "github",
+      "sourceName": "GitHub Trending",
+      "isDemo": false,
+      "titleZh": "【开源飙升】Jakubantalik/transitions.dev — UI motion agent, a library of 43+ crafted transitions, a skill…",
+      "originalTitle": "Jakubantalik/transitions.dev — UI motion agent, a library of 43+ crafted transitions, a skill that fits your workflow.",
+      "attractiveHook": "单日暴涨 +110 Stars（总计 7,355），社区开发者正在密集上手的爆款开源项目。",
+      "summaryZh": "【中文精炼】来自 GitHub Trending（Stars 7,355 / 今日新增 110）。单日暴涨 +110 Stars（总计 7,355），社区开发者正在密集上手的爆款开源项目。 典型适用于：搭建个人或团队自动化 AI Agent 工作流与工具调用链路。 原文核心要点：UI motion agent, a library of 43+ crafted transitions, a skill that fits your workflow.…",
+      "useCases": [
+        "搭建个人或团队自动化 AI Agent 工作流与工具调用链路",
+        "每天 5 分钟跟进 AI 领域最新高价值工程实战经验",
+        "作为团队内部分享或技术周报的精选参考素材"
+      ],
+      "keyTakeaways": [
+        "社区热度：Stars 7,355，今日新增 110",
+        "UI motion agent, a library of 43+ crafted transitions, a skill that fits your workflow."
+      ],
+      "url": "https://github.com/Jakubantalik/transitions.dev",
+      "author": {
+        "name": "Jakubantalik",
+        "handle": "@Jakubantalik",
+        "avatarUrl": "https://github.com/Jakubantalik.png?size=80"
+      },
+      "media": {
+        "type": "repo_card",
+        "thumbnailUrl": "https://opengraph.githubassets.com/1/Jakubantalik/transitions.dev"
+      },
+      "metrics": {
+        "primaryLabel": "Stars",
+        "primaryValue": 7355,
+        "secondaryLabel": "今日新增",
+        "secondaryValue": 110
+      },
+      "category": "ai-agents",
+      "tags": [
+        "AI Agent",
+        "HTML",
+        "GitHub Trending"
+      ],
+      "aiScore": 7,
+      "viralScore": 35,
+      "normalizedHotScore": 40,
+      "publishedAt": "2026-12-22T18:58:29.524Z",
+      "fetchedAt": "2026-12-22T18:58:29.524Z",
+      "isLastHour": false,
+      "language": "en"
+    },
+    {
+      "id": "github_ba3339b0129f",
+      "platform": "github",
+      "sourceName": "GitHub Trending",
+      "isDemo": false,
+      "titleZh": "【开源飙升】openhackai/OpenHack — The #1 开源 Pentest Harness",
+      "originalTitle": "openhackai/OpenHack — The #1 Open Source Pentest Harness",
+      "attractiveHook": "单日暴涨 +1,088 Stars（总计 4,794），社区开发者正在密集上手的爆款开源项目。",
+      "summaryZh": "【中文精炼】来自 GitHub Trending（Stars 4,794 / 今日新增 1,088）。单日暴涨 +1,088 Stars（总计 4,794），社区开发者正在密集上手的爆款开源项目。 典型适用于：快速评估可直接集成到业务中的高星开源组件。 原文核心要点：The #1 Open Source Pentest Harness…",
+      "useCases": [
+        "快速评估可直接集成到业务中的高星开源组件",
+        "独立开发者寻找二次开发灵感与参考架构"
+      ],
+      "keyTakeaways": [
+        "社区热度：Stars 4,794，今日新增 1,088",
+        "The #1 Open Source Pentest Harness"
+      ],
+      "url": "https://github.com/openhackai/OpenHack",
+      "author": {
+        "name": "openhackai",
+        "handle": "@openhackai",
+        "avatarUrl": "https://github.com/openhackai.png?size=80"
+      },
+      "media": {
+        "type": "repo_card",
+        "thumbnailUrl": "https://opengraph.githubassets.com/1/openhackai/OpenHack"
+      },
+      "metrics": {
+        "primaryLabel": "Stars",
+        "primaryValue": 4794,
+        "secondaryLabel": "今日新增",
+        "secondaryValue": 1088
+      },
+      "category": "open-source",
+      "tags": [
+        "TypeScript",
+        "Open Source",
+        "GitHub Trending"
+      ],
+      "aiScore": 6.6,
+      "viralScore": 35,
+      "normalizedHotScore": 40,
+      "publishedAt": "2026-12-22T18:58:29.524Z",
+      "fetchedAt": "2026-12-22T18:58:29.524Z",
+      "isLastHour": false,
+      "language": "en"
+    }
+  ]
+}

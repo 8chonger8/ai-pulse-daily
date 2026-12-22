@@ -1,0 +1,138 @@
+name: Hourly AI Pulse Update
+
+on:
+  schedule:
+    # 每 1 小时整点自动刷新一次（GitHub Top 100 & 1h 增速 Top 50 + YouTube/B站大V视频 + X + Reddit + HN + HF + RSS）
+    - cron: '0 * * * *'
+  workflow_dispatch:
+    inputs:
+      with_demo_social:
+        description: '是否为未配置 Key 的社媒平台补充示例预览数据'
+        required: false
+        default: 'true'
+        type: choice
+        options:
+          - 'true'
+          - 'false'
+      force_llm:
+        description: '本次刷新是否强制调用 LLM 生成中文摘要与简报（定时模式仅每日 UTC 00:00 调用以节省成本）'
+        required: false
+        default: 'true'
+        type: choice
+        options:
+          - 'true'
+          - 'false'
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: hourly-ai-pulse
+  cancel-in-progress: false
+
+jobs:
+  update-hourly-snapshot:
+    runs-on: ubuntu-latest
+    outputs:
+      changed: ${{ steps.commit.outputs.changed }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Run hourly AI pulse, video radar & GitHub velocity pipeline
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          X_BEARER_TOKEN: ${{ secrets.X_BEARER_TOKEN }}
+          REDDIT_CLIENT_ID: ${{ secrets.REDDIT_CLIENT_ID }}
+          REDDIT_CLIENT_SECRET: ${{ secrets.REDDIT_CLIENT_SECRET }}
+          LLM_API_KEY: ${{ secrets.LLM_API_KEY }}
+          LLM_BASE_URL: ${{ secrets.LLM_BASE_URL }}
+          LLM_MODEL: ${{ secrets.LLM_MODEL }}
+          TAVILY_API_KEY: ${{ secrets.TAVILY_API_KEY }}
+          TIKHUB_API_KEY: ${{ secrets.TIKHUB_API_KEY }}
+          TIKHUB_BASE_URL: ${{ secrets.TIKHUB_BASE_URL }}
+          APIFY_API_TOKEN: ${{ secrets.APIFY_API_TOKEN }}
+          APIFY_X_ACTOR_ID: ${{ secrets.APIFY_X_ACTOR_ID }}
+          APIFY_DOUYIN_ACTOR_ID: ${{ secrets.APIFY_DOUYIN_ACTOR_ID }}
+          APIFY_XHS_ACTOR_ID: ${{ secrets.APIFY_XHS_ACTOR_ID }}
+          RSSHUB_BASE_URL: ${{ secrets.RSSHUB_BASE_URL }}
+          X_RSSHUB_ROUTES: ${{ secrets.X_RSSHUB_ROUTES }}
+          XHS_RSSHUB_ROUTES: ${{ secrets.XHS_RSSHUB_ROUTES }}
+          DOUYIN_RSSHUB_ROUTES: ${{ secrets.DOUYIN_RSSHUB_ROUTES }}
+        run: |
+          UTC_HOUR=$(date -u +'%H')
+          EXTRA_FLAGS=""
+          if [ "${{ github.event.inputs.with_demo_social }}" = "true" ]; then
+            EXTRA_FLAGS="$EXTRA_FLAGS --with-demo-social"
+          fi
+          # Scheduled runs only call LLM at 00:00 UTC (08:00 Beijing) to keep hourly cost near zero
+          if [ "${{ github.event_name }}" = "schedule" ] && [ "$UTC_HOUR" != "00" ]; then
+            EXTRA_FLAGS="$EXTRA_FLAGS --skip-llm"
+          elif [ "${{ github.event.inputs.force_llm }}" = "false" ]; then
+            EXTRA_FLAGS="$EXTRA_FLAGS --skip-llm"
+          fi
+          npx tsx pipeline/run.ts $EXTRA_FLAGS
+
+      - name: Commit and push hourly snapshot + star velocity history
+        id: commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/data/
+          if git diff --staged --quiet; then
+            echo "No snapshot changes to commit."
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          else
+            TS_STR=$(TZ='Asia/Shanghai' date +'%Y-%m-%d %H:00')
+            git commit -m "chore(data): hourly AI pulse update ${TS_STR}"
+            git pull --rebase origin main || true
+            git push
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+
+  build-and-deploy-pages:
+    needs: update-hourly-snapshot
+    if: needs.update-hourly-snapshot.outputs.changed == 'true' || github.event_name == 'workflow_dispatch'
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout latest main with fresh snapshot
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build static site
+        env:
+          VITE_BASE_PATH: './'
+        run: npm run build
+
+      - name: Upload GitHub Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

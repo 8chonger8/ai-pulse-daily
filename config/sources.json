@@ -1,0 +1,97 @@
+{
+  "maxArchiveDays": 90,
+  "dedupLookbackDays": 3,
+  "maxItemsPerPlatform": 16,
+  "maxTotalItems": 88,
+  "aiTopicKeywords": {
+    "highWeight": [
+      "llm", "gpt", "claude", "gemini", "deepseek", "qwen", "llama", "mistral", "anthropic", "openai",
+      "agent", "agentic", "mcp", "model context protocol", "rag", "vlm", "multimodal", "diffusion",
+      "reasoning", "rlhf", "grpo", "fine-tuning", "lora", "vllm", "sglang", "ollama", "transformer",
+      "cursor", "windsurf", "copilot", "claude code", "codex", "devin", "openclaw", "manus",
+      "大模型", "智能体", "开源模型", "多模态", "推理模型", "具身智能", "ai编程", "提示词", "工作流"
+    ],
+    "mediumWeight": [
+      "ai", "machine learning", "neural", "benchmark", "inference", "quantization", "cuda", "gpu",
+      "vector", "embedding", "prompt", "workflow", "automation", "open source", "paper", "arxiv",
+      "token", "context window", "synthetic data", "speech", "tts", "asr", "video generation",
+      "hiring", "salary", "career", "layoff", "startup", "funding", "founder", "interview",
+      "人工智能", "机器学习", "深度学习", "算力", "开源", "算法", "论文", "自动化", "效率工具",
+      "招聘", "年薪", "大厂", "裁员", "职场", "面试", "融资", "创业"
+    ],
+    "noiseBlocklist": [
+      "celebrity", "gossip", "astrology", "horoscope", "weight loss", "lottery",
+      "八卦", "明星", "情感挽回", "星座", "穿搭", "减肥食谱", "带货直播", "算命"
+    ]
+  },
+  "github": {
+    "enabled": true,
+    "searchQueries": [
+      "topic:llm stars:>80",
+      "topic:ai-agent stars:>50",
+      "mcp OR deepseek OR agentic stars:>60"
+    ],
+    "maxItems": 14
+  },
+  "hackernews": {
+    "enabled": true,
+    "topStoriesScan": 90,
+    "minScore": 60,
+    "maxItems": 12
+  },
+  "huggingface": {
+    "enabled": true,
+    "maxItems": 10
+  },
+  "x": {
+    "enabled": true,
+    "officialQuery": "(AI OR LLM OR \"AI Agent\" OR OpenAI OR Claude OR DeepSeek OR Gemini OR Qwen OR MCP) -is:retweet",
+    "queries": [
+      "(\"AI agent\" OR \"LLM\" OR \"MCP\" OR \"open source model\" OR \"DeepSeek\" OR \"Claude\" OR \"Gemini\")",
+      "(\"coding agent\" OR \"reasoning model\" OR \"vLLM\" OR \"Hugging Face\")"
+    ],
+    "maxItems": 20
+  },
+  "reddit": {
+    "enabled": true,
+    "subreddits": [
+      "LocalLLaMA",
+      "MachineLearning",
+      "artificial",
+      "OpenAI",
+      "ClaudeAI",
+      "AI_Agents",
+      "LLMDevs",
+      "singularity"
+    ],
+    "maxItems": 20
+  },
+  "douyin": {
+    "enabled": true,
+    "keywords": ["AI趋势 科技大V发言", "AI招聘 程序员薪资 面试", "AI大模型 Agent 实测"],
+    "maxItems": 10
+  },
+  "xiaohongshu": {
+    "enabled": true,
+    "keywords": ["AI招聘 大厂面试 薪资", "AI趋势 大V观点", "AI Agent 实战 工作流"],
+    "maxItems": 10
+  },
+  "rss": {
+    "enabled": true,
+    "maxItems": 10,
+    "feeds": [
+      {
+        "name": "Hugging Face Blog",
+        "url": "https://huggingface.co/blog/feed.xml"
+      },
+      {
+        "name": "Simon Willison's Weblog",
+        "url": "https://simonwillison.net/atom/everything/"
+      },
+      {
+        "name": "OpenAI News",
+        "url": "https://openai.com/news/rss.xml"
+      }
+    ]
+  }
+}

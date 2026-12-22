@@ -1,0 +1,262 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ==========================================================================
+   Vercel / Geist DESIGN.md Tokens (from VoltAgent/awesome-design-md)
+   Default: Stark White (#ffffff) × Ink (#171717) × Architectural Grid (#ebebeb)
+   Dark Mode: Geist Pure Black (#000000) × Chalk (#ededed) × Hairline (#262626)
+   ========================================================================== */
+:root {
+  color-scheme: light;
+  --bg-canvas: #ffffff;
+  --bg-surface: #ffffff;
+  --bg-subtle: #fafafa;
+  --bg-muted: #f5f5f5;
+  --ink-primary: #171717;
+  --ink-secondary: #4d4d4d;
+  --ink-muted: #737373;
+  --hairline: #ebebeb;
+  --hairline-strong: #c7c7c7;
+  --accent: #0070f3;
+  --accent-deep: #0761d1;
+  --accent-soft: rgba(0, 112, 243, 0.1);
+  --cyan: #29bc9b;
+  --violet: #7928ca;
+  --magenta: #ff0080;
+  --grid-line: rgba(23, 23, 23, 0.06);
+}
+
+html.dark {
+  color-scheme: dark;
+  --bg-canvas: #000000;
+  --bg-surface: #0a0a0a;
+  --bg-subtle: #111111;
+  --bg-muted: #171717;
+  --ink-primary: #ededed;
+  --ink-secondary: #a1a1a1;
+  --ink-muted: #737373;
+  --hairline: #242424;
+  --hairline-strong: #3d3d3d;
+  --accent: #3291ff;
+  --accent-deep: #0070f3;
+  --accent-soft: rgba(50, 145, 255, 0.14);
+  --cyan: #50e3c2;
+  --violet: #a855f7;
+  --magenta: #ff2e93;
+  --grid-line: rgba(255, 255, 255, 0.065);
+}
+
+@layer base {
+  html {
+    background-color: var(--bg-canvas);
+    color: var(--ink-primary);
+    font-family: 'Inter', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif;
+    scroll-behavior: auto;
+  }
+
+  body {
+    background-color: var(--bg-canvas);
+    color: var(--ink-primary);
+    overflow-x: hidden;
+    min-height: 100vh;
+  }
+}
+
+.font-editorial {
+  font-family: 'Inter', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif;
+  letter-spacing: -0.035em;
+}
+
+.font-mono-tech {
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Signature Vercel 40px Swiss Architectural Grid */
+.vercel-grid-bg {
+  background-image:
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+.studio-grain {
+  background-image: radial-gradient(var(--hairline-strong) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+/* Signature Vercel Spectrum Gradient Rail (Develop -> Preview -> Ship) */
+.vercel-spectrum-bar {
+  background: linear-gradient(90deg, #007cf0 0%, #00dfd8 33%, #7928ca 68%, #ff0080 100%);
+}
+
+/* ==========================================================================
+   Animated UI Effects (Grid Beams, Border Beam, Signal Flow, Infinite Marquee)
+   ========================================================================== */
+@keyframes grid-beam-x {
+  0% {
+    transform: translateX(-25%);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.9;
+  }
+  85% {
+    opacity: 0.9;
+  }
+  100% {
+    transform: translateX(125%);
+    opacity: 0;
+  }
+}
+
+@keyframes grid-beam-y {
+  0% {
+    transform: translateY(-25%);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.85;
+  }
+  85% {
+    opacity: 0.85;
+  }
+  100% {
+    transform: translateY(125%);
+    opacity: 0;
+  }
+}
+
+@keyframes signal-flow-dash {
+  0% {
+    stroke-dashoffset: 240;
+  }
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes border-beam-spin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes marquee-scroll {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-grid-beam-x {
+  animation: grid-beam-x 6.5s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+.animate-grid-beam-y {
+  animation: grid-beam-y 7.5s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+.animate-signal-dash {
+  stroke-dasharray: 44 196;
+  animation: signal-flow-dash 2.8s linear infinite;
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 125s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+.marquee-fade-mask {
+  mask-image: linear-gradient(
+    90deg,
+    transparent 0%,
+    #000000 5%,
+    #000000 95%,
+    transparent 100%
+  );
+  -webkit-mask-image: linear-gradient(
+    90deg,
+    transparent 0%,
+    #000000 5%,
+    #000000 95%,
+    transparent 100%
+  );
+}
+
+/* Rotating Border Beam wrapper */
+.border-beam-card {
+  position: relative;
+  overflow: hidden;
+}
+
+.border-beam-card::before {
+  content: '';
+  position: absolute;
+  inset: -120%;
+  background: conic-gradient(
+    from 0deg,
+    transparent 0deg 280deg,
+    #007cf0 305deg,
+    #00dfd8 328deg,
+    #7928ca 346deg,
+    #ff0080 356deg,
+    transparent 360deg
+  );
+  animation: border-beam-spin 4.8s linear infinite;
+  pointer-events: none;
+}
+
+.border-beam-inner {
+  position: relative;
+  z-index: 1;
+  background: var(--bg-surface);
+  height: 100%;
+  width: 100%;
+}
+
+/* Swiper custom styling for Vercel Monochrome Precision */
+.studio-swiper {
+  padding: 18px 8px 46px !important;
+}
+
+.studio-swiper .swiper-pagination-bullet {
+  background: var(--ink-muted);
+  opacity: 0.35;
+  width: 6px;
+  height: 6px;
+  transition: all 0.25s ease;
+}
+
+.studio-swiper .swiper-pagination-bullet-active {
+  background: var(--ink-primary);
+  opacity: 1;
+  width: 24px;
+  border-radius: 999px;
+}
+
+/* Sleek scrollbar */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--hairline-strong);
+  border-radius: 999px;
+}

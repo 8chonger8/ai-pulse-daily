@@ -1,0 +1,133 @@
+{
+  "maxYoutubeItems": 18,
+  "maxBilibiliItems": 12,
+  "youtubeChannels": [
+    {
+      "id": "karpathy",
+      "name": "Andrej Karpathy",
+      "role": "Eureka Labs 创始人 · 前 OpenAI 联合创始人",
+      "region": "global",
+      "channelId": "UCXUPKJO5MZQN11PqgIvyuvQ",
+      "defaultTopic": "kol-talk",
+      "accentHex": "#0070f3"
+    },
+    {
+      "id": "lexfridman",
+      "name": "Lex Fridman",
+      "role": "顶级 AI 掌门人与科学家深度长访谈",
+      "region": "global",
+      "channelId": "UCSHZKyawb77ixDdsGog4iWA",
+      "defaultTopic": "kol-talk",
+      "accentHex": "#171717"
+    },
+    {
+      "id": "dwarkesh",
+      "name": "Dwarkesh Patel",
+      "role": "硅谷最硬核 AI 趋势与模型领袖对谈",
+      "region": "global",
+      "channelId": "UCXl4i9dYBrFOabk0xGmbkRA",
+      "defaultTopic": "ai-trends",
+      "accentHex": "#7928ca"
+    },
+    {
+      "id": "ycombinator",
+      "name": "Y Combinator",
+      "role": "硅谷 AI 创业趋势、团队组建与招聘标准",
+      "region": "global",
+      "channelId": "UCcefcZRL2oaA_uBNeo5UOWg",
+      "defaultTopic": "career-hiring",
+      "accentHex": "#ff6600"
+    },
+    {
+      "id": "lenny",
+      "name": "Lenny's Podcast",
+      "role": "硅谷 AI 产品、增长与科技职场招聘风向标",
+      "region": "global",
+      "channelId": "UC6t1O76G0jYXOAoYCm153dA",
+      "defaultTopic": "career-hiring",
+      "accentHex": "#29bc9b"
+    },
+    {
+      "id": "neetcode",
+      "name": "NeetCode",
+      "role": "程序员面试趋势、AI 编程冲击与职业发展",
+      "region": "global",
+      "channelId": "UC_mYaQAE6-71rjSN6CeCA-g",
+      "defaultTopic": "career-hiring",
+      "accentHex": "#0070f3"
+    },
+    {
+      "id": "aiexplained",
+      "name": "AI Explained",
+      "role": "前沿 AI 趋势追踪与大模型能力深度横评",
+      "region": "global",
+      "channelId": "UCNJ1Ymd5yFuUPtn21xtRbbw",
+      "defaultTopic": "ai-trends",
+      "accentHex": "#ff0080"
+    },
+    {
+      "id": "fireship",
+      "name": "Fireship",
+      "role": "开发者圈顶流 AI 趋势与工程热点短评",
+      "region": "global",
+      "channelId": "UCsBjURrPoezykLs9EqgamOA",
+      "defaultTopic": "ai-trends",
+      "accentHex": "#f5a623"
+    },
+    {
+      "id": "matthewberman",
+      "name": "Matthew Berman",
+      "role": "开源大模型、AI Agent 与前沿实测大V",
+      "region": "global",
+      "channelId": "UCawZsQWqfGSbCI5yjkdVkTA",
+      "defaultTopic": "ai-trends",
+      "accentHex": "#06b6d4"
+    },
+    {
+      "id": "twominutepapers",
+      "name": "Two Minute Papers",
+      "role": "AI 顶会论文与突破性趋势可视化解读",
+      "region": "global",
+      "channelId": "UCbfYPyITQ-7l4upoX8nvctg",
+      "defaultTopic": "ai-trends",
+      "accentHex": "#8b5cf6"
+    },
+    {
+      "id": "openai-yt",
+      "name": "OpenAI 官方频道",
+      "role": "OpenAI 发布会演讲、核心研究员发言与实操演示",
+      "region": "global",
+      "channelId": "UCXZCJLdBC09xxGZ6gcdrc6A",
+      "defaultTopic": "kol-talk",
+      "accentHex": "#171717"
+    },
+    {
+      "id": "anthropic-yt",
+      "name": "Anthropic 官方频道",
+      "role": "Anthropic 研究团队发言、Claude 演进与安全洞察",
+      "region": "global",
+      "channelId": "UCrDwWp7EBBv4NwvScIpBDOA",
+      "defaultTopic": "kol-talk",
+      "accentHex": "#cc785c"
+    },
+    {
+      "id": "deepmind-yt",
+      "name": "Google DeepMind",
+      "role": "DeepMind 科学家访谈、年度 AI 趋势与科学突破",
+      "region": "global",
+      "channelId": "UCP7jMXSY2xbc3KCAE0MHQ-A",
+      "defaultTopic": "kol-talk",
+      "accentHex": "#0070f3"
+    }
+  ],
+  "bilibiliPartitions": [
+    { "rid": 188, "label": "B站科技区热榜" },
+    { "rid": 36, "label": "B站知识区热榜" }
+  ],
+  "bilibiliFilterKeywords": [
+    "ai", "人工智能", "大模型", "llm", "gpt", "claude", "gemini", "deepseek", "qwen", "agent",
+    "智能体", "开源", "算力", "芯片", "机器人", "具身智能", "编程", "程序员", "代码", "算法",
+    "科技", "互联网", "大厂", "招聘", "求职", "裁员", "面试", "薪资", "年薪", "职场", "就业",
+    "趋势", "未来", "创业", "硅谷", "马斯克", "雷军", "英伟达", "openai", "anthropic", "显卡"
+  ]
+}

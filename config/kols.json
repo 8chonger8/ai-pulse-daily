@@ -1,0 +1,214 @@
+{
+  "maxKolItems": 18,
+  "kols": [
+    {
+      "id": "karpathy",
+      "name": "Andrej Karpathy",
+      "nameZh": "Andrej Karpathy",
+      "region": "global",
+      "role": "Eureka Labs 创始人 · 前 OpenAI 联合创始人",
+      "focus": ["LLM", "AI Agent", "AI Coding"],
+      "avatarFallback": "AK",
+      "accentHex": "#38BDF8",
+      "channels": {
+        "xHandle": "karpathy",
+        "github": "karpathy",
+        "rssUrl": "https://karpathy.bearblog.dev/feed/",
+        "searchKeywords": ["Andrej Karpathy LLM OR agent OR coding"]
+      }
+    },
+    {
+      "id": "simonw",
+      "name": "Simon Willison",
+      "nameZh": "Simon Willison",
+      "region": "global",
+      "role": "Datasette 作者 · AI 工程化实战领军博主",
+      "focus": ["AI Coding", "LLM Tools", "MCP"],
+      "avatarFallback": "SW",
+      "accentHex": "#34D399",
+      "channels": {
+        "xHandle": "simonw",
+        "github": "simonw",
+        "rssUrl": "https://simonwillison.net/atom/everything/",
+        "searchKeywords": ["Simon Willison LLM OR agent"]
+      }
+    },
+    {
+      "id": "sama",
+      "name": "Sam Altman",
+      "nameZh": "Sam Altman",
+      "region": "global",
+      "role": "OpenAI CEO · 通用人工智能行业风向标",
+      "focus": ["OpenAI", "Reasoning", "AGI"],
+      "avatarFallback": "SA",
+      "accentHex": "#A78BFA",
+      "channels": {
+        "xHandle": "sama",
+        "rssUrl": "https://blog.samaltman.com/posts.atom",
+        "searchKeywords": ["Sam Altman OpenAI announcement OR model"]
+      }
+    },
+    {
+      "id": "drjimfan",
+      "name": "Jim Fan",
+      "nameZh": "范麟熙 (Jim Fan)",
+      "region": "global",
+      "role": "NVIDIA 高级研究总监 · 具身智能与 Agent 权威",
+      "focus": ["Embodied AI", "AI Agent", "Robotics"],
+      "avatarFallback": "JF",
+      "accentHex": "#22C55E",
+      "channels": {
+        "xHandle": "DrJimFan",
+        "searchKeywords": ["Jim Fan NVIDIA agent OR robotics OR LLM"]
+      }
+    },
+    {
+      "id": "raschka",
+      "name": "Sebastian Raschka",
+      "nameZh": "Sebastian Raschka",
+      "region": "global",
+      "role": "《Build a Large Language Model》作者 · Ahead of AI",
+      "focus": ["LLM Architecture", "Reasoning", "Open Source"],
+      "avatarFallback": "SR",
+      "accentHex": "#F59E0B",
+      "channels": {
+        "xHandle": "rasbt",
+        "github": "rasbt",
+        "rssUrl": "https://magazine.sebastianraschka.com/feed",
+        "searchKeywords": ["Sebastian Raschka LLM architecture OR reasoning"]
+      }
+    },
+    {
+      "id": "swyx",
+      "name": "swyx",
+      "nameZh": "swyx (Shawn Wang)",
+      "region": "global",
+      "role": "Latent Space 主理人 · AI Engineer 社区发起人",
+      "focus": ["AI Engineer", "AI Agent", "Dev Tools"],
+      "avatarFallback": "SX",
+      "accentHex": "#FB7185",
+      "channels": {
+        "xHandle": "swyx",
+        "rssUrl": "https://www.latent.space/feed",
+        "searchKeywords": ["swyx Latent Space AI Engineer"]
+      }
+    },
+    {
+      "id": "ylecun",
+      "name": "Yann LeCun",
+      "nameZh": "杨立昆 (Yann LeCun)",
+      "region": "global",
+      "role": "图灵奖得主 · 世界模型与开源 AI 倡导者",
+      "focus": ["World Models", "Open Source", "Research"],
+      "avatarFallback": "YL",
+      "accentHex": "#60A5FA",
+      "channels": {
+        "xHandle": "ylecun",
+        "searchKeywords": ["Yann LeCun world model OR AI open source"]
+      }
+    },
+    {
+      "id": "baoyu",
+      "name": "宝玉",
+      "nameZh": "宝玉 (@dotey)",
+      "region": "china",
+      "role": "中文 AI 工程化与提示词实战头部博主",
+      "focus": ["AI Coding", "Prompt", "AI Agent"],
+      "avatarFallback": "宝",
+      "accentHex": "#FF4D2E",
+      "channels": {
+        "xHandle": "dotey",
+        "rssUrl": "https://baoyu.io/feed.xml",
+        "searchKeywords": ["宝玉 dotey AI Agent OR Claude OR 提示词"]
+      }
+    },
+    {
+      "id": "ruanyf",
+      "name": "阮一峰",
+      "nameZh": "阮一峰",
+      "region": "china",
+      "role": "知名技术作家 ·《科技爱好者周刊》主理人",
+      "focus": ["Open Source", "Dev Tools", "Tech Trends"],
+      "avatarFallback": "阮",
+      "accentHex": "#F97316",
+      "channels": {
+        "github": "ruanyf",
+        "rssUrl": "https://www.ruanyifeng.com/blog/atom.xml",
+        "searchKeywords": ["阮一峰 科技爱好者周刊 AI"]
+      }
+    },
+    {
+      "id": "guizang",
+      "name": "歸藏",
+      "nameZh": "歸藏 (@op7418)",
+      "region": "china",
+      "role": "AI 产品设计与多模态创作头部科技大V",
+      "focus": ["Multimodal", "AI Product", "Design"],
+      "avatarFallback": "歸",
+      "accentHex": "#EC4899",
+      "channels": {
+        "xHandle": "op7418",
+        "xiaohongshuKeyword": "歸藏 AI",
+        "searchKeywords": ["歸藏 op7418 AI 多模态 OR Agent"]
+      }
+    },
+    {
+      "id": "linjunyang",
+      "name": "林俊旸",
+      "nameZh": "林俊旸 (Qwen 技术负责人)",
+      "region": "china",
+      "role": "通义千问 Qwen 开源大模型核心掌舵人",
+      "focus": ["Qwen", "Open Source", "Multimodal"],
+      "avatarFallback": "林",
+      "accentHex": "#8B7FFF",
+      "channels": {
+        "xHandle": "JustinLin610",
+        "searchKeywords": ["林俊旸 JustinLin610 Qwen 开源大模型"]
+      }
+    },
+    {
+      "id": "kazike",
+      "name": "数字生命卡兹克",
+      "nameZh": "数字生命卡兹克",
+      "region": "china",
+      "role": "中文 AI 一线深度评测与行业观察头部创作者",
+      "focus": ["AI Models", "Video AI", "Industry"],
+      "avatarFallback": "卡",
+      "accentHex": "#00E5D1",
+      "channels": {
+        "douyinKeyword": "数字生命卡兹克 AI",
+        "xiaohongshuKeyword": "数字生命卡兹克",
+        "searchKeywords": ["数字生命卡兹克 AI 大模型 评测"]
+      }
+    },
+    {
+      "id": "lijigang",
+      "name": "李继刚",
+      "nameZh": "李继刚",
+      "region": "china",
+      "role": "中文 Prompt Engineering 与 AI 认知方法论代表",
+      "focus": ["Prompt", "AI Agent", "Thinking"],
+      "avatarFallback": "李",
+      "accentHex": "#F5B82E",
+      "channels": {
+        "xHandle": "lijigang_com",
+        "xiaohongshuKeyword": "李继刚 提示词",
+        "searchKeywords": ["李继刚 AI 提示词 OR Agent"]
+      }
+    },
+    {
+      "id": "xiaohu",
+      "name": "小互",
+      "nameZh": "小互 (@imxiaohu)",
+      "region": "china",
+      "role": "海外 AI 开源工具与每日新品速递头部大V",
+      "focus": ["Open Source", "AI Tools", "Workflow"],
+      "avatarFallback": "互",
+      "accentHex": "#06B6D4",
+      "channels": {
+        "xHandle": "imxiaohu",
+        "searchKeywords": ["小互 imxiaohu AI 开源工具"]
+      }
+    }
+  ]
+}

@@ -258,6 +258,7 @@ export default function App() {
         ) : activePage === 'personal' ? (
           <main className="bg-[var(--bg-subtle)]/45 min-h-[calc(100vh-3.75rem)]">
             <PersonalWorkspacePage
+              today={dailyTodos.today}
               activeDate={dailyTodos.activeDate}
               isToday={dailyTodos.isToday}
               todos={dailyTodos.todos}
@@ -265,6 +266,12 @@ export default function App() {
               todayTotalCount={dailyTodos.todayTotalCount}
               yesterdayUnfinishedCount={dailyTodos.yesterdayUnfinishedCount}
               recent7Days={dailyTodos.recent7Days}
+              allHistoryDays={dailyTodos.allHistoryDays}
+              totalHistoricalTodos={dailyTodos.totalHistoricalTodos}
+              recoveredFromBackup={dailyTodos.recoveredFromBackup}
+              cloudConfig={dailyTodos.cloudConfig}
+              cloudState={dailyTodos.cloudState}
+              cloudMessage={dailyTodos.cloudMessage}
               bookmarks={savedBookmarkList}
               focusMode={focusMode}
               onSelectTodoDate={dailyTodos.setActiveDate}
@@ -277,6 +284,9 @@ export default function App() {
               onRemoveTodo={dailyTodos.removeTodo}
               onClearCompleted={dailyTodos.clearCompleted}
               onCarryOverYesterday={dailyTodos.carryOverYesterday}
+              onExportTodosJson={dailyTodos.exportTodosJson}
+              onImportTodosJson={dailyTodos.importTodosJson}
+              onConnectAndSyncCloud={dailyTodos.connectAndSyncCloud}
               onRemoveBookmarkById={removeBookmark}
               onExportBookmarks={handleExportBookmarks}
               onBackToRadar={() => handleSwitchPage('radar')}

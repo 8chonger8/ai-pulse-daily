@@ -12,18 +12,20 @@ import {
   RotateCcw,
   Trash2,
 } from 'lucide-react';
-import type { TodoItem, TodoPriority } from '@/hooks/useDailyTodos';
+import type { TodoHistoryDay, TodoItem, TodoPriority } from '@/hooks/useDailyTodos';
 
 interface DailyTodoPanelProps {
   activeDate: string;
   isToday: boolean;
   todos: TodoItem[];
   yesterdayUnfinishedCount: number;
+  allHistoryDays?: TodoHistoryDay[];
   focusMode: boolean;
+  onSelectDate?: (date: string) => void;
   onGoPrevDay: () => void;
   onGoNextDay: () => void;
   onGoToday: () => void;
-  onAddTodo: (text: string, priority: TodoPriority) => void;
+  onAddTodo: (text: string, priority: TodoPriority, targetDate?: string) => void;
   onToggleTodo: (id: string) => void;
   onUpdateTodoText: (id: string, nextText: string) => void;
   onRemoveTodo: (id: string) => void;
@@ -59,7 +61,9 @@ export function DailyTodoPanel({
   isToday,
   todos,
   yesterdayUnfinishedCount,
+  allHistoryDays = [],
   focusMode,
+  onSelectDate,
   onGoPrevDay,
   onGoNextDay,
   onGoToday,
@@ -318,8 +322,28 @@ export function DailyTodoPanel({
                     : '暂无已完成的任务'}
               </p>
               <p className="mt-1 text-xs text-[var(--ink-muted)]">
-                在上方输入你的计划并按回车添加，任务自动保存在本机浏览器中不会丢失
+                在上方输入你的计划并按回车添加，任务自动双写至浏览器 localStorage + IndexedDB，开启上方「私人云端同步」后换设备也永不丢失
               </p>
+              {todos.length === 0 && allHistoryDays.length > 0 && onSelectDate && (
+                <div className="mt-4 flex flex-wrap items-center justify-center gap-1.5">
+                  <span className="font-mono-tech text-[11px] text-[var(--ink-muted)]">
+                    其他有记录的日期：
+                  </span>
+                  {allHistoryDays
+                    .filter((d) => d.date !== activeDate)
+                    .slice(0, 5)
+                    .map((d) => (
+                      <button
+                        key={d.date}
+                        type="button"
+                        onClick={() => onSelectDate(d.date)}
+                        className="font-mono-tech rounded-full border border-[#0070f3]/35 bg-[#0070f3]/8 px-2.5 py-1 text-[11px] font-medium text-[#0070f3] hover:bg-[#0070f3]/15 cursor-pointer"
+                      >
+                        {d.date} ({d.completed}/{d.total})
+                      </button>
+                    ))}
+                </div>
+              )}
             </div>
           ) : (
             <ul className="divide-y divide-[var(--hairline)] rounded-xl border border-[var(--hairline)] overflow-hidden">

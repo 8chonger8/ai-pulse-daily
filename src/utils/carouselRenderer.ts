@@ -1,49 +1,89 @@
 import { PLATFORM_META, type FeedItem, type ViralRemix } from '@shared/schema';
 import { getViralTopicLabel } from '@shared/viral-remix';
 
-export type CoverThemeId = 'swiss-bw' | 'xhs-red' | 'editorial-cream';
+export type CoverThemeId = 'xhs-memo' | 'xhs-magazine' | 'douyin-impact' | 'xhs-bold';
 
 export interface CoverThemeStyle {
   label: string;
+  platformHint: 'xiaohongshu' | 'douyin';
+  isLight: boolean;
   bg: string;
   cardBg: string;
+  mutedCardBg: string;
   ink: string;
   subInk: string;
   accent: string;
+  secondaryAccent: string;
+  highlightFill: string;
   badgeBg: string;
   badgeText: string;
+  border: string;
 }
 
 export const COVER_THEMES: Record<CoverThemeId, CoverThemeStyle> = {
-  'swiss-bw': {
-    label: '极简黑白',
-    bg: '#111113',
-    cardBg: '#1b1b1f',
-    ink: '#ffffff',
-    subInk: '#c4c4cc',
-    accent: '#00dfd8',
-    badgeBg: '#0070f3',
-    badgeText: '#ffffff',
+  'xhs-memo': {
+    label: '📕 荧光手账',
+    platformHint: 'xiaohongshu',
+    isLight: true,
+    bg: '#fcf9f2',
+    cardBg: '#ffffff',
+    mutedCardBg: '#f5efe2',
+    ink: '#1c1917',
+    subInk: '#57534e',
+    accent: '#e11d48',
+    secondaryAccent: '#1d4ed8',
+    highlightFill: 'rgba(253, 224, 71, 0.72)',
+    badgeBg: '#1c1917',
+    badgeText: '#fcf9f2',
+    border: 'rgba(28, 25, 23, 0.12)',
   },
-  'xhs-red': {
-    label: '爆款红黑',
-    bg: '#16090b',
-    cardBg: '#261014',
+  'xhs-magazine': {
+    label: '📰 杂志大刊',
+    platformHint: 'xiaohongshu',
+    isLight: true,
+    bg: '#f5f4ef',
+    cardBg: '#ffffff',
+    mutedCardBg: '#eceae2',
+    ink: '#111111',
+    subInk: '#525252',
+    accent: '#dc2626',
+    secondaryAccent: '#0f172a',
+    highlightFill: 'rgba(220, 38, 38, 0.13)',
+    badgeBg: '#dc2626',
+    badgeText: '#ffffff',
+    border: 'rgba(17, 17, 17, 0.14)',
+  },
+  'douyin-impact': {
+    label: '🎵 抖音黑金',
+    platformHint: 'douyin',
+    isLight: false,
+    bg: '#0b0c10',
+    cardBg: '#151822',
+    mutedCardBg: '#11131b',
     ink: '#ffffff',
-    subInk: '#f4c7ce',
+    subInk: '#cbd5e1',
+    accent: '#fbbf24',
+    secondaryAccent: '#00dfd8',
+    highlightFill: 'rgba(251, 191, 36, 0.22)',
+    badgeBg: '#fbbf24',
+    badgeText: '#0b0c10',
+    border: 'rgba(255, 255, 255, 0.13)',
+  },
+  'xhs-bold': {
+    label: '🔥 红黑大字报',
+    platformHint: 'xiaohongshu',
+    isLight: false,
+    bg: '#14090c',
+    cardBg: '#221015',
+    mutedCardBg: '#1b0c10',
+    ink: '#ffffff',
+    subInk: '#f3cfd6',
     accent: '#ff2442',
+    secondaryAccent: '#fde047',
+    highlightFill: 'rgba(255, 36, 66, 0.28)',
     badgeBg: '#ff2442',
     badgeText: '#ffffff',
-  },
-  'editorial-cream': {
-    label: '暖纸大刊',
-    bg: '#f7f4ec',
-    cardBg: '#ffffff',
-    ink: '#141413',
-    subInk: '#57544d',
-    accent: '#cc543a',
-    badgeBg: '#141413',
-    badgeText: '#faf9f5',
+    border: 'rgba(255, 255, 255, 0.14)',
   },
 };
 
@@ -53,7 +93,7 @@ function wrapCanvasText(
   maxWidth: number,
   maxLines: number
 ): string[] {
-  const chars = Array.from(text);
+  const chars = Array.from(text.trim());
   const lines: string[] = [];
   let current = '';
 
@@ -75,13 +115,16 @@ function wrapCanvasText(
   }
   if (current && lines.length < maxLines) {
     lines.push(current);
-  } else if (lines.length === maxLines && chars.join('').length > lines.join('').length) {
-    lines[maxLines - 1] = `${lines[maxLines - 1].slice(0, -1)}…`;
+  } else if (lines.length === maxLines) {
+    const consumed = lines.join('').length;
+    if (chars.filter((c) => c !== '\n').length > consumed) {
+      lines[maxLines - 1] = `${lines[maxLines - 1].slice(0, -1)}…`;
+    }
   }
   return lines;
 }
 
-function drawGridBackground(
+function drawPlatformBackdrop(
   ctx: CanvasRenderingContext2D,
   W: number,
   H: number,
@@ -91,33 +134,164 @@ function drawGridBackground(
   ctx.fillStyle = th.bg;
   ctx.fillRect(0, 0, W, H);
 
-  ctx.strokeStyle =
-    themeId === 'editorial-cream' ? 'rgba(20,20,19,0.06)' : 'rgba(255,255,255,0.055)';
-  ctx.lineWidth = 1;
-  for (let x = 0; x < W; x += 72) {
-    ctx.beginPath();
-    ctx.moveTo(x, 0);
-    ctx.lineTo(x, H);
-    ctx.stroke();
-  }
-  for (let y = 0; y < H; y += 72) {
-    ctx.beginPath();
-    ctx.moveTo(0, y);
-    ctx.lineTo(W, y);
-    ctx.stroke();
-  }
+  if (themeId === 'xhs-memo') {
+    // Authentic Xiaohongshu notebook dot-grid texture
+    ctx.fillStyle = 'rgba(130, 110, 80, 0.16)';
+    for (let x = 44; x < W; x += 44) {
+      for (let y = 44; y < H; y += 44) {
+        ctx.beginPath();
+        ctx.arc(x, y, 2, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+    // Top warm stationery tape bar
+    ctx.fillStyle = th.accent;
+    ctx.fillRect(0, 0, W, 14);
+  } else if (themeId === 'xhs-magazine') {
+    // Editorial Swiss double-rule top frame
+    ctx.fillStyle = th.ink;
+    ctx.fillRect(64, 54, W - 128, 5);
+    ctx.fillRect(64, 65, W - 128, 1.5);
+  } else if (themeId === 'douyin-impact') {
+    // Douyin cinematic radial spotlights (warm gold top-right + cyan bottom-left)
+    const g1 = ctx.createRadialGradient(W * 0.85, H * 0.14, 40, W * 0.85, H * 0.14, 560);
+    g1.addColorStop(0, 'rgba(251, 191, 36, 0.18)');
+    g1.addColorStop(1, 'rgba(251, 191, 36, 0)');
+    ctx.fillStyle = g1;
+    ctx.fillRect(0, 0, W, H);
 
-  // Top Accent Bar
-  ctx.fillStyle = th.accent;
-  ctx.fillRect(0, 0, W, 18);
+    const g2 = ctx.createRadialGradient(W * 0.15, H * 0.88, 30, W * 0.15, H * 0.88, 520);
+    g2.addColorStop(0, 'rgba(0, 223, 216, 0.14)');
+    g2.addColorStop(1, 'rgba(0, 223, 216, 0)');
+    ctx.fillStyle = g2;
+    ctx.fillRect(0, 0, W, H);
+
+    // Subtle vertical technical guide lines
+    ctx.strokeStyle = 'rgba(255,255,255,0.035)';
+    ctx.lineWidth = 1;
+    for (let x = 90; x < W; x += 180) {
+      ctx.beginPath();
+      ctx.moveTo(x, 0);
+      ctx.lineTo(x, H);
+      ctx.stroke();
+    }
+    ctx.fillStyle = th.accent;
+    ctx.fillRect(0, 0, W, 12);
+  } else {
+    // xhs-bold: dramatic crimson diagonal energy bar
+    const g = ctx.createRadialGradient(W * 0.2, H * 0.2, 40, W * 0.2, H * 0.2, 620);
+    g.addColorStop(0, 'rgba(255, 36, 66, 0.22)');
+    g.addColorStop(1, 'rgba(255, 36, 66, 0)');
+    ctx.fillStyle = g;
+    ctx.fillRect(0, 0, W, H);
+    ctx.fillStyle = th.accent;
+    ctx.fillRect(0, 0, W, 18);
+  }
+}
+
+function drawRoundedCard(
+  ctx: CanvasRenderingContext2D,
+  x: number,
+  y: number,
+  w: number,
+  h: number,
+  r: number,
+  fill: string,
+  stroke?: string,
+  strokeWidth = 2,
+  withShadow = false
+) {
+  ctx.save();
+  if (withShadow) {
+    ctx.shadowColor = 'rgba(0, 0, 0, 0.08)';
+    ctx.shadowBlur = 24;
+    ctx.shadowOffsetY = 8;
+  }
+  ctx.fillStyle = fill;
+  ctx.beginPath();
+  ctx.roundRect(x, y, w, h, r);
+  ctx.fill();
+  ctx.restore();
+
+  if (stroke) {
+    ctx.strokeStyle = stroke;
+    ctx.lineWidth = strokeWidth;
+    ctx.beginPath();
+    ctx.roundRect(x, y, w, h, r);
+    ctx.stroke();
+  }
+}
+
+function drawHighlighterStroke(
+  ctx: CanvasRenderingContext2D,
+  x: number,
+  y: number,
+  w: number,
+  h: number,
+  color: string
+) {
+  ctx.save();
+  ctx.fillStyle = color;
+  ctx.beginPath();
+  ctx.roundRect(x - 10, y, w + 20, h, 10);
+  ctx.fill();
+  ctx.restore();
+}
+
+function drawFooterBar(
+  ctx: CanvasRenderingContext2D,
+  W: number,
+  H: number,
+  slideIndex: number,
+  th: CoverThemeStyle,
+  sourceLabel: string
+) {
+  const yBase = H - 102;
+  ctx.strokeStyle = th.border;
+  ctx.lineWidth = 1.5;
+  ctx.beginPath();
+  ctx.moveTo(64, yBase - 24);
+  ctx.lineTo(W - 64, yBase - 24);
+  ctx.stroke();
+
+  // Left: source & cue
+  ctx.fillStyle = th.subInk;
+  ctx.font = '600 26px "Noto Sans SC", "Inter", sans-serif';
+  ctx.textBaseline = 'middle';
+  const leftText =
+    slideIndex === 0
+      ? `左滑看事实与深层真相  →`
+      : slideIndex < 3
+        ? `来源：${sourceLabel} · 继续左滑 →`
+        : `来源：${sourceLabel} · 点赞收藏防走丢`;
+  ctx.fillText(leftText, 64, yBase + 16);
+
+  // Right: 4-page carousel indicator dots
+  const dotSpacing = 28;
+  const startX = W - 64 - dotSpacing * 3;
+  for (let i = 0; i < 4; i++) {
+    const active = i === slideIndex;
+    ctx.fillStyle = active ? th.accent : th.border;
+    ctx.beginPath();
+    if (active) {
+      ctx.roundRect(startX + i * dotSpacing - 12, yBase + 10, 26, 12, 6);
+    } else {
+      ctx.arc(startX + i * dotSpacing, yBase + 16, 6, 0, Math.PI * 2);
+    }
+    ctx.fill();
+  }
 }
 
 /**
- * Renders Slide 1 (Cover) or Slides 2..4 (Key Takeaway Cards) at crisp 1080x1440 (3:4) resolution.
+ * Renders 4 platform-native editorial infographic slides at crisp 1080x1440 (3:4):
+ *  - Slide 0 (P1): High-impact Cover with highlighter / dual-color typography & core problem hook
+ *  - Slide 1 (P2): Clear Fact Breakdown Cards (先把事实讲清楚)
+ *  - Slide 2 (P3): Root Cause vs Underlying Structural Problem Split Infographic (现象缘由 → 折射深层问题)
+ *  - Slide 3 (P4): Actionable Takeaways + High-Engagement Question CTA Card (清醒破局 + 评论互动)
  */
 export function renderSlideToCanvas(params: {
   canvas: HTMLCanvasElement;
-  slideIndex: number; // 0 = cover, 1..3 = inner slides
+  slideIndex: number;
   themeId: CoverThemeId;
   xhsTitle: string;
   remix: ViralRemix;
@@ -132,140 +306,301 @@ export function renderSlideToCanvas(params: {
   canvas.width = W;
   canvas.height = H;
   const th = COVER_THEMES[themeId];
-  const borderCol =
-    themeId === 'editorial-cream' ? 'rgba(20,20,19,0.12)' : 'rgba(255,255,255,0.12)';
+  const sourceLabel = `${PLATFORM_META[remix.sourcePlatform].shortLabel} · ${remix.sourceAuthor}`;
 
-  drawGridBackground(ctx, W, H, themeId, th);
+  const facts =
+    remix.depthAnalysis?.facts && remix.depthAnalysis.facts.length > 0
+      ? remix.depthAnalysis.facts
+      : [item.summaryZh.slice(0, 120)];
+  const rootCause =
+    remix.depthAnalysis?.rootCause ||
+    item.attractiveHook ||
+    '表层新闻之下，往往是成本结构与利益分配在发生深刻变化。';
+  const underlyingProblem =
+    remix.depthAnalysis?.underlyingProblem ||
+    remix.whyItWillGoViral;
+  const takeaways =
+    remix.depthAnalysis?.takeaways && remix.depthAnalysis.takeaways.length > 0
+      ? remix.depthAnalysis.takeaways
+      : item.useCases.length > 0
+        ? item.useCases
+        : ['看懂底层逻辑比追表面热点更有用', '把精力押注在不可替代的判断力上'];
+
+  drawPlatformBackdrop(ctx, W, H, themeId, th);
 
   if (slideIndex === 0) {
-    // Slide 1: Editorial Magazine Cover
-    const badgeLabel = `${getViralTopicLabel(remix.viralTopicType)} · 热度 ${remix.viralScore}`;
-    ctx.font = '700 32px "Noto Sans SC", "Inter", sans-serif';
-    const badgeW = Math.min(W - 144, ctx.measureText(badgeLabel).width + 64);
-    ctx.fillStyle = th.badgeBg;
-    ctx.beginPath();
-    ctx.roundRect(72, 96, badgeW, 68, 34);
-    ctx.fill();
+    // ================= P1: PLATFORM-NATIVE COVER =================
+    const topY = themeId === 'xhs-magazine' ? 98 : 88;
+    const badgeLabel =
+      themeId === 'douyin-impact'
+        ? `深度热评 · ${getViralTopicLabel(remix.viralTopicType)}`
+        : `${getViralTopicLabel(remix.viralTopicType)} · 深度拆解`;
+
+    ctx.font = '700 30px "Noto Sans SC", "Inter", sans-serif';
+    const badgeW = Math.min(W - 140, ctx.measureText(badgeLabel).width + 56);
+    drawRoundedCard(ctx, 64, topY, badgeW, 60, 30, th.badgeBg);
     ctx.fillStyle = th.badgeText;
     ctx.textBaseline = 'middle';
-    ctx.fillText(badgeLabel, 104, 131);
+    ctx.fillText(badgeLabel, 92, topY + 31);
 
-    const displayTitle = xhsTitle.replace(/^[🔥💥⚠️📌💡👇]+\s*/, '').trim();
-    ctx.fillStyle = th.ink;
-    ctx.font = '800 84px "Noto Sans SC", "Inter", sans-serif';
+    // Date stamp on top-right
+    ctx.fillStyle = th.subInk;
+    ctx.font = '600 26px "JetBrains Mono", "Noto Sans SC", sans-serif';
+    const dateStr = (item.publishedAt || new Date().toISOString()).slice(0, 10).replace(/-/g, '.');
+    const dateW = ctx.measureText(dateStr).width;
+    ctx.fillText(dateStr, W - 64 - dateW, topY + 31);
+
+    // Oversized High-Impact Headline
+    const cleanTitle = xhsTitle.replace(/^[🔥💥⚠️📌💡👇]+\s*/, '').trim();
+    ctx.font = '900 88px "Noto Sans SC", "Inter", sans-serif';
     ctx.textBaseline = 'top';
-    const headlineLines = wrapCanvasText(ctx, displayTitle, W - 144, 4);
-    let yCursor = 230;
-    for (const line of headlineLines) {
-      ctx.fillText(line, 72, yCursor);
-      yCursor += 116;
+    const headlineLines = wrapCanvasText(ctx, cleanTitle, W - 128, 4);
+    let yCursor = topY + 114;
+
+    headlineLines.forEach((line, idx) => {
+      const lineW = ctx.measureText(line).width;
+      // Highlighter brush behind second line on light XHS themes!
+      if ((themeId === 'xhs-memo' || themeId === 'xhs-magazine') && idx === Math.min(1, headlineLines.length - 1)) {
+        drawHighlighterStroke(ctx, 64, yCursor + 48, Math.min(lineW, W - 128), 44, th.highlightFill);
+      }
+      // Dual-color gold/red pop on dark Douyin / Bold themes!
+      if (!th.isLight && idx === Math.min(1, headlineLines.length - 1)) {
+        ctx.fillStyle = th.accent;
+      } else {
+        ctx.fillStyle = th.ink;
+      }
+      ctx.fillText(line, 64, yCursor);
+      yCursor += 118;
+    });
+
+    // Editorial Accent Rule
+    ctx.fillStyle = th.accent;
+    ctx.fillRect(64, yCursor + 14, 130, 10);
+
+    // Core Insight Pull-Quote Card (shows DEPTH right on the cover!)
+    const cardTop = Math.max(yCursor + 66, 730);
+    const cardH = 390;
+    drawRoundedCard(ctx, 64, cardTop, W - 128, cardH, 30, th.cardBg, th.border, 2, th.isLight);
+
+    // Left bold accent stripe
+    ctx.fillStyle = th.accent;
+    ctx.beginPath();
+    ctx.roundRect(64, cardTop + 36, 10, cardH - 72, 5);
+    ctx.fill();
+
+    // Big decorative quotation mark
+    ctx.fillStyle = th.accent;
+    ctx.font = '900 84px Georgia, serif';
+    ctx.fillText('“', 102, cardTop + 20);
+
+    ctx.font = '700 26px "Noto Sans SC", "Inter", sans-serif';
+    ctx.fillText('比表面新闻更扎心的真相', 162, cardTop + 44);
+
+    ctx.fillStyle = th.ink;
+    ctx.font = '600 40px "Noto Sans SC", "Inter", sans-serif';
+    const coverInsightLines = wrapCanvasText(ctx, underlyingProblem, W - 240, 4);
+    let iy = cardTop + 114;
+    for (const il of coverInsightLines) {
+      ctx.fillText(il, 108, iy);
+      iy += 60;
     }
 
-    // Accent Divider
-    ctx.fillStyle = th.accent;
-    ctx.fillRect(72, yCursor + 24, 140, 10);
-
-    // Core Hook Card
-    const cardTop = Math.max(yCursor + 78, 760);
-    const cardH = 380;
-    ctx.fillStyle = th.cardBg;
-    ctx.beginPath();
-    ctx.roundRect(72, cardTop, W - 144, cardH, 32);
-    ctx.fill();
-    ctx.strokeStyle = borderCol;
-    ctx.lineWidth = 2;
-    ctx.stroke();
-
-    ctx.fillStyle = th.accent;
-    ctx.font = '700 28px "JetBrains Mono", "Noto Sans SC", sans-serif';
-    ctx.fillText('HOT TAKE · 核心看点', 116, cardTop + 44);
-
+    // 3-Step Roadmap Pill Bar above footer
+    const roadY = cardTop + cardH + 34;
+    drawRoundedCard(ctx, 64, roadY, W - 128, 72, 18, th.mutedCardBg, th.border, 1.5);
     ctx.fillStyle = th.subInk;
-    ctx.font = '600 42px "Noto Sans SC", "Inter", sans-serif';
-    const hookText =
-      item.attractiveHook || remix.oneSentenceShareHook || remix.whyItWillGoViral;
-    const hookLines = wrapCanvasText(ctx, hookText, W - 232, 4);
-    let hy = cardTop + 106;
-    for (const hl of hookLines) {
-      ctx.fillText(hl, 116, hy);
-      hy += 62;
+    ctx.font = '700 27px "Noto Sans SC", "Inter", sans-serif';
+    ctx.textBaseline = 'middle';
+    ctx.fillText('P2 事实脉络还原   →   P3 缘由与深层问题   →   P4 普通人破局', 102, roadY + 37);
+  } else if (slideIndex === 1) {
+    // ================= P2: CLEAR FACTUAL BREAKDOWN =================
+    const topY = themeId === 'xhs-magazine' ? 96 : 84;
+    ctx.fillStyle = th.accent;
+    ctx.font = '800 30px "JetBrains Mono", "Noto Sans SC", sans-serif';
+    ctx.textBaseline = 'top';
+    ctx.fillText('01 / FACT CHECK', 64, topY);
+
+    ctx.fillStyle = th.ink;
+    ctx.font = '900 72px "Noto Sans SC", "Inter", sans-serif';
+    ctx.fillText('先把事实讲清楚', 64, topY + 46);
+
+    // Sub-headline quoting exact topic
+    ctx.fillStyle = th.subInk;
+    ctx.font = '600 32px "Noto Sans SC", "Inter", sans-serif';
+    const subLines = wrapCanvasText(
+      ctx,
+      `关于「${item.titleZh.replace(/^【[^】]+】/, '').trim()}」的一手脉络`,
+      W - 128,
+      2
+    );
+    let yCursor = topY + 144;
+    for (const sl of subLines) {
+      ctx.fillText(sl, 64, yCursor);
+      yCursor += 46;
+    }
+
+    yCursor += 30;
+    const displayFacts = facts.slice(0, 3);
+    const cardGap = 28;
+    const availH = H - 154 - yCursor;
+    const eachH = Math.min(340, Math.floor((availH - cardGap * (displayFacts.length - 1)) / displayFacts.length));
+
+    displayFacts.forEach((factText, idx) => {
+      drawRoundedCard(ctx, 64, yCursor, W - 128, eachH, 26, th.cardBg, th.border, 2, th.isLight);
+
+      // Number badge pill
+      drawRoundedCard(ctx, 98, yCursor + 30, 128, 44, 22, th.badgeBg);
+      ctx.fillStyle = th.badgeText;
+      ctx.font = '700 24px "JetBrains Mono", "Noto Sans SC", sans-serif';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(`事实 0${idx + 1}`, 120, yCursor + 53);
+
+      ctx.fillStyle = th.ink;
+      ctx.font = '600 38px "Noto Sans SC", "Inter", sans-serif';
+      ctx.textBaseline = 'top';
+      const maxFactLines = eachH >= 300 ? 4 : 3;
+      const fLines = wrapCanvasText(ctx, factText, W - 204, maxFactLines);
+      let fy = yCursor + 96;
+      for (const fl of fLines) {
+        ctx.fillText(fl, 98, fy);
+        fy += 54;
+      }
+
+      yCursor += eachH + cardGap;
+    });
+  } else if (slideIndex === 2) {
+    // ================= P3: ROOT CAUSE vs UNDERLYING PROBLEM SPLIT =================
+    const topY = themeId === 'xhs-magazine' ? 96 : 84;
+    ctx.fillStyle = th.accent;
+    ctx.font = '800 30px "JetBrains Mono", "Noto Sans SC", sans-serif';
+    ctx.textBaseline = 'top';
+    ctx.fillText('02 / DEEP INSIGHT', 64, topY);
+
+    ctx.fillStyle = th.ink;
+    ctx.font = '900 68px "Noto Sans SC", "Inter", sans-serif';
+    ctx.fillText('撕开表象，看懂真正的问题', 64, topY + 46);
+
+    // Top Box: Root Cause (Why did this happen?)
+    const box1Y = topY + 158;
+    const box1H = 410;
+    drawRoundedCard(ctx, 64, box1Y, W - 128, box1H, 28, th.mutedCardBg, th.border, 2);
+
+    drawRoundedCard(ctx, 100, box1Y + 34, 340, 48, 24, th.cardBg, th.border, 1.5);
+    ctx.fillStyle = th.subInk;
+    ctx.font = '700 26px "Noto Sans SC", "Inter", sans-serif';
+    ctx.textBaseline = 'middle';
+    ctx.fillText('🔍 直接缘由 · 为什么会发生', 124, box1Y + 59);
+
+    ctx.fillStyle = th.ink;
+    ctx.font = '600 38px "Noto Sans SC", "Inter", sans-serif';
+    ctx.textBaseline = 'top';
+    const causeLines = wrapCanvasText(ctx, rootCause, W - 204, 5);
+    let cy = box1Y + 110;
+    for (const cl of causeLines) {
+      ctx.fillText(cl, 100, cy);
+      cy += 55;
+    }
+
+    // Center Visual Transition Pill
+    const midY = box1Y + box1H + 22;
+    drawRoundedCard(ctx, W / 2 - 190, midY, 380, 56, 28, th.accent);
+    ctx.fillStyle = themeId === 'douyin-impact' ? '#0b0c10' : '#ffffff';
+    ctx.font = '800 26px "Noto Sans SC", "Inter", sans-serif';
+    ctx.textBaseline = 'middle';
+    const arrowLabel = '▼ 折射出的深层问题 ▼';
+    const aw = ctx.measureText(arrowLabel).width;
+    ctx.fillText(arrowLabel, W / 2 - aw / 2, midY + 29);
+
+    // Bottom Box: Underlying Structural Problem (High Emphasis!)
+    const box2Y = midY + 78;
+    const box2H = H - 148 - box2Y;
+    drawRoundedCard(ctx, 64, box2Y, W - 128, box2H, 28, th.cardBg, th.accent, 3.5, th.isLight);
+
+    // Highlighted header inside box 2
+    drawHighlighterStroke(ctx, 104, box2Y + 34, 380, 46, th.highlightFill);
+    ctx.fillStyle = th.ink;
+    ctx.font = '800 30px "Noto Sans SC", "Inter", sans-serif';
+    ctx.textBaseline = 'top';
+    ctx.fillText('⚠️ 真正值得警惕的底层矛盾', 104, box2Y + 38);
+
+    ctx.fillStyle = th.ink;
+    ctx.font = '700 40px "Noto Sans SC", "Inter", sans-serif';
+    const probLines = wrapCanvasText(ctx, underlyingProblem, W - 208, 6);
+    let py = box2Y + 108;
+    for (const pl of probLines) {
+      ctx.fillText(pl, 104, py);
+      py += 58;
     }
   } else {
-    // Inner Slides (Page 2 / 3 / 4)
-    const slide = remix.xiaohongshu.slides[slideIndex] ?? {
-      page: slideIndex + 1,
-      heading: `核心要点 0${slideIndex}`,
-      subtext: item.summaryZh,
-      visualHint: '',
-    };
-
-    // Page indicator pill
-    const pillText = `PAGE 0${slideIndex + 1} / 0${Math.min(4, remix.xiaohongshu.slides.length)}`;
-    ctx.font = '700 28px "JetBrains Mono", "Noto Sans SC", sans-serif';
-    const pw = ctx.measureText(pillText).width + 56;
-    ctx.fillStyle = th.badgeBg;
-    ctx.beginPath();
-    ctx.roundRect(72, 96, pw, 60, 30);
-    ctx.fill();
-    ctx.fillStyle = th.badgeText;
-    ctx.textBaseline = 'middle';
-    ctx.fillText(pillText, 100, 127);
-
-    // Slide Heading
-    ctx.fillStyle = th.ink;
-    ctx.font = '800 72px "Noto Sans SC", "Inter", sans-serif';
-    ctx.textBaseline = 'top';
-    const headLines = wrapCanvasText(ctx, slide.heading, W - 144, 2);
-    let yCursor = 216;
-    for (const line of headLines) {
-      ctx.fillText(line, 72, yCursor);
-      yCursor += 98;
-    }
-
+    // ================= P4: ORDINARY PEOPLE TAKEAWAYS + INTERACTIVE QUESTION =================
+    const topY = themeId === 'xhs-magazine' ? 96 : 84;
     ctx.fillStyle = th.accent;
-    ctx.fillRect(72, yCursor + 18, 120, 10);
-
-    // Main Detail Card
-    const cardTop = yCursor + 72;
-    const cardH = 680;
-    ctx.fillStyle = th.cardBg;
-    ctx.beginPath();
-    ctx.roundRect(72, cardTop, W - 144, cardH, 32);
-    ctx.fill();
-    ctx.strokeStyle = borderCol;
-    ctx.lineWidth = 2;
-    ctx.stroke();
+    ctx.font = '800 30px "JetBrains Mono", "Noto Sans SC", sans-serif';
+    ctx.textBaseline = 'top';
+    ctx.fillText('03 / ACTIONABLE PERSPECTIVE', 64, topY);
 
     ctx.fillStyle = th.ink;
-    ctx.font = '600 46px "Noto Sans SC", "Inter", sans-serif';
-    const bodyText =
-      slideIndex === 2 && item.useCases.length > 0
-        ? item.useCases.map((u, i) => `${i + 1}. ${u}`).join('\n')
-        : slide.subtext;
-    const bodyLines = wrapCanvasText(ctx, bodyText, W - 240, 7);
-    let by = cardTop + 72;
-    for (const bl of bodyLines) {
-      ctx.fillText(bl, 120, by);
-      by += 76;
+    ctx.font = '900 68px "Noto Sans SC", "Inter", sans-serif';
+    ctx.fillText('普通人看懂后的 3 条建议', 64, topY + 46);
+
+    let yCursor = topY + 156;
+    const itemsList = takeaways.slice(0, 3);
+    const cardH = 224;
+    const gap = 22;
+
+    itemsList.forEach((tip, idx) => {
+      drawRoundedCard(ctx, 64, yCursor, W - 128, cardH, 24, th.cardBg, th.border, 2, th.isLight);
+
+      // Big circle number
+      ctx.fillStyle = th.accent;
+      ctx.beginPath();
+      ctx.arc(124, yCursor + 66, 30, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = themeId === 'douyin-impact' ? '#0b0c10' : '#ffffff';
+      ctx.font = '800 30px "JetBrains Mono", sans-serif';
+      ctx.textBaseline = 'middle';
+      const numStr = `0${idx + 1}`;
+      ctx.fillText(numStr, 124 - ctx.measureText(numStr).width / 2, yCursor + 67);
+
+      ctx.fillStyle = th.ink;
+      ctx.font = '600 36px "Noto Sans SC", "Inter", sans-serif';
+      ctx.textBaseline = 'top';
+      const tLines = wrapCanvasText(ctx, tip, W - 266, 3);
+      let ty = yCursor + 42;
+      for (const tl of tLines) {
+        ctx.fillText(tl, 178, ty);
+        ty += 52;
+      }
+
+      yCursor += cardH + gap;
+    });
+
+    // Bottom High-Conversion Comment Question Card
+    const ctaY = yCursor + 12;
+    const ctaH = Math.max(190, H - 148 - ctaY);
+    drawRoundedCard(ctx, 64, ctaY, W - 128, ctaH, 26, th.badgeBg);
+    ctx.fillStyle = th.badgeText;
+    ctx.font = '700 26px "Noto Sans SC", "Inter", sans-serif';
+    ctx.textBaseline = 'top';
+    ctx.fillText('💬 评论区留下你的真实看法', 100, ctaY + 30);
+
+    const questionText =
+      remix.douyin.pinnedComment.replace(/评论区.*$/, '').trim() ||
+      '看完这件事背后的真相，你站哪一边？';
+    ctx.font = '800 38px "Noto Sans SC", "Inter", sans-serif';
+    const qLines = wrapCanvasText(ctx, questionText, W - 200, 2);
+    let qy = ctaY + 80;
+    for (const ql of qLines) {
+      ctx.fillText(ql, 100, qy);
+      qy += 52;
     }
   }
 
-  // Shared Footer Signature Strip
-  ctx.fillStyle = th.subInk;
-  ctx.font = '600 28px "JetBrains Mono", "Noto Sans SC", sans-serif';
-  ctx.textBaseline = 'top';
-  ctx.fillText(
-    `来源：${PLATFORM_META[remix.sourcePlatform].label} · ${remix.sourceAuthor}`,
-    72,
-    H - 134
-  );
-  ctx.fillStyle = th.accent;
-  ctx.font = '700 30px "JetBrains Mono", sans-serif';
-  ctx.fillText('▲ AI PULSE STUDIO', 72, H - 84);
+  drawFooterBar(ctx, W, H, slideIndex, th, sourceLabel);
 }
 
 /**
- * Generates up to 4 HD 1080x1440 PNG data URLs off-screen for one-click auto-upload
+ * Generates all 4 platform-native HD 1080x1440 PNG data URLs off-screen for one-click auto-upload
  * into Xiaohongshu / Douyin Creator Center.
  */
 export function generateAllSlideDataUrls(params: {
@@ -276,7 +611,7 @@ export function generateAllSlideDataUrls(params: {
   count?: number;
 }): Array<{ filename: string; dataUrl: string }> {
   const { themeId, xhsTitle, remix, item, count = 4 } = params;
-  const total = Math.min(count, Math.max(1, remix.xiaohongshu.slides.length));
+  const total = Math.min(count, 4);
   const results: Array<{ filename: string; dataUrl: string }> = [];
 
   for (let i = 0; i < total; i++) {
@@ -290,7 +625,7 @@ export function generateAllSlideDataUrls(params: {
       item,
     });
     results.push({
-      filename: `ai-pulse-${item.id}-slide-${i + 1}.png`,
+      filename: `ai-pulse-${item.id}-p${i + 1}.png`,
       dataUrl: offscreen.toDataURL('image/png'),
     });
   }

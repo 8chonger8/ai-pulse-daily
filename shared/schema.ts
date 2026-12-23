@@ -222,6 +222,14 @@ export const ViralRemixSchema = z.object({
   viralScore: z.number().min(0).max(100),
   whyItWillGoViral: z.string(),
   oneSentenceShareHook: z.string(),
+  depthAnalysis: z
+    .object({
+      facts: z.array(z.string()).default([]),
+      rootCause: z.string().default(''),
+      underlyingProblem: z.string().default(''),
+      takeaways: z.array(z.string()).default([]),
+    })
+    .optional(),
   candidateItemIds: z.array(z.string()).default([]),
   xiaohongshu: z.object({
     titles: z.array(z.string()).min(1),

@@ -9,6 +9,7 @@ import {
 import {
   isSafeForSocialRemix,
   parseBaiduHotBoard,
+  parseDeepEditorialRss,
   parseToutiaoHotBoard,
   parseV2exHotTopics,
 } from '../connectors/hot-topics.js';
@@ -132,5 +133,51 @@ describe('hot-topics collector and anti-geek viral picker', () => {
     for (const t of remix.xiaohongshu.titles) {
       expect(Array.from(t).length).toBeLessThanOrEqual(20);
     }
+    expect(remix.depthAnalysis).toBeDefined();
+    expect(remix.depthAnalysis!.facts.length).toBeGreaterThanOrEqual(1);
+    expect(remix.depthAnalysis!.rootCause.length).toBeGreaterThan(15);
+    expect(remix.depthAnalysis!.underlyingProblem.length).toBeGreaterThan(20);
+  });
+
+  it('parses deep editorial RSS (Huxiu/Ifanr/TMTPost), strips boilerplate, and prioritizes causal articles over shallow stubs', () => {
+    const rssXml = `<?xml version="1.0" encoding="UTF-8"?>
+      <rss version="2.0" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+        <channel>
+          <title>虎嗅</title>
+          <item>
+            <title>GPT-Ada 发布后，普通人花 200 美元买到顶级 AI 的时代结束了</title>
+            <link>https://www.huxiu.com/article/999001.html</link>
+            <pubDate>Wed, 23 Dec 2026 12:00:00 GMT</pubDate>
+            <description><![CDATA[本文来自微信公众号：深度观察，作者：张三，原文标题：《测试》随着推理算力成本指数级攀升，头部 AI 厂商正在取消低价普惠套餐，转向按企业级算力分层收费。背后原因是单次深度推理消耗的显卡成本已超过订阅收入，这也折射出普通人与巨头之间正在拉开新的效率鸿沟。]]></description>
+          </item>
+        </channel>
+      </rss>`;
+
+    const parsed = parseDeepEditorialRss(
+      rssXml,
+      '虎嗅 · 深度商业与社会拆解',
+      '虎嗅深度',
+      '2026-12-23T14:00:00.000Z'
+    );
+    expect(parsed).toHaveLength(1);
+    expect(parsed[0].content).not.toContain('本文来自微信公众号');
+    expect(parsed[0].content).toContain('推理算力成本');
+    expect(parsed[0].rawTags).toContain('深度缘由拆解');
+
+    const deepScore = computeViralPotentialScore({
+      platform: 'hot-topics',
+      title: parsed[0].title,
+      content: parsed[0].content,
+      normalizedHotScore: 86,
+      metrics: { primaryValue: 120000 },
+    });
+    const stubScore = computeViralPotentialScore({
+      platform: 'hot-topics',
+      title: '某城市出台新措施引发热议',
+      content: '头条实时热榜关注度达 800 万：「某城市出台新措施引发热议」。',
+      normalizedHotScore: 95,
+      metrics: { primaryValue: 8000000 },
+    });
+    expect(deepScore).toBeGreaterThan(stubScore);
   });
 });

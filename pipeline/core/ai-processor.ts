@@ -118,25 +118,29 @@ function extractRuleTags(item: RankedRawItem): string[] {
 
 function buildRuleTakeaways(item: RankedRawItem): string[] {
   const takeaways: string[] = [];
-  if (item.metrics.secondaryLabel && (item.metrics.secondaryValue ?? 0) > 0) {
-    takeaways.push(
-      `社区热度：${item.metrics.primaryLabel} ${item.metrics.primaryValue.toLocaleString()}，${item.metrics.secondaryLabel} ${item.metrics.secondaryValue?.toLocaleString()}`
-    );
-  } else {
-    takeaways.push(
-      `来源信号：${item.sourceName}（${item.metrics.primaryLabel} ${item.metrics.primaryValue.toLocaleString()}）`
-    );
+  const sentences = item.content
+    .split(/(?<=[.!?。！？])\s*/)
+    .map((s) => s.trim())
+    .filter((s) => s.length >= 16 && !/^本文来自|^原标题|^来源信号/.test(s));
+
+  for (const s of sentences) {
+    const clean = s.length > 130 ? `${s.slice(0, 128).trim()}…` : s;
+    if (!takeaways.includes(clean)) {
+      takeaways.push(clean);
+    }
+    if (takeaways.length >= 3) break;
   }
 
-  const sentences = item.content
-    .split(/(?<=[.!?。！？])\s+/)
-    .map((s) => s.trim())
-    .filter((s) => s.length >= 16);
-  if (sentences[0]) {
-    takeaways.push(sentences[0].slice(0, 120));
-  }
-  if (sentences[1]) {
-    takeaways.push(sentences[1].slice(0, 120));
+  if (takeaways.length === 0) {
+    if (item.metrics.secondaryLabel && (item.metrics.secondaryValue ?? 0) > 0) {
+      takeaways.push(
+        `社区热度：${item.metrics.primaryLabel} ${item.metrics.primaryValue.toLocaleString()}，${item.metrics.secondaryLabel} ${item.metrics.secondaryValue?.toLocaleString()}`
+      );
+    } else {
+      takeaways.push(
+        `来源信号：${item.sourceName}（${item.metrics.primaryLabel} ${item.metrics.primaryValue.toLocaleString()}）`
+      );
+    }
   }
   return takeaways.slice(0, 3);
 }

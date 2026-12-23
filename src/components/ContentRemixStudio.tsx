@@ -116,7 +116,7 @@ export function ContentRemixStudio({
   const [dyTitle, setDyTitle] = useState('');
   const [dyBody, setDyBody] = useState('');
   const [dyBeats, setDyBeats] = useState<ViralRemix['douyin']['scriptBeats']>([]);
-  const [coverTheme, setCoverTheme] = useState<CoverThemeId>('swiss-bw');
+  const [coverTheme, setCoverTheme] = useState<CoverThemeId>('xhs-memo');
   const [previewSlideIdx, setPreviewSlideIdx] = useState(0);
   const [toast, setToast] = useState<string | null>(null);
   const [webhookOpen, setWebhookOpen] = useState(false);
@@ -688,7 +688,38 @@ export function ContentRemixStudio({
                 <strong>入选理由：</strong>
                 {activeRemix.whyItWillGoViral}
               </p>
-              <p className="mt-1.5 rounded-lg border border-[var(--hairline)] bg-[var(--bg-subtle)] px-3 py-2 text-xs text-[var(--ink-primary)]">
+
+              {/* 3-Layer Depth Analysis Preview: Clear Facts -> Root Cause -> Underlying Problem */}
+              {activeRemix.depthAnalysis && (
+                <div className="mt-3 grid gap-2.5 md:grid-cols-3">
+                  <div className="rounded-xl border border-[var(--hairline)] bg-[var(--bg-subtle)]/70 p-3">
+                    <div className="font-mono-tech text-[10.5px] font-bold text-[#0070f3]">
+                      01 · 事实脉络还原
+                    </div>
+                    <p className="mt-1 text-xs leading-relaxed text-[var(--ink-primary)] line-clamp-3">
+                      {activeRemix.depthAnalysis.facts[0]}
+                    </p>
+                  </div>
+                  <div className="rounded-xl border border-[var(--hairline)] bg-[var(--bg-subtle)]/70 p-3">
+                    <div className="font-mono-tech text-[10.5px] font-bold text-[#7928ca] dark:text-[#b785f6]">
+                      02 · 现象背后缘由
+                    </div>
+                    <p className="mt-1 text-xs leading-relaxed text-[var(--ink-primary)] line-clamp-3">
+                      {activeRemix.depthAnalysis.rootCause}
+                    </p>
+                  </div>
+                  <div className="rounded-xl border border-[#ff0080]/25 bg-[#ff0080]/[0.05] p-3">
+                    <div className="font-mono-tech text-[10.5px] font-bold text-[#ff0080]">
+                      03 · 折射的深层问题
+                    </div>
+                    <p className="mt-1 text-xs font-medium leading-relaxed text-[var(--ink-primary)] line-clamp-3">
+                      {activeRemix.depthAnalysis.underlyingProblem}
+                    </p>
+                  </div>
+                </div>
+              )}
+
+              <p className="mt-2.5 rounded-lg border border-[var(--hairline)] bg-[var(--bg-subtle)] px-3 py-2 text-xs text-[var(--ink-primary)]">
                 <span className="font-mono-tech font-semibold text-[#0070f3]">
                   一句话社交货币（观众转发给朋友的原话）：
                 </span>
@@ -748,7 +779,10 @@ export function ContentRemixStudio({
             <div className="inline-flex rounded-lg border border-[var(--hairline-strong)] bg-[var(--bg-surface)] p-0.5 self-start">
               <button
                 type="button"
-                onClick={() => setChannelTab('xiaohongshu')}
+                onClick={() => {
+                  setChannelTab('xiaohongshu');
+                  if (coverTheme === 'douyin-impact') setCoverTheme('xhs-memo');
+                }}
                 className={`rounded-md px-3.5 py-1.5 text-xs font-semibold cursor-pointer ${
                   channelTab === 'xiaohongshu'
                     ? 'bg-[#ff2442] text-white'
@@ -759,7 +793,12 @@ export function ContentRemixStudio({
               </button>
               <button
                 type="button"
-                onClick={() => setChannelTab('douyin')}
+                onClick={() => {
+                  setChannelTab('douyin');
+                  if (coverTheme === 'xhs-memo' || coverTheme === 'xhs-magazine') {
+                    setCoverTheme('douyin-impact');
+                  }
+                }}
                 className={`rounded-md px-3.5 py-1.5 text-xs font-semibold cursor-pointer ${
                   channelTab === 'douyin'
                     ? 'bg-[#171717] text-white dark:bg-[#ededed] dark:text-black'
@@ -1052,13 +1091,13 @@ export function ContentRemixStudio({
 
               {/* Theme Picker + Slide Page Switcher */}
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <div className="flex items-center gap-1.5">
+                <div className="flex flex-wrap items-center gap-1.5">
                   {(Object.keys(COVER_THEMES) as CoverThemeId[]).map((tid) => (
                     <button
                       key={tid}
                       type="button"
                       onClick={() => setCoverTheme(tid)}
-                      className={`rounded-md border px-2.5 py-1 text-xs font-medium cursor-pointer ${
+                      className={`rounded-md border px-2 py-1 text-[11px] font-medium cursor-pointer ${
                         coverTheme === tid
                           ? 'border-[#171717] bg-[#171717] text-white dark:border-[#ededed] dark:bg-[#ededed] dark:text-black'
                           : 'border-[var(--hairline)] bg-[var(--bg-subtle)] text-[var(--ink-secondary)]'
@@ -1070,7 +1109,7 @@ export function ContentRemixStudio({
                 </div>
 
                 <div className="inline-flex items-center gap-1 rounded-lg border border-[var(--hairline)] bg-[var(--bg-subtle)] p-0.5 font-mono-tech text-[11px]">
-                  {[0, 1, 2, 3].map((idx) => (
+                  {['封面', 'P2事实', 'P3真相', 'P4破局'].map((label, idx) => (
                     <button
                       key={idx}
                       type="button"
@@ -1081,7 +1120,7 @@ export function ContentRemixStudio({
                           : 'text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'
                       }`}
                     >
-                      {idx === 0 ? '封面' : `P${idx + 1}`}
+                      {label}
                     </button>
                   ))}
                 </div>

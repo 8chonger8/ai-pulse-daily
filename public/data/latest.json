@@ -1,6 +1,6 @@
 {
   "date": "2026-12-23",
-  "generatedAt": "2026-12-23T12:40:50.693Z",
+  "generatedAt": "2026-12-23T12:44:19.784Z",
   "refreshIntervalMinutes": 360,
   "aiMode": "rule-fallback",
   "digest": {
@@ -60,17 +60,17 @@
       "全网热榜",
       "MCP",
       "Multimodal",
-      "百度热搜"
+      "大众热议"
     ]
   },
   "platformStatuses": [
     {
       "platform": "hot-topics",
-      "provider": "全网大众热榜直连 (头条热榜 / 百度热搜 / IT之家 / V2EX热议)",
+      "provider": "全网大众热榜直连 (百度热搜 / 头条热榜 / IT之家 / V2EX热议)",
       "status": "ok",
       "fetchedCount": 18,
       "keptCount": 18,
-      "durationMs": 2839,
+      "durationMs": 2352,
       "message": "已接入 4 个大众热榜，精选 20 条非极客高热破圈话题"
     },
     {
@@ -79,7 +79,7 @@
       "status": "ok",
       "fetchedCount": 28,
       "keptCount": 9,
-      "durationMs": 5269
+      "durationMs": 6730
     },
     {
       "platform": "x",
@@ -105,7 +105,7 @@
       "status": "ok",
       "fetchedCount": 18,
       "keptCount": 8,
-      "durationMs": 5984,
+      "durationMs": 3130,
       "message": "直连 13/13 个顶级 AI 大V与官方频道"
     },
     {
@@ -114,7 +114,7 @@
       "status": "ok",
       "fetchedCount": 12,
       "keptCount": 4,
-      "durationMs": 1103,
+      "durationMs": 217,
       "message": "从 3 个 B站热榜筛选出 12 条 AI 趋势/招聘/科技视频"
     },
     {
@@ -141,7 +141,7 @@
       "status": "ok",
       "fetchedCount": 24,
       "keptCount": 8,
-      "durationMs": 14656
+      "durationMs": 18483
     },
     {
       "platform": "huggingface",
@@ -149,7 +149,7 @@
       "status": "ok",
       "fetchedCount": 10,
       "keptCount": 10,
-      "durationMs": 3789
+      "durationMs": 1682
     },
     {
       "platform": "rss",
@@ -157,7 +157,7 @@
       "status": "ok",
       "fetchedCount": 10,
       "keptCount": 8,
-      "durationMs": 3371
+      "durationMs": 2874
     }
   ],
   "kolDirectory": [
@@ -399,7 +399,7 @@
     }
   ],
   "githubRankings": {
-    "updatedAt": "2026-12-23T12:40:50.693Z",
+    "updatedAt": "2026-12-23T12:44:19.784Z",
     "measuredBaselineReady": true,
     "trackedPoolSize": 168,
     "top100": [
@@ -2320,10 +2320,10 @@
         "url": "https://github.com/stablyai/orca",
         "description": "Orca lets you run a fleet of bots with your own subscription (e.g. Claude Code, Grok, Agy, Codex). Available on desktop, mobile and remote runtime.",
         "language": "TypeScript",
-        "stars": 206847,
+        "stars": 206851,
         "forks": 0,
-        "starsPerHour": 163.4,
-        "starsDelta": 1177,
+        "starsPerHour": 162.6,
+        "starsDelta": 1181,
         "starsToday": 2960,
         "velocitySource": "measured-1h",
         "sparkline": [
@@ -2340,10 +2340,10 @@
         "url": "https://github.com/NVIDIA/NOCA",
         "description": "NVIDIA Open Computer Agent (NOCA): a computer-use agent and CLI for desktop, browser, and terminal workflows on isolated target machines.",
         "language": "Python",
-        "stars": 10153,
+        "stars": 10154,
         "forks": 0,
-        "starsPerHour": 112.7,
-        "starsDelta": 812,
+        "starsPerHour": 112,
+        "starsDelta": 813,
         "starsToday": 2976,
         "velocitySource": "measured-1h",
         "sparkline": [
@@ -2362,10 +2362,10 @@
         "url": "https://github.com/Ray-lea/Argus",
         "description": "现代 Windows 任务管理器 · A modern task manager for Windows, built with Rust and GPUI Kit.",
         "language": "Rust",
-        "stars": 33876,
+        "stars": 33881,
         "forks": 0,
         "starsPerHour": 86.3,
-        "starsDelta": 622,
+        "starsDelta": 627,
         "starsToday": 1934,
         "velocitySource": "measured-1h",
         "sparkline": [
@@ -2382,10 +2382,10 @@
         "url": "https://github.com/the-shop/mitnc",
         "description": "MIT + NO CLAUDE License (MITNC-1.0): MIT-style permissive terms for everyone except Anthropic, PBC",
         "language": "Multi",
-        "stars": 22996,
+        "stars": 22999,
         "forks": 639,
-        "starsPerHour": 84.8,
-        "starsDelta": 611,
+        "starsPerHour": 84.5,
+        "starsDelta": 614,
         "velocitySource": "measured-1h",
         "sparkline": [
           16,
@@ -2404,17 +2404,17 @@
         "url": "https://github.com/houlong-xiong/Harmonic-Reasoning",
         "description": "Think and act simultaneously — asynchronous continuous-time rolling denoising for reactive VLA policies.",
         "language": "Python",
-        "stars": 309,
+        "stars": 310,
         "forks": 3,
-        "starsPerHour": 59.8,
-        "starsDelta": 60,
+        "starsPerHour": 59.3,
+        "starsDelta": 59,
         "velocitySource": "new-repo-rate",
         "sparkline": [
-          23,
-          36,
-          51,
-          67,
-          83,
+          24,
+          38,
+          54,
+          68,
+          84,
           100
         ],
         "isAiRelated": true,
@@ -2428,10 +2428,10 @@
         "url": "https://github.com/Leonxlnx/cinetic",
         "description": "Cinematic launch films and motion design from code, directed by your coding agent.",
         "language": "TypeScript",
-        "stars": 11095,
+        "stars": 11097,
         "forks": 0,
-        "starsPerHour": 54.3,
-        "starsDelta": 391,
+        "starsPerHour": 54.1,
+        "starsDelta": 393,
         "starsToday": 1287,
         "velocitySource": "measured-1h",
         "sparkline": [
@@ -2444,6 +2444,26 @@
       },
       {
         "rank": 7,
+        "fullName": "nextlevelbuilder/ui-ux-pro-max-skill",
+        "owner": "nextlevelbuilder",
+        "name": "ui-ux-pro-max-skill",
+        "url": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill",
+        "description": "An AI skill that provides design intelligence for building professional UI/UX across multiple platforms.",
+        "language": "Python",
+        "stars": 167969,
+        "forks": 0,
+        "starsPerHour": 52.6,
+        "starsDelta": 382,
+        "starsToday": 1255,
+        "velocitySource": "measured-1h",
+        "sparkline": [
+          100,
+          75
+        ],
+        "isAiRelated": true
+      },
+      {
+        "rank": 8,
         "fullName": "Xin200203/UMI-GT",
         "owner": "Xin200203",
         "name": "UMI-GT",
@@ -2452,7 +2472,7 @@
         "language": "Python",
         "stars": 261,
         "forks": 18,
-        "starsPerHour": 53.2,
+        "starsPerHour": 52.6,
         "starsDelta": 53,
         "velocitySource": "new-repo-rate",
         "sparkline": [
@@ -2467,26 +2487,6 @@
         "createdAt": "2026-12-23T07:46:42Z"
       },
       {
-        "rank": 8,
-        "fullName": "nextlevelbuilder/ui-ux-pro-max-skill",
-        "owner": "nextlevelbuilder",
-        "name": "ui-ux-pro-max-skill",
-        "url": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill",
-        "description": "An AI skill that provides design intelligence for building professional UI/UX across multiple platforms.",
-        "language": "Python",
-        "stars": 167968,
-        "forks": 0,
-        "starsPerHour": 52.9,
-        "starsDelta": 381,
-        "starsToday": 1255,
-        "velocitySource": "measured-1h",
-        "sparkline": [
-          100,
-          75
-        ],
-        "isAiRelated": true
-      },
-      {
         "rank": 9,
         "fullName": "21ar/open-ui",
         "owner": "21ar",
@@ -2494,10 +2494,10 @@
         "url": "https://github.com/21ar/open-ui",
         "description": "A curated collection of real-world UI interactions, motion patterns, and design guides for designers and developers.",
         "language": "Python",
-        "stars": 3212,
+        "stars": 3214,
         "forks": 351,
-        "starsPerHour": 50.4,
-        "starsDelta": 363,
+        "starsPerHour": 50.3,
+        "starsDelta": 365,
         "velocitySource": "measured-1h",
         "sparkline": [
           16,
@@ -2516,10 +2516,10 @@
         "url": "https://github.com/hacksider/Deep-Live-Cam",
         "description": "real time face swap and one-click video deepfake with only a single image",
         "language": "Python",
-        "stars": 101186,
+        "stars": 101188,
         "forks": 0,
-        "starsPerHour": 45.4,
-        "starsDelta": 327,
+        "starsPerHour": 45.3,
+        "starsDelta": 329,
         "starsToday": 858,
         "velocitySource": "measured-1h",
         "sparkline": [
@@ -2538,7 +2538,7 @@
         "language": "Rust",
         "stars": 32020,
         "forks": 2655,
-        "starsPerHour": 42.9,
+        "starsPerHour": 42.5,
         "starsDelta": 309,
         "velocitySource": "measured-1h",
         "sparkline": [
@@ -2560,7 +2560,7 @@
         "language": "Python",
         "stars": 8708,
         "forks": 0,
-        "starsPerHour": 40.5,
+        "starsPerHour": 40.2,
         "starsDelta": 292,
         "starsToday": 1059,
         "velocitySource": "measured-1h",
@@ -2580,10 +2580,10 @@
         "url": "https://github.com/openhackai/OpenHack",
         "description": "The #1 Open Source Pentest Harness",
         "language": "TypeScript",
-        "stars": 5424,
+        "stars": 5427,
         "forks": 0,
-        "starsPerHour": 35.8,
-        "starsDelta": 258,
+        "starsPerHour": 35.9,
+        "starsDelta": 261,
         "starsToday": 821,
         "velocitySource": "measured-1h",
         "sparkline": [
@@ -2604,7 +2604,7 @@
         "language": "Python",
         "stars": 42842,
         "forks": 0,
-        "starsPerHour": 33.9,
+        "starsPerHour": 33.6,
         "starsDelta": 244,
         "starsToday": 744,
         "velocitySource": "measured-1h",
@@ -2624,10 +2624,10 @@
         "url": "https://github.com/twobirdsfly/Hentai-Park",
         "description": "跨平台成人内容聚合客户端：图集、视频、音声、小说与游戏资源，支持聚合搜索、排行榜、阅读播放、订阅追更、离线下载与隐私保护 | Cross-platform adult content client for images, videos, asmr, novels and game resources; unified search, rankings, reading, playback, subscriptions, offline downloads and privacy controls",
         "language": "TypeScript",
-        "stars": 24742,
+        "stars": 24741,
         "forks": 0,
-        "starsPerHour": 33.5,
-        "starsDelta": 241,
+        "starsPerHour": 33,
+        "starsDelta": 240,
         "starsToday": 1015,
         "velocitySource": "measured-1h",
         "sparkline": [
@@ -2638,6 +2638,27 @@
       },
       {
         "rank": 16,
+        "fullName": "sickn33/agentic-awesome-skills",
+        "owner": "sickn33",
+        "name": "agentic-awesome-skills",
+        "url": "https://github.com/sickn33/agentic-awesome-skills",
+        "description": "3,913+ reusable AI agent skills for Claude Code, Codex, Cursor and Gemini CLI. AAS Core adds local catalog discovery, agent-owned selection and plan preview. CLI, MCP and plugins.",
+        "language": "Python",
+        "stars": 54529,
+        "forks": 0,
+        "starsPerHour": 30.7,
+        "starsDelta": 223,
+        "starsToday": 539,
+        "velocitySource": "measured-1h",
+        "sparkline": [
+          16,
+          100,
+          45
+        ],
+        "isAiRelated": true
+      },
+      {
+        "rank": 17,
         "fullName": "Taichu-AI/ZDTaichu5.1-4B",
         "owner": "Taichu-AI",
         "name": "ZDTaichu5.1-4B",
@@ -2646,7 +2667,7 @@
         "language": "Python",
         "stars": 884,
         "forks": 2,
-        "starsPerHour": 30.8,
+        "starsPerHour": 30.6,
         "starsDelta": 222,
         "velocitySource": "measured-1h",
         "sparkline": [
@@ -2661,27 +2682,6 @@
         "createdAt": "2026-12-18T15:11:56Z"
       },
       {
-        "rank": 17,
-        "fullName": "sickn33/agentic-awesome-skills",
-        "owner": "sickn33",
-        "name": "agentic-awesome-skills",
-        "url": "https://github.com/sickn33/agentic-awesome-skills",
-        "description": "3,913+ reusable AI agent skills for Claude Code, Codex, Cursor and Gemini CLI. AAS Core adds local catalog discovery, agent-owned selection and plan preview. CLI, MCP and plugins.",
-        "language": "Python",
-        "stars": 54526,
-        "forks": 0,
-        "starsPerHour": 30.5,
-        "starsDelta": 220,
-        "starsToday": 539,
-        "velocitySource": "measured-1h",
-        "sparkline": [
-          16,
-          100,
-          45
-        ],
-        "isAiRelated": true
-      },
-      {
         "rank": 18,
         "fullName": "google-research/harness2",
         "owner": "google-research",
@@ -2689,10 +2689,10 @@
         "url": "https://github.com/google-research/harness2",
         "description": "GitHub 热门开源仓库 google-research/harness2（今日新增 839 Stars）。",
         "language": "Python",
-        "stars": 32798,
+        "stars": 32799,
         "forks": 0,
-        "starsPerHour": 28.5,
-        "starsDelta": 205,
+        "starsPerHour": 28.4,
+        "starsDelta": 206,
         "starsToday": 839,
         "velocitySource": "measured-1h",
         "sparkline": [
@@ -2711,10 +2711,10 @@
         "url": "https://github.com/l0ng-ai/openidea",
         "description": "The IDE you know, rebuilt in Rust. IntelliJ IDEA–style keymap, tool windows and search-everywhere in a fast native app: editor, code insight, debugger, Git, terminal, database and HTTP clients for 60+ languages.",
         "language": "TypeScript",
-        "stars": 16654,
+        "stars": 16656,
         "forks": 0,
         "starsPerHour": 26.7,
-        "starsDelta": 192,
+        "starsDelta": 194,
         "starsToday": 228,
         "velocitySource": "measured-1h",
         "sparkline": [
@@ -2733,7 +2733,7 @@
         "language": "Python",
         "stars": 134479,
         "forks": 0,
-        "starsPerHour": 26.5,
+        "starsPerHour": 26.3,
         "starsDelta": 191,
         "starsToday": 1362,
         "velocitySource": "measured-1h",
@@ -2752,10 +2752,10 @@
         "url": "https://github.com/fastrepl/anarlog",
         "description": "Open-source, local-first AI notepad for private meetings. Bot-free, local SQLite, BYOK & native Rust/GPUI alternative to Granola.",
         "language": "Rust",
-        "stars": 13564,
+        "stars": 13566,
         "forks": 0,
-        "starsPerHour": 25.8,
-        "starsDelta": 186,
+        "starsPerHour": 25.9,
+        "starsDelta": 188,
         "starsToday": 648,
         "velocitySource": "measured-1h",
         "sparkline": [
@@ -2775,8 +2775,8 @@
         "description": "A 3D modeling, lighting and rendering engine for AI agents. One 1.16 MB file, no dependencies.",
         "language": "Python",
         "stars": 3330,
-        "forks": 293,
-        "starsPerHour": 24.2,
+        "forks": 294,
+        "starsPerHour": 24,
         "starsDelta": 174,
         "velocitySource": "measured-1h",
         "sparkline": [
@@ -2796,10 +2796,10 @@
         "url": "https://github.com/google/skills",
         "description": "Agent Skills for Google products and technologies",
         "language": "Python",
-        "stars": 26978,
+        "stars": 26980,
         "forks": 0,
-        "starsPerHour": 23,
-        "starsDelta": 166,
+        "starsPerHour": 23.1,
+        "starsDelta": 168,
         "starsToday": 430,
         "velocitySource": "measured-1h",
         "sparkline": [
@@ -2818,7 +2818,7 @@
         "language": "TypeScript",
         "stars": 128799,
         "forks": 0,
-        "starsPerHour": 22.5,
+        "starsPerHour": 22.3,
         "starsDelta": 162,
         "starsToday": 534,
         "velocitySource": "measured-1h",
@@ -2836,10 +2836,10 @@
         "url": "https://github.com/MengTo/Skills",
         "description": "Agent skills for designers and builders using Codex, Claude, Cursor, and other AI coding agents. At DesignCode, I teach courses on using AI tools to build apps and games.",
         "language": "HTML",
-        "stars": 13427,
+        "stars": 13430,
         "forks": 0,
-        "starsPerHour": 22.1,
-        "starsDelta": 159,
+        "starsPerHour": 22.3,
+        "starsDelta": 162,
         "starsToday": 571,
         "velocitySource": "measured-1h",
         "sparkline": [
@@ -2860,7 +2860,7 @@
         "language": "C++",
         "stars": 12397,
         "forks": 0,
-        "starsPerHour": 21.5,
+        "starsPerHour": 21.3,
         "starsDelta": 155,
         "starsToday": 494,
         "velocitySource": "measured-1h",
@@ -2880,10 +2880,10 @@
         "url": "https://github.com/jonathanmuller/NoModem",
         "description": "LTE on a $5 ESP32-S3: no modem chip, no SIM card. The Wi-Fi radio becomes a software-defined LTE phone with a SoftSIM, real IP, UDP and TCP sockets. Includes a receive-only cell scanner.",
         "language": "C",
-        "stars": 10836,
-        "forks": 1411,
-        "starsPerHour": 21.2,
-        "starsDelta": 153,
+        "stars": 10838,
+        "forks": 1412,
+        "starsPerHour": 21.3,
+        "starsDelta": 155,
         "velocitySource": "measured-1h",
         "sparkline": [
           16,
@@ -2902,10 +2902,10 @@
         "url": "https://github.com/pbakaus/impeccable",
         "description": "The design vocabulary for your coding agent. Steer with polish and bolder, review with critique and audit, catch AI slop before it ships.",
         "language": "Rust",
-        "stars": 129981,
+        "stars": 129982,
         "forks": 0,
         "starsPerHour": 21.1,
-        "starsDelta": 152,
+        "starsDelta": 153,
         "starsToday": 468,
         "velocitySource": "measured-1h",
         "sparkline": [
@@ -2924,10 +2924,10 @@
         "url": "https://github.com/ruvnet/RuView",
         "description": "π RuView turns commodity WiFi signals into real-time spatial intelligence, vital sign monitoring, and presence detection — all without a single pixel of video.",
         "language": "Rust",
-        "stars": 109960,
+        "stars": 109961,
         "forks": 0,
         "starsPerHour": 20.7,
-        "starsDelta": 149,
+        "starsDelta": 150,
         "starsToday": 1367,
         "velocitySource": "measured-1h",
         "sparkline": [
@@ -2946,7 +2946,7 @@
         "language": "HTML",
         "stars": 7712,
         "forks": 0,
-        "starsPerHour": 19.3,
+        "starsPerHour": 19.1,
         "starsDelta": 139,
         "starsToday": 495,
         "velocitySource": "measured-1h",
@@ -2964,10 +2964,10 @@
         "url": "https://github.com/NVIDIA/garak",
         "description": "the LLM vulnerability scanner",
         "language": "Python",
-        "stars": 12751,
+        "stars": 12753,
         "forks": 0,
-        "starsPerHour": 17.4,
-        "starsDelta": 125,
+        "starsPerHour": 17.5,
+        "starsDelta": 127,
         "starsToday": 508,
         "velocitySource": "measured-1h",
         "sparkline": [
@@ -2986,10 +2986,10 @@
         "url": "https://github.com/alibaba/open-code-review",
         "description": "Secure, fast, efficient, battle-tested at Alibaba's scale. Hybrid architecture code review tool: deterministic pipelines + LLM Agent, precise line-level comments, built-in multi-language ruleset (NPE, thread-safety, XSS, SQL injection), OpenAI & Anthropic compatible.",
         "language": "Go",
-        "stars": 60215,
+        "stars": 60216,
         "forks": 0,
         "starsPerHour": 17.2,
-        "starsDelta": 124,
+        "starsDelta": 125,
         "starsToday": 419,
         "velocitySource": "measured-1h",
         "sparkline": [
@@ -3006,17 +3006,17 @@
         "url": "https://github.com/thom-heinrich/piratecontextprotocol",
         "description": "A link is all you need to connect your LLM to anything you control. That's the premise behind PCP (Pirate Context Protocol). No plugin, SDK, or vendor approval. PCP writes over GET (we know it's evil) because opening a …",
         "language": "Python",
-        "stars": 345,
+        "stars": 346,
         "forks": 8,
-        "starsPerHour": 15.5,
-        "starsDelta": 112,
+        "starsPerHour": 15.6,
+        "starsDelta": 113,
         "velocitySource": "measured-1h",
         "sparkline": [
-          23,
-          36,
-          51,
-          67,
-          83,
+          24,
+          38,
+          54,
+          68,
+          84,
           100
         ],
         "isAiRelated": true,
@@ -3030,10 +3030,10 @@
         "url": "https://github.com/MiG-NJU/MiniSkydive",
         "description": "✨✨MiniSkydive: Exploring Open-Source Full-Duplex Agents for Real-Time Computer Use and Interaction",
         "language": "Python",
-        "stars": 826,
+        "stars": 827,
         "forks": 94,
-        "starsPerHour": 13.7,
-        "starsDelta": 99,
+        "starsPerHour": 13.8,
+        "starsDelta": 100,
         "velocitySource": "measured-1h",
         "sparkline": [
           16,
@@ -3046,6 +3046,30 @@
       },
       {
         "rank": 35,
+        "fullName": "context-dot-dev/slopsans",
+        "owner": "context-dot-dev",
+        "name": "slopsans",
+        "url": "https://github.com/context-dot-dev/slopsans",
+        "description": "An OpenType font that underlines AI clichés as you type. Try it locally in your browser.",
+        "language": "Python",
+        "stars": 189,
+        "forks": 4,
+        "starsPerHour": 13.1,
+        "starsDelta": 13,
+        "velocitySource": "new-repo-rate",
+        "sparkline": [
+          23,
+          46,
+          61,
+          66,
+          85,
+          100
+        ],
+        "isAiRelated": true,
+        "createdAt": "2026-12-22T22:20:32Z"
+      },
+      {
+        "rank": 36,
         "fullName": "sudo-kw/wasmshake",
         "owner": "sudo-kw",
         "name": "wasmshake",
@@ -3054,7 +3078,7 @@
         "language": "Odin",
         "stars": 279,
         "forks": 7,
-        "starsPerHour": 13,
+        "starsPerHour": 12.9,
         "starsDelta": 94,
         "velocitySource": "measured-1h",
         "sparkline": [
@@ -3069,30 +3093,6 @@
         "createdAt": "2026-12-20T11:28:58Z"
       },
       {
-        "rank": 36,
-        "fullName": "context-dot-dev/slopsans",
-        "owner": "context-dot-dev",
-        "name": "slopsans",
-        "url": "https://github.com/context-dot-dev/slopsans",
-        "description": "An OpenType font that underlines AI clichés as you type. Try it locally in your browser.",
-        "language": "Python",
-        "stars": 185,
-        "forks": 4,
-        "starsPerHour": 12.9,
-        "starsDelta": 13,
-        "velocitySource": "new-repo-rate",
-        "sparkline": [
-          33,
-          38,
-          49,
-          77,
-          93,
-          100
-        ],
-        "isAiRelated": true,
-        "createdAt": "2026-12-22T22:20:32Z"
-      },
-      {
         "rank": 37,
         "fullName": "mvanhorn/last30days-skill",
         "owner": "mvanhorn",
@@ -3100,10 +3100,10 @@
         "url": "https://github.com/mvanhorn/last30days-skill",
         "description": "The #1 agentic social search engine. AI agent skill that researches any topic across Reddit, X, YouTube, TikTok, HN, Polymarket & 15+ sources.",
         "language": "Python",
-        "stars": 86974,
+        "stars": 86976,
         "forks": 0,
-        "starsPerHour": 12.2,
-        "starsDelta": 88,
+        "starsPerHour": 12.4,
+        "starsDelta": 90,
         "starsToday": 315,
         "velocitySource": "measured-1h",
         "sparkline": [
@@ -3122,7 +3122,7 @@
         "language": "C++",
         "stars": 3470,
         "forks": 520,
-        "starsPerHour": 11.4,
+        "starsPerHour": 11.3,
         "starsDelta": 82,
         "velocitySource": "measured-1h",
         "sparkline": [
@@ -3168,7 +3168,7 @@
         "language": "TypeScript",
         "stars": 84931,
         "forks": 0,
-        "starsPerHour": 10.8,
+        "starsPerHour": 10.7,
         "starsDelta": 78,
         "starsToday": 291,
         "velocitySource": "measured-1h",
@@ -3186,10 +3186,10 @@
         "url": "https://github.com/twbs/bootstrap",
         "description": "The most popular HTML, CSS, and JavaScript framework for developing responsive, mobile first projects on the web.",
         "language": "JavaScript",
-        "stars": 175543,
+        "stars": 175544,
         "forks": 0,
-        "starsPerHour": 10.5,
-        "starsDelta": 76,
+        "starsPerHour": 10.6,
+        "starsDelta": 77,
         "starsToday": 310,
         "velocitySource": "measured-1h",
         "sparkline": [
@@ -3206,10 +3206,10 @@
         "url": "https://github.com/qybaihe/skyphone",
         "description": "Talk to your Android phone: a single-binary Rust CLI that streams your phone screen to ChatGPT's Skydive realtime computer-use engine over WebRTC and executes voice or text commands in real time.",
         "language": "Rust",
-        "stars": 915,
+        "stars": 917,
         "forks": 141,
-        "starsPerHour": 10,
-        "starsDelta": 72,
+        "starsPerHour": 10.2,
+        "starsDelta": 74,
         "velocitySource": "measured-1h",
         "sparkline": [
           16,
@@ -3222,6 +3222,51 @@
       },
       {
         "rank": 43,
+        "fullName": "Zambrini/squirrel-view-opus-5-6",
+        "owner": "Zambrini",
+        "name": "squirrel-view-opus-5-6",
+        "url": "https://github.com/Zambrini/squirrel-view-opus-5-6",
+        "description": "Squirrel View by Claude Opus 5.6. A procedural 30-second film built with Python and Blender Cycles, including synthesized sound.",
+        "language": "Python",
+        "stars": 206,
+        "forks": 24,
+        "starsPerHour": 9.8,
+        "starsDelta": 71,
+        "velocitySource": "measured-1h",
+        "sparkline": [
+          27,
+          44,
+          63,
+          71,
+          87,
+          100
+        ],
+        "isAiRelated": true,
+        "createdAt": "2026-12-22T15:05:10Z"
+      },
+      {
+        "rank": 44,
+        "fullName": "PycKamil/skyfall",
+        "owner": "PycKamil",
+        "name": "skyfall",
+        "url": "https://github.com/PycKamil/skyfall",
+        "description": "A local-first macOS computer-use agent powered by Gemma and Apple Core AI. It understands your screen and proposes actions without sending data to the cloud.",
+        "language": "Swift",
+        "stars": 824,
+        "forks": 49,
+        "starsPerHour": 9.6,
+        "starsDelta": 10,
+        "velocitySource": "new-repo-rate",
+        "sparkline": [
+          16,
+          26,
+          100
+        ],
+        "isAiRelated": true,
+        "createdAt": "2026-12-19T22:45:06Z"
+      },
+      {
+        "rank": 45,
         "fullName": "taylorotwell/tables",
         "owner": "taylorotwell",
         "name": "tables",
@@ -3230,7 +3275,7 @@
         "language": "Rust",
         "stars": 248,
         "forks": 21,
-        "starsPerHour": 9.7,
+        "starsPerHour": 9.6,
         "starsDelta": 70,
         "velocitySource": "measured-1h",
         "sparkline": [
@@ -3245,52 +3290,27 @@
         "createdAt": "2026-12-22T14:21:04Z"
       },
       {
-        "rank": 44,
-        "fullName": "Zambrini/squirrel-view-opus-5-6",
-        "owner": "Zambrini",
-        "name": "squirrel-view-opus-5-6",
-        "url": "https://github.com/Zambrini/squirrel-view-opus-5-6",
-        "description": "Squirrel View by Claude Opus 5.6. A procedural 30-second film built with Python and Blender Cycles, including synthesized sound.",
-        "language": "Python",
-        "stars": 204,
-        "forks": 24,
-        "starsPerHour": 9.6,
-        "starsDelta": 69,
+        "rank": 46,
+        "fullName": "THU-MAIC/OpenMAIC",
+        "owner": "THU-MAIC",
+        "name": "OpenMAIC",
+        "url": "https://github.com/THU-MAIC/OpenMAIC",
+        "description": "Open Multi-Agent Interactive Classroom — Get an immersive, multi-agent learning experience in just one click",
+        "language": "TypeScript",
+        "stars": 48872,
+        "forks": 0,
+        "starsPerHour": 9.1,
+        "starsDelta": 66,
+        "starsToday": 273,
         "velocitySource": "measured-1h",
         "sparkline": [
-          25,
-          40,
-          57,
-          69,
-          85,
-          100
+          100,
+          72
         ],
-        "isAiRelated": true,
-        "createdAt": "2026-12-22T15:05:10Z"
+        "isAiRelated": true
       },
       {
-        "rank": 45,
-        "fullName": "PycKamil/skyfall",
-        "owner": "PycKamil",
-        "name": "skyfall",
-        "url": "https://github.com/PycKamil/skyfall",
-        "description": "A local-first macOS computer-use agent powered by Gemma and Apple Core AI. It understands your screen and proposes actions without sending data to the cloud.",
-        "language": "Swift",
-        "stars": 814,
-        "forks": 49,
-        "starsPerHour": 9.5,
-        "starsDelta": 10,
-        "velocitySource": "new-repo-rate",
-        "sparkline": [
-          16,
-          26,
-          100
-        ],
-        "isAiRelated": true,
-        "createdAt": "2026-12-19T22:45:06Z"
-      },
-      {
-        "rank": 46,
+        "rank": 47,
         "fullName": "1jehuang/jcode",
         "owner": "1jehuang",
         "name": "jcode",
@@ -3299,7 +3319,7 @@
         "language": "Rust",
         "stars": 23862,
         "forks": 0,
-        "starsPerHour": 9.2,
+        "starsPerHour": 9.1,
         "starsDelta": 66,
         "starsToday": 269,
         "velocitySource": "measured-1h",
@@ -3308,26 +3328,6 @@
           100,
           98,
           57
-        ],
-        "isAiRelated": true
-      },
-      {
-        "rank": 47,
-        "fullName": "THU-MAIC/OpenMAIC",
-        "owner": "THU-MAIC",
-        "name": "OpenMAIC",
-        "url": "https://github.com/THU-MAIC/OpenMAIC",
-        "description": "Open Multi-Agent Interactive Classroom — Get an immersive, multi-agent learning experience in just one click",
-        "language": "TypeScript",
-        "stars": 48870,
-        "forks": 0,
-        "starsPerHour": 8.9,
-        "starsDelta": 64,
-        "starsToday": 273,
-        "velocitySource": "measured-1h",
-        "sparkline": [
-          100,
-          72
         ],
         "isAiRelated": true
       },
@@ -3341,7 +3341,7 @@
         "language": "Python",
         "stars": 61483,
         "forks": 0,
-        "starsPerHour": 8.6,
+        "starsPerHour": 8.5,
         "starsDelta": 62,
         "starsToday": 155,
         "velocitySource": "measured-1h",
@@ -3359,10 +3359,10 @@
         "url": "https://github.com/zhu-j-faceonlive/Chotu-TTS",
         "description": "One-megabyte streaming text-to-speech (TTS). Runs ~100x real time on a single CPU core, offline, in Python or in the browser via ONNX + WebAssembly. Built for LLM voice agents and edge devices.",
         "language": "JavaScript",
-        "stars": 383,
+        "stars": 384,
         "forks": 7,
-        "starsPerHour": 7.9,
-        "starsDelta": 57,
+        "starsPerHour": 8,
+        "starsDelta": 58,
         "velocitySource": "measured-1h",
         "sparkline": [
           16,
@@ -3381,10 +3381,10 @@
         "url": "https://github.com/usestrix/strix",
         "description": "Open-source AI penetration testing tool to find and fix your app’s vulnerabilities.",
         "language": "Python",
-        "stars": 81824,
+        "stars": 81826,
         "forks": 0,
-        "starsPerHour": 7.6,
-        "starsDelta": 55,
+        "starsPerHour": 7.8,
+        "starsDelta": 57,
         "starsToday": 215,
         "velocitySource": "measured-1h",
         "sparkline": [
@@ -3409,11 +3409,11 @@
       "hot-topics_4925488c2661",
       "hot-topics_aed43cad11e6",
       "hot-topics_4d37328ac4dd",
-      "hot-topics_9735fd2a312b",
       "hot-topics_d4f73e95ca68",
-      "hot-topics_9dda02951f7a",
-      "hot-topics_58711d353424",
-      "hot-topics_01285d101ffa"
+      "hot-topics_14bbae206143",
+      "hot-topics_3d0bbf75dc74",
+      "hot-topics_9735fd2a312b",
+      "hot-topics_f887c53e9a5b"
     ],
     "xiaohongshu": {
       "titles": [
@@ -3421,24 +3421,24 @@
         "刚冲上热榜：上海：打车改革阵痛期请大家…",
         "普通人必看！上海：打车改革阵痛期请大家…"
       ],
-      "body": "今天刷到这条热榜直接惊呆了，评论区已经吵翻 👇\n\n📌 刚发生了什么？\n「上海：打车改革阵痛期请大家谅解」瞬间冲上 全网热榜 热门！\n\n🔥 为什么大家都在讨论？\n全网正在刷屏的实时高热话题（热度 7,547,331），情绪共鸣强、大众讨论度高，适合立刻二创蹭热点。\n\n💡 冷静扒完背后的 3 个真相：\n1️⃣ 表面看是一次热闹事件，但其实戳中了当下大多数人最在意的痛点\n2️⃣ 对我们普通人最直接的影响：准备 AI / 研发岗位跳槽、面试复盘与薪资谈判的职场人\n3️⃣ 接下来更值得关注的信号：想调整技术栈方向、避开被自动化替代岗位的开发者\n\n✅ 给普通人的 1 条实用建议：\n别光跟着吃瓜焦虑，先收藏这篇，看懂背后逻辑再做决定才不吃亏！\n\n👇 评论区说说你的真实看法：这件事你站哪一边？",
+      "body": "今天刷到这条热榜直接惊呆了，评论区已经吵翻 👇\n\n📌 刚发生了什么？\n「上海：打车改革阵痛期请大家谅解」瞬间冲上 全网热榜 热门！\n\n🔥 为什么大家都在讨论？\n全网超 765 万 关注的热议焦点，戳中无数普通人的真实痛点，评论区观点已经彻底分成两派。\n\n💡 冷静扒完背后的 3 个真相：\n1️⃣ 表面看是一次热闹事件，但其实戳中了当下大多数人最在意的痛点\n2️⃣ 对我们普通人最直接的影响：关心社会民生、消费体验与日常热点的普通网友\n3️⃣ 接下来更值得关注的信号：想快速看懂全网热搜背后真实利弊与趋势的观察者\n\n✅ 给普通人的 1 条实用建议：\n别光跟着吃瓜焦虑，先收藏这篇，看懂背后逻辑再做决定才不吃亏！\n\n👇 评论区说说你的真实看法：这件事你站哪一边？",
       "slides": [
         {
           "page": 1,
-          "heading": "全网都在吵翻的 AI 新变化",
+          "heading": "全网都在吵翻的热议话题",
           "subtext": "上海：打车改革阵痛期请大家谅解",
           "visualHint": "高对比杂志大字封面：大号黑体主标题 + 亮色爆款热榜角标"
         },
         {
           "page": 2,
           "heading": "为什么全网都在吵？",
-          "subtext": "全网正在刷屏的实时高热话题（热度 7,547,331），情绪共鸣强、大众讨论度高，适合立刻二创蹭热点。",
+          "subtext": "全网超 765 万 关注的热议焦点，戳中无数普通人的真实痛点，评论区观点已经彻底分成两派。",
           "visualHint": "热点核心事实卡片 + 全网热榜 热度背书"
         },
         {
           "page": 3,
           "heading": "普通人该怎么看？",
-          "subtext": "准备 AI / 研发岗位跳槽、面试复盘与薪资谈判的职场人；想调整技术栈方向、避开被自动化替代岗位的开发者",
+          "subtext": "关心社会民生、消费体验与日常热点的普通网友；想快速看懂全网热搜背后真实利弊与趋势的观察者",
           "visualHint": "极简要点拆解卡片，大白话讲透利弊与机会"
         },
         {
@@ -3449,20 +3449,20 @@
         }
       ],
       "hashtags": [
-        "#AI热点",
-        "#科技观察",
-        "#人工智能",
-        "#效率革命",
-        "#行业真相",
-        "#未来趋势",
-        "#热议话题",
+        "#全网热议",
+        "#热点解读",
+        "#社会观察",
+        "#真实看法",
+        "#普通人视角",
+        "#热搜话题",
+        "#干货分享",
         "#全网热榜",
-        "#科技职场热点"
+        "#大众热议"
       ],
       "pinnedComment": "原帖出处与完整实操清单已整理好！大家对「上海：打车改革阵痛期请大家谅解」还有什么疑问，评论区扣【清单】或直接留言交流～"
     },
     "douyin": {
-      "title": "全网都在吵翻的 AI 新变化！上海：打车改革阵痛期请大家谅解，看完少走半年弯路 #AI热点 #科技观察 #人工智能 #效率革命",
+      "title": "全网都在吵翻的热议话题！上海：打车改革阵痛期请大家谅解，看完少走半年弯路 #全网热议 #热点解读 #社会观察 #真实看法",
       "stopHook": "停一下！别再用去年的老思路看 AI 了——今日头条热榜 刚在 全网热榜 扔出一颗炸弹，半天刷爆全网！",
       "stayGap": "很多人看完第一反应是焦虑，但是最反常识的真相，其实藏在最后那个绝大多数人没注意到的细节里。",
       "emotionalArc": "跌→升→跌（抛出争议事件 → 拆解正反两派底层逻辑 → 结尾抛问引发评论区站队）",
@@ -3476,13 +3476,13 @@
         {
           "timeRange": "00:03 - 00:10",
           "visual": "快速切入 全网热榜 原帖高赞数据截图放大特写，红笔高亮关键句",
-          "voiceover": "很多人看完第一反应是焦虑，但是最反常识的真相，其实藏在最后那个绝大多数人没注意到的细节里。 原帖核心就一句话：全网正在刷屏的实时高热话题（热度 7,547,331），情绪共鸣强、大众讨论度高，适合立刻二创蹭热点。",
+          "voiceover": "很多人看完第一反应是焦虑，但是最反常识的真相，其实藏在最后那个绝大多数人没注意到的细节里。 原帖核心就一句话：全网超 765 万 关注的热议焦点，戳中无数普通人的真实痛点，评论区观点已经彻底分成两派。",
           "beatLogic": "STAY 信息缺口（抛出悬念，答案留到后半段）"
         },
         {
           "timeRange": "00:10 - 00:28",
           "visual": "左右分屏对比图：左边“传统耗时做法”灰暗，右边“新范式结果”高亮弹出数字",
-          "voiceover": "以前大家总觉得这只是极客圈的自嗨，但是这次完全不一样！你看它真正戳中的场景：第一，准备 AI / 研发岗位跳槽、面试复盘与薪资谈判的职场人；第二，想调整技术栈方向、避开被自动化替代岗位的开发者。",
+          "voiceover": "以前大家总觉得这只是极客圈的自嗨，但是这次完全不一样！你看它真正戳中的场景：第一，关心社会民生、消费体验与日常热点的普通网友；第二，想快速看懂全网热搜背后真实利弊与趋势的观察者。",
           "beatLogic": "FEEL Layer-3 情绪共鸣（但是 — 打破预期制造冲突）"
         },
         {
@@ -3499,15 +3499,15 @@
         }
       ],
       "hashtags": [
-        "#AI热点",
-        "#科技观察",
-        "#人工智能",
-        "#效率革命",
-        "#行业真相",
-        "#未来趋势",
-        "#热议话题",
+        "#全网热议",
+        "#热点解读",
+        "#社会观察",
+        "#真实看法",
+        "#普通人视角",
+        "#热搜话题",
+        "#干货分享",
         "#全网热榜",
-        "#科技职场热点"
+        "#大众热议"
       ],
       "pinnedComment": "这波变化你站哪一边？评论区留下你的行业/岗位，我抽 5 位帮你拆解具体落地用法 👇"
     }
@@ -3569,7 +3569,7 @@
       "viralScore": 59,
       "normalizedHotScore": 100,
       "publishedAt": "2026-12-22T20:12:56.000Z",
-      "fetchedAt": "2026-12-23T12:40:50.693Z",
+      "fetchedAt": "2026-12-23T12:44:19.784Z",
       "isLastHour": false,
       "language": "en"
     },
@@ -3624,7 +3624,7 @@
       "viralScore": 49,
       "normalizedHotScore": 100,
       "publishedAt": "2026-12-23T10:29:47.000Z",
-      "fetchedAt": "2026-12-23T12:40:50.693Z",
+      "fetchedAt": "2026-12-23T12:44:19.784Z",
       "isLastHour": false,
       "language": "en"
     },
@@ -3678,7 +3678,7 @@
       "viralScore": 18,
       "normalizedHotScore": 100,
       "publishedAt": "2026-12-22T23:58:27.000Z",
-      "fetchedAt": "2026-12-23T12:40:50.693Z",
+      "fetchedAt": "2026-12-23T12:44:19.784Z",
       "isLastHour": false,
       "language": "en"
     },
@@ -3733,7 +3733,7 @@
       "viralScore": 43,
       "normalizedHotScore": 100,
       "publishedAt": "2026-12-23T07:44:11.000Z",
-      "fetchedAt": "2026-12-23T12:40:50.693Z",
+      "fetchedAt": "2026-12-23T12:44:19.784Z",
       "isLastHour": false,
       "language": "en"
     },
@@ -3788,8 +3788,8 @@
       "aiScore": 9.6,
       "viralScore": 99,
       "normalizedHotScore": 100,
-      "publishedAt": "2026-12-23T07:40:50.693Z",
-      "fetchedAt": "2026-12-23T12:40:50.693Z",
+      "publishedAt": "2026-12-23T07:44:19.784Z",
+      "fetchedAt": "2026-12-23T12:44:19.784Z",
       "isLastHour": false,
       "language": "zh"
     },
@@ -3835,8 +3835,8 @@
       "aiScore": 9.6,
       "viralScore": 51,
       "normalizedHotScore": 100,
-      "publishedAt": "2026-12-23T12:26:50.693Z",
-      "fetchedAt": "2026-12-23T12:40:50.693Z",
+      "publishedAt": "2026-12-23T12:30:19.784Z",
+      "fetchedAt": "2026-12-23T12:44:19.784Z",
       "isLastHour": true,
       "subreddit": "r/LocalLLaMA",
       "language": "en"
@@ -3885,8 +3885,8 @@
       "aiScore": 9.6,
       "viralScore": 99,
       "normalizedHotScore": 100,
-      "publishedAt": "2026-12-23T10:40:50.693Z",
-      "fetchedAt": "2026-12-23T12:40:50.693Z",
+      "publishedAt": "2026-12-23T10:44:19.784Z",
+      "fetchedAt": "2026-12-23T12:44:19.784Z",
       "isLastHour": false,
       "language": "zh"
     },
@@ -3933,8 +3933,8 @@
       "aiScore": 9.5,
       "viralScore": 99,
       "normalizedHotScore": 100,
-      "publishedAt": "2026-12-23T12:04:50.693Z",
-      "fetchedAt": "2026-12-23T12:40:50.693Z",
+      "publishedAt": "2026-12-23T12:08:19.784Z",
+      "fetchedAt": "2026-12-23T12:44:19.784Z",
       "isLastHour": true,
       "language": "zh"
     },
@@ -3982,7 +3982,7 @@
       "viralScore": 18,
       "normalizedHotScore": 96,
       "publishedAt": "2026-12-21T19:00:00.000Z",
-      "fetchedAt": "2026-12-23T12:40:50.693Z",
+      "fetchedAt": "2026-12-23T12:44:19.784Z",
       "isLastHour": false,
       "language": "en"
     },
@@ -3993,15 +3993,15 @@
       "isDemo": false,
       "titleZh": "上海：打车改革阵痛期请大家谅解",
       "originalTitle": "上海：打车改革阵痛期请大家谅解",
-      "attractiveHook": "全网正在刷屏的实时高热话题（热度 7,547,331），情绪共鸣强、大众讨论度高，适合立刻二创蹭热点。",
-      "summaryZh": "全网实时热议话题（头条热度 755 万）：「上海：打车改革阵痛期请大家谅解」。话题讨论度极高、大众情绪共鸣强，适合切入观点解读、避坑盘点或普通人影响分析进行小红书/抖音二创。",
+      "attractiveHook": "全网超 765 万 关注的热议焦点，戳中无数普通人的真实痛点，评论区观点已经彻底分成两派。",
+      "summaryZh": "全网实时热议焦点（热度 765 万）：「上海：打车改革阵痛期请大家谅解」，引发大量网友围观讨论，正反两派观点正在评论区激烈交锋。",
       "useCases": [
-        "准备 AI / 研发岗位跳槽、面试复盘与薪资谈判的职场人",
-        "想调整技术栈方向、避开被自动化替代岗位的开发者"
+        "关心社会民生、消费体验与日常热点的普通网友",
+        "想快速看懂全网热搜背后真实利弊与趋势的观察者"
       ],
       "keyTakeaways": [
-        "来源信号：今日头条 · 全网实时热榜（热度 7,547,331）",
-        "全网实时热议话题（头条热度 755 万）：「上海：打车改革阵痛期请大家谅解」。话题讨论度极高、大众情绪共鸣强，适合切入观点解读、避坑盘点或普通人影响分析进行小红书/抖音二创。"
+        "来源信号：今日头条 · 全网实时热榜（热度 7,652,170）",
+        "全网实时热议焦点（热度 765 万）：「上海：打车改革阵痛期请大家谅解」，引发大量网友围观讨论，正反两派观点正在评论区激烈交锋。"
       ],
       "url": "https://www.toutiao.com/trending/7721670567514079282/",
       "author": {
@@ -4013,18 +4013,18 @@
       },
       "metrics": {
         "primaryLabel": "热度",
-        "primaryValue": 7547331
+        "primaryValue": 7652170
       },
       "category": "industry-trends",
       "tags": [
         "全网热榜",
-        "科技职场热点"
+        "大众热议"
       ],
-      "aiScore": 8.8,
+      "aiScore": 8.5,
       "viralScore": 99,
       "normalizedHotScore": 100,
-      "publishedAt": "2026-12-23T12:40:50.693Z",
-      "fetchedAt": "2026-12-23T12:40:50.693Z",
+      "publishedAt": "2026-12-23T12:44:19.784Z",
+      "fetchedAt": "2026-12-23T12:44:19.784Z",
       "isLastHour": true,
       "language": "zh"
     },
@@ -4035,15 +4035,15 @@
       "isDemo": false,
       "titleZh": "副局长退休后“领薪”120万",
       "originalTitle": "副局长退休后“领薪”120万",
-      "attractiveHook": "全网正在刷屏的实时高热话题（热度 5,591,200），情绪共鸣强、大众讨论度高，适合立刻二创蹭热点。",
-      "summaryZh": "全网实时热议话题（头条热度 559 万）：「副局长退休后“领薪”120万」。话题讨论度极高、大众情绪共鸣强，适合切入观点解读、避坑盘点或普通人影响分析进行小红书/抖音二创。",
+      "attractiveHook": "全网超 627 万 关注的热议焦点，戳中无数普通人的真实痛点，评论区观点已经彻底分成两派。",
+      "summaryZh": "全网实时热议焦点（热度 627 万）：「副局长退休后“领薪”120万」，引发大量网友围观讨论，正反两派观点正在评论区激烈交锋。",
       "useCases": [
         "准备 AI / 研发岗位跳槽、面试复盘与薪资谈判的职场人",
         "想调整技术栈方向、避开被自动化替代岗位的开发者"
       ],
       "keyTakeaways": [
-        "来源信号：今日头条 · 全网实时热榜（热度 5,591,200）",
-        "全网实时热议话题（头条热度 559 万）：「副局长退休后“领薪”120万」。话题讨论度极高、大众情绪共鸣强，适合切入观点解读、避坑盘点或普通人影响分析进行小红书/抖音二创。"
+        "来源信号：今日头条 · 全网实时热榜（热度 6,265,067）",
+        "全网实时热议焦点（热度 627 万）：「副局长退休后“领薪”120万」，引发大量网友围观讨论，正反两派观点正在评论区激烈交锋。"
       ],
       "url": "https://www.toutiao.com/trending/7722391935685526054/",
       "author": {
@@ -4055,18 +4055,102 @@
       },
       "metrics": {
         "primaryLabel": "热度",
-        "primaryValue": 5591200
+        "primaryValue": 6265067
       },
       "category": "industry-trends",
       "tags": [
         "全网热榜",
-        "科技职场热点"
+        "大众热议"
       ],
-      "aiScore": 8.8,
+      "aiScore": 8.5,
       "viralScore": 99,
+      "normalizedHotScore": 99,
+      "publishedAt": "2026-12-23T12:44:19.784Z",
+      "fetchedAt": "2026-12-23T12:44:19.784Z",
+      "isLastHour": true,
+      "language": "zh"
+    },
+    {
+      "id": "hot-topics_14bbae206143",
+      "platform": "hot-topics",
+      "sourceName": "今日头条 · 全网实时热榜",
+      "isDemo": false,
+      "titleZh": "美对华芯片管制走向立法固化",
+      "originalTitle": "美对华芯片管制走向立法固化",
+      "attractiveHook": "全网超 567 万 关注的热议焦点，戳中无数普通人的真实痛点，评论区观点已经彻底分成两派。",
+      "summaryZh": "全网实时热议焦点（热度 567 万）：「美对华芯片管制走向立法固化」，引发大量网友围观讨论，正反两派观点正在评论区激烈交锋。",
+      "useCases": [
+        "关心社会民生、消费体验与日常热点的普通网友",
+        "想快速看懂全网热搜背后真实利弊与趋势的观察者"
+      ],
+      "keyTakeaways": [
+        "来源信号：今日头条 · 全网实时热榜（热度 5,668,867）",
+        "全网实时热议焦点（热度 567 万）：「美对华芯片管制走向立法固化」，引发大量网友围观讨论，正反两派观点正在评论区激烈交锋。"
+      ],
+      "url": "https://www.toutiao.com/trending/7722464837120298538/",
+      "author": {
+        "name": "今日头条热榜"
+      },
+      "media": {
+        "type": "image",
+        "thumbnailUrl": "https://p3-sign.toutiaoimg.com/tos-cn-i-qvj2lq49k0/23989b0c17f24f8bacefbfc131d5a55d~tplv-tt-shrink:960:540.jpeg?_iz=30575&from=sign_default&lk3s=8d617dac&x-expires=1800576000&x-signature=fnkXX44lLNqxQZSNWAZs3tAxDhg%3D"
+      },
+      "metrics": {
+        "primaryLabel": "热度",
+        "primaryValue": 5668867
+      },
+      "category": "industry-trends",
+      "tags": [
+        "全网热榜",
+        "大众热议"
+      ],
+      "aiScore": 8.5,
+      "viralScore": 94,
       "normalizedHotScore": 98,
-      "publishedAt": "2026-12-23T12:40:50.693Z",
-      "fetchedAt": "2026-12-23T12:40:50.693Z",
+      "publishedAt": "2026-12-23T12:44:19.784Z",
+      "fetchedAt": "2026-12-23T12:44:19.784Z",
+      "isLastHour": true,
+      "language": "zh"
+    },
+    {
+      "id": "hot-topics_3d0bbf75dc74",
+      "platform": "hot-topics",
+      "sourceName": "今日头条 · 全网实时热榜",
+      "isDemo": false,
+      "titleZh": "航天员返回后为何比在太空瘦",
+      "originalTitle": "航天员返回后为何比在太空瘦",
+      "attractiveHook": "全网超 513 万 关注的热议焦点，戳中无数普通人的真实痛点，评论区观点已经彻底分成两派。",
+      "summaryZh": "全网实时热议焦点（热度 513 万）：「航天员返回后为何比在太空瘦」，引发大量网友围观讨论，正反两派观点正在评论区激烈交锋。",
+      "useCases": [
+        "关心社会民生、消费体验与日常热点的普通网友",
+        "想快速看懂全网热搜背后真实利弊与趋势的观察者"
+      ],
+      "keyTakeaways": [
+        "来源信号：今日头条 · 全网实时热榜（热度 5,129,403）",
+        "全网实时热议焦点（热度 513 万）：「航天员返回后为何比在太空瘦」，引发大量网友围观讨论，正反两派观点正在评论区激烈交锋。"
+      ],
+      "url": "https://www.toutiao.com/trending/7722446224074214955/",
+      "author": {
+        "name": "今日头条热榜"
+      },
+      "media": {
+        "type": "image",
+        "thumbnailUrl": "https://p3-sign.toutiaoimg.com/tos-cn-i-qvj2lq49k0/dc08fbc3c0614b9daa86b6cf8b33486f~tplv-tt-shrink:960:540.jpeg?_iz=30575&from=sign_default&lk3s=8d617dac&x-expires=1800576000&x-signature=GN%2FH0TStT7GaaK7ic%2F4ND8l9Kks%3D"
+      },
+      "metrics": {
+        "primaryLabel": "热度",
+        "primaryValue": 5129403
+      },
+      "category": "industry-trends",
+      "tags": [
+        "全网热榜",
+        "大众热议"
+      ],
+      "aiScore": 8.5,
+      "viralScore": 94,
+      "normalizedHotScore": 98,
+      "publishedAt": "2026-12-23T12:44:19.784Z",
+      "fetchedAt": "2026-12-23T12:44:19.784Z",
       "isLastHour": true,
       "language": "zh"
     },
@@ -4077,15 +4161,15 @@
       "isDemo": false,
       "titleZh": "60万豪车被车主吐槽按键像电饭煲",
       "originalTitle": "60万豪车被车主吐槽按键像电饭煲",
-      "attractiveHook": "全网正在刷屏的实时高热话题（热搜指数 4,640,000），情绪共鸣强、大众讨论度高，适合立刻二创蹭热点。",
-      "summaryZh": "百度热搜实时飙升话题：「60万豪车被车主吐槽按键像电饭煲」，大众搜索热度居高不下，非常适合提炼反差观点或生活/职场启示做成图文与短视频。",
+      "attractiveHook": "全网超 464 万 关注的热议焦点，戳中无数普通人的真实痛点，评论区观点已经彻底分成两派。",
+      "summaryZh": "百度热搜实时飙升话题：「60万豪车被车主吐槽按键像电饭煲」，全网搜索热度持续攀升，引发广泛热议与围观。",
       "useCases": [
-        "准备 AI / 研发岗位跳槽、面试复盘与薪资谈判的职场人",
-        "想调整技术栈方向、避开被自动化替代岗位的开发者"
+        "关心社会民生、消费体验与日常热点的普通网友",
+        "想快速看懂全网热搜背后真实利弊与趋势的观察者"
       ],
       "keyTakeaways": [
         "来源信号：百度实时热搜榜（热搜指数 4,640,000）",
-        "百度热搜实时飙升话题：「60万豪车被车主吐槽按键像电饭煲」，大众搜索热度居高不下，非常适合提炼反差观点或生活/职场启示做成图文与短视频。"
+        "百度热搜实时飙升话题：「60万豪车被车主吐槽按键像电饭煲」，全网搜索热度持续攀升，引发广泛热议与围观。"
       ],
       "url": "https://m.baidu.com/s?word=60%E4%B8%87%E8%B1%AA%E8%BD%A6%E8%A2%AB%E8%BD%A6%E4%B8%BB%E5%90%90%E6%A7%BD%E6%8C%89%E9%94%AE%E5%83%8F%E7%94%B5%E9%A5%AD%E7%85%B2&sa=fyb_news",
       "author": {
@@ -4101,13 +4185,13 @@
       "category": "industry-trends",
       "tags": [
         "百度热搜",
-        "科技消费热点"
+        "全民热议"
       ],
-      "aiScore": 8.8,
+      "aiScore": 8.5,
       "viralScore": 99,
       "normalizedHotScore": 97,
-      "publishedAt": "2026-12-23T12:40:50.693Z",
-      "fetchedAt": "2026-12-23T12:40:50.693Z",
+      "publishedAt": "2026-12-23T12:44:19.784Z",
+      "fetchedAt": "2026-12-23T12:44:19.784Z",
       "isLastHour": true,
       "language": "zh"
     },
@@ -4118,15 +4202,15 @@
       "isDemo": false,
       "titleZh": "2026年最后一场寒潮来了",
       "originalTitle": "2026年最后一场寒潮来了",
-      "attractiveHook": "全网正在刷屏的实时高热话题（热搜指数 4,480,000），情绪共鸣强、大众讨论度高，适合立刻二创蹭热点。",
-      "summaryZh": "百度热搜实时飙升话题：「2026年最后一场寒潮来了」，大众搜索热度居高不下，非常适合提炼反差观点或生活/职场启示做成图文与短视频。",
+      "attractiveHook": "全网超 448 万 关注的热议焦点，戳中无数普通人的真实痛点，评论区观点已经彻底分成两派。",
+      "summaryZh": "百度热搜实时飙升话题：「2026年最后一场寒潮来了」，全网搜索热度持续攀升，引发广泛热议与围观。",
       "useCases": [
-        "准备 AI / 研发岗位跳槽、面试复盘与薪资谈判的职场人",
-        "想调整技术栈方向、避开被自动化替代岗位的开发者"
+        "关心社会民生、消费体验与日常热点的普通网友",
+        "想快速看懂全网热搜背后真实利弊与趋势的观察者"
       ],
       "keyTakeaways": [
         "来源信号：百度实时热搜榜（热搜指数 4,480,000）",
-        "百度热搜实时飙升话题：「2026年最后一场寒潮来了」，大众搜索热度居高不下，非常适合提炼反差观点或生活/职场启示做成图文与短视频。"
+        "百度热搜实时飙升话题：「2026年最后一场寒潮来了」，全网搜索热度持续攀升，引发广泛热议与围观。"
       ],
       "url": "https://m.baidu.com/s?word=2026%E5%B9%B4%E6%9C%80%E5%90%8E%E4%B8%80%E5%9C%BA%E5%AF%92%E6%BD%AE%E6%9D%A5%E4%BA%86&sa=fyb_news",
       "author": {
@@ -4144,11 +4228,11 @@
         "百度热搜",
         "全民热议"
       ],
-      "aiScore": 8.8,
-      "viralScore": 99,
+      "aiScore": 8.5,
+      "viralScore": 94,
       "normalizedHotScore": 97,
-      "publishedAt": "2026-12-23T12:40:50.693Z",
-      "fetchedAt": "2026-12-23T12:40:50.693Z",
+      "publishedAt": "2026-12-23T12:44:19.784Z",
+      "fetchedAt": "2026-12-23T12:44:19.784Z",
       "isLastHour": true,
       "language": "zh"
     },
@@ -4159,15 +4243,15 @@
       "isDemo": false,
       "titleZh": "上海：打车改革阵痛期不便请谅解",
       "originalTitle": "上海：打车改革阵痛期不便请谅解",
-      "attractiveHook": "全网正在刷屏的实时高热话题（热搜指数 4,160,000），情绪共鸣强、大众讨论度高，适合立刻二创蹭热点。",
-      "summaryZh": "百度热搜实时飙升话题：「上海：打车改革阵痛期不便请谅解」，大众搜索热度居高不下，非常适合提炼反差观点或生活/职场启示做成图文与短视频。",
+      "attractiveHook": "全网超 416 万 关注的热议焦点，戳中无数普通人的真实痛点，评论区观点已经彻底分成两派。",
+      "summaryZh": "百度热搜实时飙升话题：「上海：打车改革阵痛期不便请谅解」，全网搜索热度持续攀升，引发广泛热议与围观。",
       "useCases": [
-        "准备 AI / 研发岗位跳槽、面试复盘与薪资谈判的职场人",
-        "想调整技术栈方向、避开被自动化替代岗位的开发者"
+        "关心社会民生、消费体验与日常热点的普通网友",
+        "想快速看懂全网热搜背后真实利弊与趋势的观察者"
       ],
       "keyTakeaways": [
         "来源信号：百度实时热搜榜（热搜指数 4,160,000）",
-        "百度热搜实时飙升话题：「上海：打车改革阵痛期不便请谅解」，大众搜索热度居高不下，非常适合提炼反差观点或生活/职场启示做成图文与短视频。"
+        "百度热搜实时飙升话题：「上海：打车改革阵痛期不便请谅解」，全网搜索热度持续攀升，引发广泛热议与围观。"
       ],
       "url": "https://m.baidu.com/s?word=%E4%B8%8A%E6%B5%B7%EF%BC%9A%E6%89%93%E8%BD%A6%E6%94%B9%E9%9D%A9%E9%98%B5%E7%97%9B%E6%9C%9F%E4%B8%8D%E4%BE%BF%E8%AF%B7%E8%B0%85%E8%A7%A3&sa=fyb_news",
       "author": {
@@ -4183,221 +4267,55 @@
       "category": "industry-trends",
       "tags": [
         "百度热搜",
-        "科技消费热点"
-      ],
-      "aiScore": 8.8,
-      "viralScore": 99,
-      "normalizedHotScore": 97,
-      "publishedAt": "2026-12-23T12:40:50.693Z",
-      "fetchedAt": "2026-12-23T12:40:50.693Z",
-      "isLastHour": true,
-      "language": "zh"
-    },
-    {
-      "id": "hot-topics_9dda02951f7a",
-      "platform": "hot-topics",
-      "sourceName": "今日头条 · 全网实时热榜",
-      "isDemo": false,
-      "titleZh": "信仰，是奔赴一线的坐标",
-      "originalTitle": "信仰，是奔赴一线的坐标",
-      "attractiveHook": "全网正在刷屏的实时高热话题（热度 6,179,232），情绪共鸣强、大众讨论度高，适合立刻二创蹭热点。",
-      "summaryZh": "全网实时热议话题（头条热度 618 万）：「信仰，是奔赴一线的坐标」。话题讨论度极高、大众情绪共鸣强，适合切入观点解读、避坑盘点或普通人影响分析进行小红书/抖音二创。",
-      "useCases": [
-        "科技自媒体与内容创作者追踪当日破圈热议选题",
-        "创业者与技术管理者把握 AI 行业竞争格局变化"
-      ],
-      "keyTakeaways": [
-        "来源信号：今日头条 · 全网实时热榜（热度 6,179,232）",
-        "全网实时热议话题（头条热度 618 万）：「信仰，是奔赴一线的坐标」。话题讨论度极高、大众情绪共鸣强，适合切入观点解读、避坑盘点或普通人影响分析进行小红书/抖音二创。"
-      ],
-      "url": "https://www.toutiao.com/article/7722315150899806754",
-      "author": {
-        "name": "今日头条热榜"
-      },
-      "media": {
-        "type": "image",
-        "thumbnailUrl": "https://p3-sign.toutiaoimg.com/tos-cn-i-qvj2lq49k0/32139db546e74659ab89cfd674c6af97~tplv-tt-shrink:960:540.jpeg?_iz=30575&from=sign_default&lk3s=8d617dac&x-expires=1800576000&x-signature=NWjqZqxMdeM9u5gCjpHFJAfGafk%3D"
-      },
-      "metrics": {
-        "primaryLabel": "热度",
-        "primaryValue": 6179232
-      },
-      "category": "industry-trends",
-      "tags": [
-        "全网热榜",
-        "大众热议"
-      ],
-      "aiScore": 8.5,
-      "viralScore": 99,
-      "normalizedHotScore": 99,
-      "publishedAt": "2026-12-23T12:40:50.693Z",
-      "fetchedAt": "2026-12-23T12:40:50.693Z",
-      "isLastHour": true,
-      "language": "zh"
-    },
-    {
-      "id": "hot-topics_58711d353424",
-      "platform": "hot-topics",
-      "sourceName": "百度实时热搜榜",
-      "isDemo": false,
-      "titleZh": "油车这是怎么了",
-      "originalTitle": "油车这是怎么了",
-      "attractiveHook": "全网正在刷屏的实时高热话题（热搜指数 3,680,000），情绪共鸣强、大众讨论度高，适合立刻二创蹭热点。",
-      "summaryZh": "百度热搜实时飙升话题：「油车这是怎么了」，大众搜索热度居高不下，非常适合提炼反差观点或生活/职场启示做成图文与短视频。",
-      "useCases": [
-        "准备 AI / 研发岗位跳槽、面试复盘与薪资谈判的职场人",
-        "想调整技术栈方向、避开被自动化替代岗位的开发者"
-      ],
-      "keyTakeaways": [
-        "来源信号：百度实时热搜榜（热搜指数 3,680,000）",
-        "百度热搜实时飙升话题：「油车这是怎么了」，大众搜索热度居高不下，非常适合提炼反差观点或生活/职场启示做成图文与短视频。"
-      ],
-      "url": "https://m.baidu.com/s?word=%E6%B2%B9%E8%BD%A6%E8%BF%99%E6%98%AF%E6%80%8E%E4%B9%88%E4%BA%86&sa=fyb_news",
-      "author": {
-        "name": "百度热搜"
-      },
-      "media": {
-        "type": "none"
-      },
-      "metrics": {
-        "primaryLabel": "热搜指数",
-        "primaryValue": 3680000
-      },
-      "category": "industry-trends",
-      "tags": [
-        "百度热搜",
         "全民热议"
-      ],
-      "aiScore": 8.8,
-      "viralScore": 99,
-      "normalizedHotScore": 96,
-      "publishedAt": "2026-12-23T12:40:50.693Z",
-      "fetchedAt": "2026-12-23T12:40:50.693Z",
-      "isLastHour": true,
-      "language": "zh"
-    },
-    {
-      "id": "hot-topics_01285d101ffa",
-      "platform": "hot-topics",
-      "sourceName": "百度实时热搜榜",
-      "isDemo": false,
-      "titleZh": "李乃文在暗示谁",
-      "originalTitle": "李乃文在暗示谁",
-      "attractiveHook": "全网正在刷屏的实时高热话题（热搜指数 3,520,000），情绪共鸣强、大众讨论度高，适合立刻二创蹭热点。",
-      "summaryZh": "百度热搜实时飙升话题：「李乃文在暗示谁」，大众搜索热度居高不下，非常适合提炼反差观点或生活/职场启示做成图文与短视频。",
-      "useCases": [
-        "准备 AI / 研发岗位跳槽、面试复盘与薪资谈判的职场人",
-        "想调整技术栈方向、避开被自动化替代岗位的开发者"
-      ],
-      "keyTakeaways": [
-        "来源信号：百度实时热搜榜（热搜指数 3,520,000）",
-        "百度热搜实时飙升话题：「李乃文在暗示谁」，大众搜索热度居高不下，非常适合提炼反差观点或生活/职场启示做成图文与短视频。"
-      ],
-      "url": "https://m.baidu.com/s?word=%E6%9D%8E%E4%B9%83%E6%96%87%E5%9C%A8%E6%9A%97%E7%A4%BA%E8%B0%81&sa=fyb_news",
-      "author": {
-        "name": "百度热搜"
-      },
-      "media": {
-        "type": "none"
-      },
-      "metrics": {
-        "primaryLabel": "热搜指数",
-        "primaryValue": 3520000
-      },
-      "category": "industry-trends",
-      "tags": [
-        "百度热搜",
-        "全民热议"
-      ],
-      "aiScore": 8.8,
-      "viralScore": 99,
-      "normalizedHotScore": 96,
-      "publishedAt": "2026-12-23T12:40:50.693Z",
-      "fetchedAt": "2026-12-23T12:40:50.693Z",
-      "isLastHour": true,
-      "language": "zh"
-    },
-    {
-      "id": "hot-topics_3d0bbf75dc74",
-      "platform": "hot-topics",
-      "sourceName": "今日头条 · 全网实时热榜",
-      "isDemo": false,
-      "titleZh": "航天员返回后为何比在太空瘦",
-      "originalTitle": "航天员返回后为何比在太空瘦",
-      "attractiveHook": "全网正在刷屏的实时高热话题（热度 5,059,127），情绪共鸣强、大众讨论度高，适合立刻二创蹭热点。",
-      "summaryZh": "全网实时热议话题（头条热度 506 万）：「航天员返回后为何比在太空瘦」。话题讨论度极高、大众情绪共鸣强，适合切入观点解读、避坑盘点或普通人影响分析进行小红书/抖音二创。",
-      "useCases": [
-        "科技自媒体与内容创作者追踪当日破圈热议选题",
-        "创业者与技术管理者把握 AI 行业竞争格局变化"
-      ],
-      "keyTakeaways": [
-        "来源信号：今日头条 · 全网实时热榜（热度 5,059,127）",
-        "全网实时热议话题（头条热度 506 万）：「航天员返回后为何比在太空瘦」。话题讨论度极高、大众情绪共鸣强，适合切入观点解读、避坑盘点或普通人影响分析进行小红书/抖音二创。"
-      ],
-      "url": "https://www.toutiao.com/trending/7722446224074214955/",
-      "author": {
-        "name": "今日头条热榜"
-      },
-      "media": {
-        "type": "image",
-        "thumbnailUrl": "https://p3-sign.toutiaoimg.com/tos-cn-i-qvj2lq49k0/dc08fbc3c0614b9daa86b6cf8b33486f~tplv-tt-shrink:960:540.jpeg?_iz=30575&from=sign_default&lk3s=8d617dac&x-expires=1800576000&x-signature=GN%2FH0TStT7GaaK7ic%2F4ND8l9Kks%3D"
-      },
-      "metrics": {
-        "primaryLabel": "热度",
-        "primaryValue": 5059127
-      },
-      "category": "industry-trends",
-      "tags": [
-        "全网热榜",
-        "大众热议"
-      ],
-      "aiScore": 8.5,
-      "viralScore": 99,
-      "normalizedHotScore": 98,
-      "publishedAt": "2026-12-23T12:40:50.693Z",
-      "fetchedAt": "2026-12-23T12:40:50.693Z",
-      "isLastHour": true,
-      "language": "zh"
-    },
-    {
-      "id": "hot-topics_14bbae206143",
-      "platform": "hot-topics",
-      "sourceName": "今日头条 · 全网实时热榜",
-      "isDemo": false,
-      "titleZh": "美对华芯片管制走向立法固化",
-      "originalTitle": "美对华芯片管制走向立法固化",
-      "attractiveHook": "全网正在刷屏的实时高热话题（热度 4,577,687），情绪共鸣强、大众讨论度高，适合立刻二创蹭热点。",
-      "summaryZh": "全网实时热议话题（头条热度 458 万）：「美对华芯片管制走向立法固化」。话题讨论度极高、大众情绪共鸣强，适合切入观点解读、避坑盘点或普通人影响分析进行小红书/抖音二创。",
-      "useCases": [
-        "科技自媒体与内容创作者追踪当日破圈热议选题",
-        "创业者与技术管理者把握 AI 行业竞争格局变化"
-      ],
-      "keyTakeaways": [
-        "来源信号：今日头条 · 全网实时热榜（热度 4,577,687）",
-        "全网实时热议话题（头条热度 458 万）：「美对华芯片管制走向立法固化」。话题讨论度极高、大众情绪共鸣强，适合切入观点解读、避坑盘点或普通人影响分析进行小红书/抖音二创。"
-      ],
-      "url": "https://www.toutiao.com/trending/7722464837120298538/",
-      "author": {
-        "name": "今日头条热榜"
-      },
-      "media": {
-        "type": "image",
-        "thumbnailUrl": "https://p3-sign.toutiaoimg.com/tos-cn-i-qvj2lq49k0/23989b0c17f24f8bacefbfc131d5a55d~tplv-tt-shrink:960:540.jpeg?_iz=30575&from=sign_default&lk3s=8d617dac&x-expires=1800576000&x-signature=fnkXX44lLNqxQZSNWAZs3tAxDhg%3D"
-      },
-      "metrics": {
-        "primaryLabel": "热度",
-        "primaryValue": 4577687
-      },
-      "category": "industry-trends",
-      "tags": [
-        "全网热榜",
-        "大众热议"
       ],
       "aiScore": 8.5,
       "viralScore": 99,
       "normalizedHotScore": 97,
-      "publishedAt": "2026-12-23T12:40:50.693Z",
-      "fetchedAt": "2026-12-23T12:40:50.693Z",
+      "publishedAt": "2026-12-23T12:44:19.784Z",
+      "fetchedAt": "2026-12-23T12:44:19.784Z",
+      "isLastHour": true,
+      "language": "zh"
+    },
+    {
+      "id": "hot-topics_f887c53e9a5b",
+      "platform": "hot-topics",
+      "sourceName": "今日头条 · 全网实时热榜",
+      "isDemo": false,
+      "titleZh": "嘉美包装一字涨停",
+      "originalTitle": "嘉美包装一字涨停",
+      "attractiveHook": "全网超 464 万 关注的热议焦点，戳中无数普通人的真实痛点，评论区观点已经彻底分成两派。",
+      "summaryZh": "全网实时热议焦点（热度 464 万）：「嘉美包装一字涨停」，引发大量网友围观讨论，正反两派观点正在评论区激烈交锋。",
+      "useCases": [
+        "关心社会民生、消费体验与日常热点的普通网友",
+        "想快速看懂全网热搜背后真实利弊与趋势的观察者"
+      ],
+      "keyTakeaways": [
+        "来源信号：今日头条 · 全网实时热榜（热度 4,641,275）",
+        "全网实时热议焦点（热度 464 万）：「嘉美包装一字涨停」，引发大量网友围观讨论，正反两派观点正在评论区激烈交锋。"
+      ],
+      "url": "https://www.toutiao.com/trending/7722331096142938675/",
+      "author": {
+        "name": "今日头条热榜"
+      },
+      "media": {
+        "type": "image",
+        "thumbnailUrl": "https://p3-sign.toutiaoimg.com/tos-cn-i-qvj2lq49k0/6891db636c2b49aaa742a6d23d489c41~tplv-tt-shrink:960:540.jpeg?_iz=30575&from=sign_default&lk3s=8d617dac&x-expires=1800576000&x-signature=1t%2Bup1z58dsticY48eieZi5wPQg%3D"
+      },
+      "metrics": {
+        "primaryLabel": "热度",
+        "primaryValue": 4641275
+      },
+      "category": "industry-trends",
+      "tags": [
+        "全网热榜",
+        "大众热议"
+      ],
+      "aiScore": 8.5,
+      "viralScore": 94,
+      "normalizedHotScore": 97,
+      "publishedAt": "2026-12-23T12:44:19.784Z",
+      "fetchedAt": "2026-12-23T12:44:19.784Z",
       "isLastHour": true,
       "language": "zh"
     },
@@ -4446,7 +4364,7 @@
       "viralScore": 18,
       "normalizedHotScore": 89,
       "publishedAt": "2026-12-20T19:00:00.000Z",
-      "fetchedAt": "2026-12-23T12:40:50.693Z",
+      "fetchedAt": "2026-12-23T12:44:19.784Z",
       "isLastHour": false,
       "language": "en"
     },
@@ -4501,9 +4419,91 @@
       "aiScore": 9.6,
       "viralScore": 84,
       "normalizedHotScore": 88,
-      "publishedAt": "2026-12-23T05:40:50.693Z",
-      "fetchedAt": "2026-12-23T12:40:50.693Z",
+      "publishedAt": "2026-12-23T05:44:19.784Z",
+      "fetchedAt": "2026-12-23T12:44:19.784Z",
       "isLastHour": false,
+      "language": "zh"
+    },
+    {
+      "id": "hot-topics_01285d101ffa",
+      "platform": "hot-topics",
+      "sourceName": "百度实时热搜榜",
+      "isDemo": false,
+      "titleZh": "李乃文在暗示谁",
+      "originalTitle": "李乃文在暗示谁",
+      "attractiveHook": "全网超 368 万 关注的热议焦点，戳中无数普通人的真实痛点，评论区观点已经彻底分成两派。",
+      "summaryZh": "百度热搜实时飙升话题：「李乃文在暗示谁」，全网搜索热度持续攀升，引发广泛热议与围观。",
+      "useCases": [
+        "关心社会民生、消费体验与日常热点的普通网友",
+        "想快速看懂全网热搜背后真实利弊与趋势的观察者"
+      ],
+      "keyTakeaways": [
+        "来源信号：百度实时热搜榜（热搜指数 3,680,000）",
+        "百度热搜实时飙升话题：「李乃文在暗示谁」，全网搜索热度持续攀升，引发广泛热议与围观。"
+      ],
+      "url": "https://m.baidu.com/s?word=%E6%9D%8E%E4%B9%83%E6%96%87%E5%9C%A8%E6%9A%97%E7%A4%BA%E8%B0%81&sa=fyb_news",
+      "author": {
+        "name": "百度热搜"
+      },
+      "media": {
+        "type": "none"
+      },
+      "metrics": {
+        "primaryLabel": "热搜指数",
+        "primaryValue": 3680000
+      },
+      "category": "industry-trends",
+      "tags": [
+        "百度热搜",
+        "全民热议"
+      ],
+      "aiScore": 8.4,
+      "viralScore": 83,
+      "normalizedHotScore": 96,
+      "publishedAt": "2026-12-23T12:44:19.784Z",
+      "fetchedAt": "2026-12-23T12:44:19.784Z",
+      "isLastHour": true,
+      "language": "zh"
+    },
+    {
+      "id": "hot-topics_58711d353424",
+      "platform": "hot-topics",
+      "sourceName": "百度实时热搜榜",
+      "isDemo": false,
+      "titleZh": "油车这是怎么了",
+      "originalTitle": "油车这是怎么了",
+      "attractiveHook": "全网超 352 万 关注的热议焦点，戳中无数普通人的真实痛点，评论区观点已经彻底分成两派。",
+      "summaryZh": "百度热搜实时飙升话题：「油车这是怎么了」，全网搜索热度持续攀升，引发广泛热议与围观。",
+      "useCases": [
+        "关心社会民生、消费体验与日常热点的普通网友",
+        "想快速看懂全网热搜背后真实利弊与趋势的观察者"
+      ],
+      "keyTakeaways": [
+        "来源信号：百度实时热搜榜（热搜指数 3,520,000）",
+        "百度热搜实时飙升话题：「油车这是怎么了」，全网搜索热度持续攀升，引发广泛热议与围观。"
+      ],
+      "url": "https://m.baidu.com/s?word=%E6%B2%B9%E8%BD%A6%E8%BF%99%E6%98%AF%E6%80%8E%E4%B9%88%E4%BA%86&sa=fyb_news",
+      "author": {
+        "name": "百度热搜"
+      },
+      "media": {
+        "type": "none"
+      },
+      "metrics": {
+        "primaryLabel": "热搜指数",
+        "primaryValue": 3520000
+      },
+      "category": "industry-trends",
+      "tags": [
+        "百度热搜",
+        "全民热议"
+      ],
+      "aiScore": 8.4,
+      "viralScore": 83,
+      "normalizedHotScore": 96,
+      "publishedAt": "2026-12-23T12:44:19.784Z",
+      "fetchedAt": "2026-12-23T12:44:19.784Z",
+      "isLastHour": true,
       "language": "zh"
     },
     {
@@ -4549,8 +4549,8 @@
       "aiScore": 8.5,
       "viralScore": 18,
       "normalizedHotScore": 94,
-      "publishedAt": "2026-12-23T12:40:50.693Z",
-      "fetchedAt": "2026-12-23T12:40:50.693Z",
+      "publishedAt": "2026-12-23T12:44:19.784Z",
+      "fetchedAt": "2026-12-23T12:44:19.784Z",
       "isLastHour": false,
       "language": "en"
     },
@@ -4604,8 +4604,8 @@
       "aiScore": 8.9,
       "viralScore": 77,
       "normalizedHotScore": 91,
-      "publishedAt": "2026-12-23T08:40:50.693Z",
-      "fetchedAt": "2026-12-23T12:40:50.693Z",
+      "publishedAt": "2026-12-23T08:44:19.784Z",
+      "fetchedAt": "2026-12-23T12:44:19.784Z",
       "isLastHour": false,
       "language": "en"
     },
@@ -4616,14 +4616,14 @@
       "isDemo": false,
       "titleZh": "AI短片《冬泳怪鸽》最穷的顶流网红，冻死迎风站，饿死不弯腰",
       "originalTitle": "AI短片《冬泳怪鸽》最穷的顶流网红，冻死迎风站，饿死不弯腰",
-      "attractiveHook": "B站高热科技/知识区视频（1,985,247 播放），直击国内一线 AI 趋势与开发者关注焦点，支持站内嵌播。",
+      "attractiveHook": "B站高热科技/知识区视频（1,988,861 播放），直击国内一线 AI 趋势与开发者关注焦点，支持站内嵌播。",
       "summaryZh": "B站全站综合热门 热门视频（UP主：编导爱德华，分区：科学科普）：AI短片《冬泳怪鸽》最穷的顶流网红，冻死迎风站，饿死不弯腰",
       "useCases": [
         "科技自媒体与内容创作者追踪当日破圈热议选题",
         "创业者与技术管理者把握 AI 行业竞争格局变化"
       ],
       "keyTakeaways": [
-        "社区热度：播放 1,985,247，点赞 156,478",
+        "社区热度：播放 1,988,861，点赞 156,887",
         "B站全站综合热门 热门视频（UP主：编导爱德华，分区：科学科普）：AI短片《冬泳怪鸽》最穷的顶流网红，冻死迎风站，饿死不弯腰"
       ],
       "url": "https://www.bilibili.com/video/BV1DCUezDE3g",
@@ -4641,9 +4641,9 @@
       },
       "metrics": {
         "primaryLabel": "播放",
-        "primaryValue": 1985247,
+        "primaryValue": 1988861,
         "secondaryLabel": "点赞",
-        "secondaryValue": 156478
+        "secondaryValue": 156887
       },
       "category": "industry-trends",
       "tags": [
@@ -4655,8 +4655,50 @@
       "viralScore": 75,
       "normalizedHotScore": 91,
       "publishedAt": "2026-12-19T01:00:00.000Z",
-      "fetchedAt": "2026-12-23T12:40:50.693Z",
+      "fetchedAt": "2026-12-23T12:44:19.784Z",
       "isLastHour": false,
+      "language": "zh"
+    },
+    {
+      "id": "hot-topics_5cc1c1314f29",
+      "platform": "hot-topics",
+      "sourceName": "今日头条 · 全网实时热榜",
+      "isDemo": false,
+      "titleZh": "AI拼到最后拼的是什么",
+      "originalTitle": "AI拼到最后拼的是什么",
+      "attractiveHook": "全网超 85 万 关注的热议焦点，戳中无数普通人的真实痛点，评论区观点已经彻底分成两派。",
+      "summaryZh": "全网实时热议焦点（热度 85 万）：「AI拼到最后拼的是什么」，引发大量网友围观讨论，正反两派观点正在评论区激烈交锋。",
+      "useCases": [
+        "准备 AI / 研发岗位跳槽、面试复盘与薪资谈判的职场人",
+        "想调整技术栈方向、避开被自动化替代岗位的开发者"
+      ],
+      "keyTakeaways": [
+        "来源信号：今日头条 · 全网实时热榜（热度 847,884）",
+        "全网实时热议焦点（热度 85 万）：「AI拼到最后拼的是什么」，引发大量网友围观讨论，正反两派观点正在评论区激烈交锋。"
+      ],
+      "url": "https://www.toutiao.com/trending/7722436986132237887/",
+      "author": {
+        "name": "今日头条热榜"
+      },
+      "media": {
+        "type": "image",
+        "thumbnailUrl": "https://p3-sign.toutiaoimg.com/tos-cn-i-qvj2lq49k0/7616349fa7854b559daed01cdfb52fef~tplv-tt-shrink:960:540.jpeg?_iz=30575&from=sign_default&lk3s=8d617dac&x-expires=1800576000&x-signature=XGW2kyBT5L1qPqkrRNaz3MFZEF0%3D"
+      },
+      "metrics": {
+        "primaryLabel": "热度",
+        "primaryValue": 847884
+      },
+      "category": "industry-trends",
+      "tags": [
+        "全网热榜",
+        "科技职场热点"
+      ],
+      "aiScore": 9,
+      "viralScore": 90,
+      "normalizedHotScore": 88,
+      "publishedAt": "2026-12-23T12:44:19.784Z",
+      "fetchedAt": "2026-12-23T12:44:19.784Z",
+      "isLastHour": true,
       "language": "zh"
     },
     {
@@ -4702,7 +4744,7 @@
       "viralScore": 18,
       "normalizedHotScore": 83,
       "publishedAt": "2026-12-22T07:21:28.000Z",
-      "fetchedAt": "2026-12-23T12:40:50.693Z",
+      "fetchedAt": "2026-12-23T12:44:19.784Z",
       "isLastHour": false,
       "language": "en"
     },
@@ -4751,7 +4793,7 @@
       "viralScore": 18,
       "normalizedHotScore": 83,
       "publishedAt": "2026-12-20T19:00:00.000Z",
-      "fetchedAt": "2026-12-23T12:40:50.693Z",
+      "fetchedAt": "2026-12-23T12:44:19.784Z",
       "isLastHour": false,
       "language": "en"
     },
@@ -4762,15 +4804,15 @@
       "isDemo": false,
       "titleZh": "【开源飙升】alibaba/open-code-review — Secure, fast, efficient, battle-tested at Alibaba's scale. Hybrid 架…",
       "originalTitle": "alibaba/open-code-review — Secure, fast, efficient, battle-tested at Alibaba's scale. Hybrid architecture code review",
-      "attractiveHook": "单日暴涨 +419 Stars（总计 60,215），社区开发者正在密集上手的爆款开源项目。",
-      "summaryZh": "【中文精炼】来自 GitHub Trending（Stars 60,215 / 今日新增 419）。单日暴涨 +419 Stars（总计 60,215），社区开发者正在密集上手的爆款开源项目。 典型适用于：搭建个人或团队自动化 AI Agent 工作流与工具调用链路。 原文核心要点：Secure, fast, efficient, battle-tested at Alibaba's scale. Hybrid architecture code review tool: deterministic pipelines + LL…",
+      "attractiveHook": "单日暴涨 +419 Stars（总计 60,216），社区开发者正在密集上手的爆款开源项目。",
+      "summaryZh": "【中文精炼】来自 GitHub Trending（Stars 60,216 / 今日新增 419）。单日暴涨 +419 Stars（总计 60,216），社区开发者正在密集上手的爆款开源项目。 典型适用于：搭建个人或团队自动化 AI Agent 工作流与工具调用链路。 原文核心要点：Secure, fast, efficient, battle-tested at Alibaba's scale. Hybrid architecture code review tool: deterministic pipelines + LL…",
       "useCases": [
         "搭建个人或团队自动化 AI Agent 工作流与工具调用链路",
         "每天 5 分钟跟进 AI 领域最新高价值工程实战经验",
         "作为团队内部分享或技术周报的精选参考素材"
       ],
       "keyTakeaways": [
-        "社区热度：Stars 60,215，今日新增 419",
+        "社区热度：Stars 60,216，今日新增 419",
         "Secure, fast, efficient, battle-tested at Alibaba's scale.",
         "Hybrid architecture code review tool: deterministic pipelines + LLM Agent, precise line-level comments, built-in multi-l"
       ],
@@ -4786,7 +4828,7 @@
       },
       "metrics": {
         "primaryLabel": "Stars",
-        "primaryValue": 60215,
+        "primaryValue": 60216,
         "secondaryLabel": "今日新增",
         "secondaryValue": 419
       },
@@ -4800,52 +4842,10 @@
       "aiScore": 9.6,
       "viralScore": 18,
       "normalizedHotScore": 80,
-      "publishedAt": "2026-12-23T12:40:50.693Z",
-      "fetchedAt": "2026-12-23T12:40:50.693Z",
+      "publishedAt": "2026-12-23T12:44:19.784Z",
+      "fetchedAt": "2026-12-23T12:44:19.784Z",
       "isLastHour": false,
       "language": "en"
-    },
-    {
-      "id": "hot-topics_5cc1c1314f29",
-      "platform": "hot-topics",
-      "sourceName": "今日头条 · 全网实时热榜",
-      "isDemo": false,
-      "titleZh": "AI拼到最后拼的是什么",
-      "originalTitle": "AI拼到最后拼的是什么",
-      "attractiveHook": "全网正在刷屏的实时高热话题（热度 375,759），情绪共鸣强、大众讨论度高，适合立刻二创蹭热点。",
-      "summaryZh": "全网实时热议话题（头条热度 38 万）：「AI拼到最后拼的是什么」。话题讨论度极高、大众情绪共鸣强，适合切入观点解读、避坑盘点或普通人影响分析进行小红书/抖音二创。",
-      "useCases": [
-        "准备 AI / 研发岗位跳槽、面试复盘与薪资谈判的职场人",
-        "想调整技术栈方向、避开被自动化替代岗位的开发者"
-      ],
-      "keyTakeaways": [
-        "来源信号：今日头条 · 全网实时热榜（热度 375,759）",
-        "全网实时热议话题（头条热度 38 万）：「AI拼到最后拼的是什么」。话题讨论度极高、大众情绪共鸣强，适合切入观点解读、避坑盘点或普通人影响分析进行小红书/抖音二创。"
-      ],
-      "url": "https://www.toutiao.com/trending/7722436986132237887/",
-      "author": {
-        "name": "今日头条热榜"
-      },
-      "media": {
-        "type": "image",
-        "thumbnailUrl": "https://p3-sign.toutiaoimg.com/tos-cn-i-qvj2lq49k0/7616349fa7854b559daed01cdfb52fef~tplv-tt-shrink:960:540.jpeg?_iz=30575&from=sign_default&lk3s=8d617dac&x-expires=1800576000&x-signature=XGW2kyBT5L1qPqkrRNaz3MFZEF0%3D"
-      },
-      "metrics": {
-        "primaryLabel": "热度",
-        "primaryValue": 375759
-      },
-      "category": "industry-trends",
-      "tags": [
-        "全网热榜",
-        "科技职场热点"
-      ],
-      "aiScore": 8.9,
-      "viralScore": 99,
-      "normalizedHotScore": 84,
-      "publishedAt": "2026-12-23T12:40:50.693Z",
-      "fetchedAt": "2026-12-23T12:40:50.693Z",
-      "isLastHour": true,
-      "language": "zh"
     },
     {
       "id": "hot-topics_0b98e1300131",
@@ -4854,12 +4854,12 @@
       "isDemo": false,
       "titleZh": "商汤发布 SenseNova Decision 4B 轻量级开源全模态决策与定位模型，主打“快、准、便宜”",
       "originalTitle": "商汤发布 SenseNova Decision 4B 轻量级开源全模态决策与定位模型，主打“快、准、便宜”",
-      "attractiveHook": "全网正在刷屏的实时高热话题（关注度 85,000），情绪共鸣强、大众讨论度高，适合立刻二创蹭热点。",
+      "attractiveHook": "全网超 9 万 关注的热议焦点，戳中无数普通人的真实痛点，评论区观点已经彻底分成两派。",
       "summaryZh": "IT之家 12 月 23 日消息，商汤科技今日正式发布轻量级开源全模态决策与定位模型商汤日日新 SenseNova Decision 4B。 据介绍，SenseNova Decision 模型更专注于信息理解、判断和决策，能够根据输入的文本、图像等信息，快速输出判断结果、分类选项、目标位置或操作指令，核心特点是： 快、准、便宜。 快： 毫秒级响应，直接输出决策结果，减少冗长的文本生成过程。 准： 具备较强的语义理解和判断能力，支持开放语",
       "useCases": [
-        "消费级 GPU / 私有化环境低成本部署与推理性能优化",
-        "技术选型决策者对比不同底座模型能力与 API 性价比",
-        "关注大模型最新能力边界的产品经理与创业者"
+        "关心社会民生、消费体验与日常热点的普通网友",
+        "想快速看懂全网热搜背后真实利弊与趋势的观察者",
+        "消费级 GPU / 私有化环境低成本部署与推理性能优化"
       ],
       "keyTakeaways": [
         "来源信号：IT之家 · 大众科技热点（关注度 85,000）",
@@ -4888,7 +4888,7 @@
       "viralScore": 90,
       "normalizedHotScore": 76,
       "publishedAt": "2026-12-23T12:23:02.000Z",
-      "fetchedAt": "2026-12-23T12:40:50.693Z",
+      "fetchedAt": "2026-12-23T12:44:19.784Z",
       "isLastHour": false,
       "language": "zh"
     },
@@ -4934,8 +4934,8 @@
       "aiScore": 9.6,
       "viralScore": 88,
       "normalizedHotScore": 76,
-      "publishedAt": "2026-12-23T07:40:50.693Z",
-      "fetchedAt": "2026-12-23T12:40:50.693Z",
+      "publishedAt": "2026-12-23T07:44:19.784Z",
+      "fetchedAt": "2026-12-23T12:44:19.784Z",
       "isLastHour": false,
       "language": "zh"
     },
@@ -4946,11 +4946,11 @@
       "isDemo": false,
       "titleZh": "英伟达今年投资至少 700 亿美元：被称“AI 央行”，参与 148 轮融资",
       "originalTitle": "英伟达今年投资至少 700 亿美元：被称“AI 央行”，参与 148 轮融资",
-      "attractiveHook": "全网正在刷屏的实时高热话题（关注度 69,000），情绪共鸣强、大众讨论度高，适合立刻二创蹭热点。",
+      "attractiveHook": "全网超 7 万 关注的热议焦点，戳中无数普通人的真实痛点，评论区观点已经彻底分成两派。",
       "summaryZh": "IT之家 12 月 23 日消息，据 CNBC 报道，英伟达在 2026 年大幅强化了其投资策略，不仅为人工智能基础设施项目提供财务担保，还在 2026 年投入了至少 700 亿美元 （IT之家注：现汇率约合 4,698.68 亿元人民币） ，主要投向处于 AI 热潮中的企业。这一系列举措巩固了英伟达作为行业芯片供应商及核心融资引擎的地位， 使其获得了“AI 央行”的称号 。 Dealroom 数据显示，2026 年英伟达参与了 148",
       "useCases": [
-        "科技自媒体与内容创作者追踪当日破圈热议选题",
-        "创业者与技术管理者把握 AI 行业竞争格局变化"
+        "关心社会民生、消费体验与日常热点的普通网友",
+        "想快速看懂全网热搜背后真实利弊与趋势的观察者"
       ],
       "keyTakeaways": [
         "来源信号：IT之家 · 大众科技热点（关注度 69,000）",
@@ -4978,7 +4978,7 @@
       "viralScore": 84,
       "normalizedHotScore": 75,
       "publishedAt": "2026-12-23T12:09:08.000Z",
-      "fetchedAt": "2026-12-23T12:40:50.693Z",
+      "fetchedAt": "2026-12-23T12:44:19.784Z",
       "isLastHour": false,
       "language": "zh"
     },
@@ -5025,8 +5025,8 @@
       "aiScore": 9.6,
       "viralScore": 73,
       "normalizedHotScore": 74,
-      "publishedAt": "2026-12-23T08:40:50.693Z",
-      "fetchedAt": "2026-12-23T12:40:50.693Z",
+      "publishedAt": "2026-12-23T08:44:19.784Z",
+      "fetchedAt": "2026-12-23T12:44:19.784Z",
       "isLastHour": false,
       "language": "zh"
     },
@@ -5088,7 +5088,7 @@
       "viralScore": 46,
       "normalizedHotScore": 72,
       "publishedAt": "2026-12-22T19:47:14.000Z",
-      "fetchedAt": "2026-12-23T12:40:50.693Z",
+      "fetchedAt": "2026-12-23T12:44:19.784Z",
       "isLastHour": false,
       "language": "en"
     },
@@ -5099,14 +5099,14 @@
       "isDemo": false,
       "titleZh": "我妈结婚那天【AI全民制作人】",
       "originalTitle": "我妈结婚那天【AI全民制作人】",
-      "attractiveHook": "B站高热科技/知识区视频（1,231,704 播放），直击国内一线 AI 趋势与开发者关注焦点，支持站内嵌播。",
+      "attractiveHook": "B站高热科技/知识区视频（1,234,464 播放），直击国内一线 AI 趋势与开发者关注焦点，支持站内嵌播。",
       "summaryZh": "如果真的有一种方式，可以让已经离开的亲人，看见我们后来的人生，那该多好。",
       "useCases": [
         "科技自媒体与内容创作者追踪当日破圈热议选题",
         "创业者与技术管理者把握 AI 行业竞争格局变化"
       ],
       "keyTakeaways": [
-        "社区热度：播放 1,231,704，点赞 67,288",
+        "社区热度：播放 1,234,464，点赞 67,381",
         "如果真的有一种方式，可以让已经离开的亲人，看见我们后来的人生，那该多好。"
       ],
       "url": "https://www.bilibili.com/video/BV1JvSAzSE7a",
@@ -5124,9 +5124,9 @@
       },
       "metrics": {
         "primaryLabel": "播放",
-        "primaryValue": 1231704,
+        "primaryValue": 1234464,
         "secondaryLabel": "点赞",
-        "secondaryValue": 67288
+        "secondaryValue": 67381
       },
       "category": "industry-trends",
       "tags": [
@@ -5138,7 +5138,7 @@
       "viralScore": 70,
       "normalizedHotScore": 80,
       "publishedAt": "2026-12-21T15:18:56.000Z",
-      "fetchedAt": "2026-12-23T12:40:50.693Z",
+      "fetchedAt": "2026-12-23T12:44:19.784Z",
       "isLastHour": false,
       "language": "zh"
     },
@@ -5181,7 +5181,7 @@
       "viralScore": 18,
       "normalizedHotScore": 84,
       "publishedAt": "2026-12-22T15:58:09.000Z",
-      "fetchedAt": "2026-12-23T12:40:50.693Z",
+      "fetchedAt": "2026-12-23T12:44:19.784Z",
       "isLastHour": false,
       "language": "en"
     },
@@ -5225,8 +5225,8 @@
       "aiScore": 9.6,
       "viralScore": 47,
       "normalizedHotScore": 69,
-      "publishedAt": "2026-12-23T12:14:50.693Z",
-      "fetchedAt": "2026-12-23T12:40:50.693Z",
+      "publishedAt": "2026-12-23T12:18:19.784Z",
+      "fetchedAt": "2026-12-23T12:44:19.784Z",
       "isLastHour": true,
       "subreddit": "r/ClaudeAI",
       "language": "en"
@@ -5238,11 +5238,11 @@
       "isDemo": false,
       "titleZh": "技嘉 AORUS Master 游戏本预热：搭载 AMD 锐龙 AI 500 处理器，CES 2027 正式亮相",
       "originalTitle": "技嘉 AORUS Master 游戏本预热：搭载 AMD 锐龙 AI 500 处理器，CES 2027 正式亮相",
-      "attractiveHook": "全网正在刷屏的实时高热话题（关注度 61,000），情绪共鸣强、大众讨论度高，适合立刻二创蹭热点。",
+      "attractiveHook": "全网超 6 万 关注的热议焦点，戳中无数普通人的真实痛点，评论区观点已经彻底分成两派。",
       "summaryZh": "IT之家 12 月 23 日消息，技嘉宣布将推出搭载 AMD 下一代 Ryzen AI 处理器的 AORUS Master 游戏笔记本电脑，并计划于 2027 年 1 月 5 日通过线上活动正式展示这款新品。 据 VideoCardz 等科技媒体此前报道，AMD 下一代 Ryzen AI 500 系列预计采用 Zen 6 架构，代号 Medusa Point。不过，AMD 尚未正式公布该系列的零售型号及完整规格。 在此之前，一款疑似 M",
       "useCases": [
-        "科技自媒体与内容创作者追踪当日破圈热议选题",
-        "创业者与技术管理者把握 AI 行业竞争格局变化"
+        "关心社会民生、消费体验与日常热点的普通网友",
+        "想快速看懂全网热搜背后真实利弊与趋势的观察者"
       ],
       "keyTakeaways": [
         "来源信号：IT之家 · 大众科技热点（关注度 61,000）",
@@ -5269,9 +5269,70 @@
       "viralScore": 69,
       "normalizedHotScore": 74,
       "publishedAt": "2026-12-23T11:58:44.000Z",
-      "fetchedAt": "2026-12-23T12:40:50.693Z",
+      "fetchedAt": "2026-12-23T12:44:19.784Z",
       "isLastHour": false,
       "language": "zh"
+    },
+    {
+      "id": "youtube_8e9ebe5ae89d",
+      "platform": "youtube",
+      "sourceName": "YouTube · Two Minute Papers",
+      "isDemo": false,
+      "titleZh": "【AI 趋势视频 · Two Minute Papers】OpenAI's Million Dollar Proof Is Stranger Than You Think",
+      "originalTitle": "OpenAI's Million Dollar Proof Is Stranger Than You Think",
+      "attractiveHook": "Two Minute Papers（AI 顶会论文与突破性趋势可视化解读）最新视频发言：深度拆解一线 AI 技术演进与行业风向，支持站内直接播放。",
+      "summaryZh": "【中文精炼】来自 YouTube · Two Minute Papers（观看 79,575 / 点赞 1,652）。Two Minute Papers（AI 顶会论文与突破性趋势可视化解读）最新视频发言：深度拆解一线 AI 技术演进与行业风向，支持站内直接播放。 典型适用于：算法工程师/研究者快速追踪前沿论文架构与实验结论。 原文核心要点：❤️ Check out Lambda here and sign up for their GPU Cloud: https://lambda.com/papers 📝 The paper iis available here: https://…",
+      "useCases": [
+        "算法工程师/研究者快速追踪前沿论文架构与实验结论",
+        "每天 5 分钟跟进 AI 领域最新高价值工程实战经验",
+        "作为团队内部分享或技术周报的精选参考素材"
+      ],
+      "keyTakeaways": [
+        "社区热度：观看 79,575，点赞 1,652",
+        "❤️ Check out Lambda here and sign up for their GPU Cloud: https://lambda.com/papers 📝 The paper iis available here: htt"
+      ],
+      "url": "https://www.youtube.com/watch?v=DUvM458rSL4",
+      "author": {
+        "name": "Two Minute Papers",
+        "handle": "@twominutepapers"
+      },
+      "kolMeta": {
+        "kolId": "twominutepapers",
+        "name": "Two Minute Papers",
+        "region": "global",
+        "role": "AI 顶会论文与突破性趋势可视化解读",
+        "avatarFallback": "TM",
+        "accentHex": "#8b5cf6",
+        "keyQuote": "❤️ Check out Lambda here and sign up for their GPU Cloud: https://lambda.com/papers 📝 The paper iis available here: h…",
+        "stance": "insight"
+      },
+      "media": {
+        "type": "video",
+        "thumbnailUrl": "https://i.ytimg.com/vi/DUvM458rSL4/hqdefault.jpg",
+        "embedUrl": "https://www.youtube-nocookie.com/embed/DUvM458rSL4?rel=0",
+        "videoId": "DUvM458rSL4",
+        "videoTopic": "ai-trends"
+      },
+      "metrics": {
+        "primaryLabel": "观看",
+        "primaryValue": 79575,
+        "secondaryLabel": "点赞",
+        "secondaryValue": 1652
+      },
+      "category": "research-papers",
+      "tags": [
+        "OpenAI",
+        "AI趋势",
+        "YouTube",
+        "Two Minute Papers"
+      ],
+      "aiScore": 9.6,
+      "viralScore": 44,
+      "normalizedHotScore": 67,
+      "publishedAt": "2026-12-22T17:09:08.000Z",
+      "fetchedAt": "2026-12-23T12:44:19.784Z",
+      "isLastHour": false,
+      "language": "en"
     },
     {
       "id": "hot-topics_e8380be34f53",
@@ -5280,11 +5341,11 @@
       "isDemo": false,
       "titleZh": "海信昂扬回音壁音响 U500T 发布：真 5.1 声道、总功率 660W，2499 元",
       "originalTitle": "海信昂扬回音壁音响 U500T 发布：真 5.1 声道、总功率 660W，2499 元",
-      "attractiveHook": "全网正在刷屏的实时高热话题（关注度 77,000），情绪共鸣强、大众讨论度高，适合立刻二创蹭热点。",
+      "attractiveHook": "全网超 8 万 关注的热议焦点，戳中无数普通人的真实痛点，评论区观点已经彻底分成两派。",
       "summaryZh": "IT之家 12 月 23 日消息，海信今晚发布了昂扬回音壁音响 U500T， 售价 2499 元 ，将于 12 月 26 日 0:00 正式开售。 U500T 采用真 5.1 声道物理环绕架构，由 1 条中置回音壁、1 台独立重低音炮、2 只后置环绕音箱组成，支持杜比全景声与 DTS:X 双高阶音效， 整体音箱总功率达 660W 。 低音方面，U500T 搭载 6.5 英寸独立低音炮，拥有 12L 澎湃低音腔，下潜至 30Hz 超潜重低",
       "useCases": [
-        "科技自媒体与内容创作者追踪当日破圈热议选题",
-        "创业者与技术管理者把握 AI 行业竞争格局变化"
+        "关心社会民生、消费体验与日常热点的普通网友",
+        "想快速看懂全网热搜背后真实利弊与趋势的观察者"
       ],
       "keyTakeaways": [
         "来源信号：IT之家 · 大众科技热点（关注度 77,000）",
@@ -5311,7 +5372,7 @@
       "viralScore": 90,
       "normalizedHotScore": 75,
       "publishedAt": "2026-12-23T12:20:39.000Z",
-      "fetchedAt": "2026-12-23T12:40:50.693Z",
+      "fetchedAt": "2026-12-23T12:44:19.784Z",
       "isLastHour": false,
       "language": "zh"
     },
@@ -5357,68 +5418,7 @@
       "viralScore": 18,
       "normalizedHotScore": 67,
       "publishedAt": "2026-12-17T19:00:00.000Z",
-      "fetchedAt": "2026-12-23T12:40:50.693Z",
-      "isLastHour": false,
-      "language": "en"
-    },
-    {
-      "id": "youtube_8e9ebe5ae89d",
-      "platform": "youtube",
-      "sourceName": "YouTube · Two Minute Papers",
-      "isDemo": false,
-      "titleZh": "【AI 趋势视频 · Two Minute Papers】OpenAI's Million Dollar Proof Is Stranger Than You Think",
-      "originalTitle": "OpenAI's Million Dollar Proof Is Stranger Than You Think",
-      "attractiveHook": "Two Minute Papers（AI 顶会论文与突破性趋势可视化解读）最新视频发言：深度拆解一线 AI 技术演进与行业风向，支持站内直接播放。",
-      "summaryZh": "【中文精炼】来自 YouTube · Two Minute Papers（观看 79,373 / 点赞 1,643）。Two Minute Papers（AI 顶会论文与突破性趋势可视化解读）最新视频发言：深度拆解一线 AI 技术演进与行业风向，支持站内直接播放。 典型适用于：算法工程师/研究者快速追踪前沿论文架构与实验结论。 原文核心要点：❤️ Check out Lambda here and sign up for their GPU Cloud: https://lambda.com/papers 📝 The paper iis available here: https://…",
-      "useCases": [
-        "算法工程师/研究者快速追踪前沿论文架构与实验结论",
-        "每天 5 分钟跟进 AI 领域最新高价值工程实战经验",
-        "作为团队内部分享或技术周报的精选参考素材"
-      ],
-      "keyTakeaways": [
-        "社区热度：观看 79,373，点赞 1,643",
-        "❤️ Check out Lambda here and sign up for their GPU Cloud: https://lambda.com/papers 📝 The paper iis available here: htt"
-      ],
-      "url": "https://www.youtube.com/watch?v=DUvM458rSL4",
-      "author": {
-        "name": "Two Minute Papers",
-        "handle": "@twominutepapers"
-      },
-      "kolMeta": {
-        "kolId": "twominutepapers",
-        "name": "Two Minute Papers",
-        "region": "global",
-        "role": "AI 顶会论文与突破性趋势可视化解读",
-        "avatarFallback": "TM",
-        "accentHex": "#8b5cf6",
-        "keyQuote": "❤️ Check out Lambda here and sign up for their GPU Cloud: https://lambda.com/papers 📝 The paper iis available here: h…",
-        "stance": "insight"
-      },
-      "media": {
-        "type": "video",
-        "thumbnailUrl": "https://i.ytimg.com/vi/DUvM458rSL4/hqdefault.jpg",
-        "embedUrl": "https://www.youtube-nocookie.com/embed/DUvM458rSL4?rel=0",
-        "videoId": "DUvM458rSL4",
-        "videoTopic": "ai-trends"
-      },
-      "metrics": {
-        "primaryLabel": "观看",
-        "primaryValue": 79373,
-        "secondaryLabel": "点赞",
-        "secondaryValue": 1643
-      },
-      "category": "research-papers",
-      "tags": [
-        "OpenAI",
-        "AI趋势",
-        "YouTube",
-        "Two Minute Papers"
-      ],
-      "aiScore": 9.6,
-      "viralScore": 44,
-      "normalizedHotScore": 66,
-      "publishedAt": "2026-12-22T17:09:08.000Z",
-      "fetchedAt": "2026-12-23T12:40:50.693Z",
+      "fetchedAt": "2026-12-23T12:44:19.784Z",
       "isLastHour": false,
       "language": "en"
     },
@@ -5465,8 +5465,8 @@
       "aiScore": 9.2,
       "viralScore": 76,
       "normalizedHotScore": 67,
-      "publishedAt": "2026-12-23T12:29:50.693Z",
-      "fetchedAt": "2026-12-23T12:40:50.693Z",
+      "publishedAt": "2026-12-23T12:33:19.784Z",
+      "fetchedAt": "2026-12-23T12:44:19.784Z",
       "isLastHour": true,
       "language": "en"
     },
@@ -5525,7 +5525,7 @@
       "viralScore": 74,
       "normalizedHotScore": 62,
       "publishedAt": "2026-12-22T21:34:06.000Z",
-      "fetchedAt": "2026-12-23T12:40:50.693Z",
+      "fetchedAt": "2026-12-23T12:44:19.784Z",
       "isLastHour": false,
       "language": "en"
     },
@@ -5572,7 +5572,7 @@
       "viralScore": 18,
       "normalizedHotScore": 60,
       "publishedAt": "2026-12-22T18:00:00.000Z",
-      "fetchedAt": "2026-12-23T12:40:50.693Z",
+      "fetchedAt": "2026-12-23T12:44:19.784Z",
       "isLastHour": false,
       "language": "en"
     },
@@ -5583,14 +5583,14 @@
       "isDemo": false,
       "titleZh": "就你小子叫胖虎啊？【AI MV大赛】",
       "originalTitle": "就你小子叫胖虎啊？【AI MV大赛】",
-      "attractiveHook": "B站高热科技/知识区视频（898,467 播放），直击国内一线 AI 趋势与开发者关注焦点，支持站内嵌播。",
+      "attractiveHook": "B站高热科技/知识区视频（903,735 播放），直击国内一线 AI 趋势与开发者关注焦点，支持站内嵌播。",
       "summaryZh": "B站全站综合热门 热门视频（UP主：Raymondsese，分区：MV）：就你小子叫胖虎啊？【AI MV大赛】",
       "useCases": [
         "科技自媒体与内容创作者追踪当日破圈热议选题",
         "创业者与技术管理者把握 AI 行业竞争格局变化"
       ],
       "keyTakeaways": [
-        "社区热度：播放 898,467，点赞 76,751",
+        "社区热度：播放 903,735，点赞 77,115",
         "B站全站综合热门 热门视频（UP主：Raymondsese，分区：MV）：就你小子叫胖虎啊？【AI MV大赛】"
       ],
       "url": "https://www.bilibili.com/video/BV1J4UfzzETm",
@@ -5608,9 +5608,9 @@
       },
       "metrics": {
         "primaryLabel": "播放",
-        "primaryValue": 898467,
+        "primaryValue": 903735,
         "secondaryLabel": "点赞",
-        "secondaryValue": 76751
+        "secondaryValue": 77115
       },
       "category": "industry-trends",
       "tags": [
@@ -5622,7 +5622,7 @@
       "viralScore": 65,
       "normalizedHotScore": 68,
       "publishedAt": "2026-12-21T08:53:19.000Z",
-      "fetchedAt": "2026-12-23T12:40:50.693Z",
+      "fetchedAt": "2026-12-23T12:44:19.784Z",
       "isLastHour": false,
       "language": "zh"
     },
@@ -5633,15 +5633,15 @@
       "isDemo": false,
       "titleZh": "【开源飙升】HKUDS/Vibe-Trading — \"Vibe-Trading: Your Personal Trading Agent\"",
       "originalTitle": "HKUDS/Vibe-Trading — \"Vibe-Trading: Your Personal Trading Agent\"",
-      "attractiveHook": "单日暴涨 +744 Stars（总计 42,839），社区开发者正在密集上手的爆款开源项目。",
-      "summaryZh": "【中文精炼】来自 GitHub Trending（Stars 42,839 / 今日新增 744）。单日暴涨 +744 Stars（总计 42,839），社区开发者正在密集上手的爆款开源项目。 典型适用于：搭建个人或团队自动化 AI Agent 工作流与工具调用链路。 原文核心要点：\"Vibe-Trading: Your Personal Trading Agent\"…",
+      "attractiveHook": "单日暴涨 +744 Stars（总计 42,842），社区开发者正在密集上手的爆款开源项目。",
+      "summaryZh": "【中文精炼】来自 GitHub Trending（Stars 42,842 / 今日新增 744）。单日暴涨 +744 Stars（总计 42,842），社区开发者正在密集上手的爆款开源项目。 典型适用于：搭建个人或团队自动化 AI Agent 工作流与工具调用链路。 原文核心要点：\"Vibe-Trading: Your Personal Trading Agent\"…",
       "useCases": [
         "搭建个人或团队自动化 AI Agent 工作流与工具调用链路",
         "每天 5 分钟跟进 AI 领域最新高价值工程实战经验",
         "作为团队内部分享或技术周报的精选参考素材"
       ],
       "keyTakeaways": [
-        "社区热度：Stars 42,839，今日新增 744",
+        "社区热度：Stars 42,842，今日新增 744",
         "\"Vibe-Trading: Your Personal Trading Agent\""
       ],
       "url": "https://github.com/HKUDS/Vibe-Trading",
@@ -5656,7 +5656,7 @@
       },
       "metrics": {
         "primaryLabel": "Stars",
-        "primaryValue": 42839,
+        "primaryValue": 42842,
         "secondaryLabel": "今日新增",
         "secondaryValue": 744
       },
@@ -5669,8 +5669,68 @@
       "aiScore": 7.2,
       "viralScore": 18,
       "normalizedHotScore": 74,
-      "publishedAt": "2026-12-23T12:40:50.693Z",
-      "fetchedAt": "2026-12-23T12:40:50.693Z",
+      "publishedAt": "2026-12-23T12:44:19.784Z",
+      "fetchedAt": "2026-12-23T12:44:19.784Z",
+      "isLastHour": false,
+      "language": "en"
+    },
+    {
+      "id": "youtube_f338f517a8f8",
+      "platform": "youtube",
+      "sourceName": "YouTube · Matthew Berman",
+      "isDemo": false,
+      "titleZh": "【AI 趋势视频 · Matthew Berman】OpenAI Gave Its New AI a Piano Lesson",
+      "originalTitle": "OpenAI Gave Its New AI a Piano Lesson",
+      "attractiveHook": "Matthew Berman（开源大模型、AI Agent 与前沿实测大V）最新视频发言：深度拆解一线 AI 技术演进与行业风向，支持站内直接播放。",
+      "summaryZh": "【中文精炼】来自 YouTube · Matthew Berman（观看 36,270 / 点赞 587）。Matthew Berman（开源大模型、AI Agent 与前沿实测大V）最新视频发言：深度拆解一线 AI 技术演进与行业风向，支持站内直接播放。 典型适用于：科技自媒体与内容创作者追踪当日破圈热议选题。 原文核心要点：Join My Newsletter for Regular AI Updates 👇🏼 https://forwardfuture.com My Links 🔗 👉🏻 X: https://x.com/matthewberman 👉🏻…",
+      "useCases": [
+        "科技自媒体与内容创作者追踪当日破圈热议选题",
+        "创业者与技术管理者把握 AI 行业竞争格局变化"
+      ],
+      "keyTakeaways": [
+        "社区热度：观看 36,270，点赞 587",
+        "Join My Newsletter for Regular AI Updates 👇🏼 https://forwardfuture.com My Links 🔗 👉🏻 X: https://x.com/matthewberman"
+      ],
+      "url": "https://www.youtube.com/watch?v=SVLbVKZwFkc",
+      "author": {
+        "name": "Matthew Berman",
+        "handle": "@matthewberman"
+      },
+      "kolMeta": {
+        "kolId": "matthewberman",
+        "name": "Matthew Berman",
+        "region": "global",
+        "role": "开源大模型、AI Agent 与前沿实测大V",
+        "avatarFallback": "MB",
+        "accentHex": "#06b6d4",
+        "keyQuote": "Join My Newsletter for Regular AI Updates 👇🏼 https://forwardfuture.com My Links 🔗 👉🏻 X: https://x.com/matthewberm…",
+        "stance": "bullish"
+      },
+      "media": {
+        "type": "video",
+        "thumbnailUrl": "https://i.ytimg.com/vi/SVLbVKZwFkc/hqdefault.jpg",
+        "embedUrl": "https://www.youtube-nocookie.com/embed/SVLbVKZwFkc?rel=0",
+        "videoId": "SVLbVKZwFkc",
+        "videoTopic": "ai-trends"
+      },
+      "metrics": {
+        "primaryLabel": "观看",
+        "primaryValue": 36270,
+        "secondaryLabel": "点赞",
+        "secondaryValue": 587
+      },
+      "category": "industry-trends",
+      "tags": [
+        "OpenAI",
+        "AI趋势",
+        "YouTube",
+        "Matthew Berman"
+      ],
+      "aiScore": 9.5,
+      "viralScore": 40,
+      "normalizedHotScore": 57,
+      "publishedAt": "2026-12-22T23:08:38.000Z",
+      "fetchedAt": "2026-12-23T12:44:19.784Z",
       "isLastHour": false,
       "language": "en"
     },
@@ -5712,69 +5772,9 @@
       ],
       "aiScore": 7.2,
       "viralScore": 18,
-      "normalizedHotScore": 73,
+      "normalizedHotScore": 72,
       "publishedAt": "2026-12-22T17:21:32.000Z",
-      "fetchedAt": "2026-12-23T12:40:50.693Z",
-      "isLastHour": false,
-      "language": "en"
-    },
-    {
-      "id": "youtube_f338f517a8f8",
-      "platform": "youtube",
-      "sourceName": "YouTube · Matthew Berman",
-      "isDemo": false,
-      "titleZh": "【AI 趋势视频 · Matthew Berman】OpenAI Gave Its New AI a Piano Lesson",
-      "originalTitle": "OpenAI Gave Its New AI a Piano Lesson",
-      "attractiveHook": "Matthew Berman（开源大模型、AI Agent 与前沿实测大V）最新视频发言：深度拆解一线 AI 技术演进与行业风向，支持站内直接播放。",
-      "summaryZh": "【中文精炼】来自 YouTube · Matthew Berman（观看 36,120 / 点赞 577）。Matthew Berman（开源大模型、AI Agent 与前沿实测大V）最新视频发言：深度拆解一线 AI 技术演进与行业风向，支持站内直接播放。 典型适用于：科技自媒体与内容创作者追踪当日破圈热议选题。 原文核心要点：Join My Newsletter for Regular AI Updates 👇🏼 https://forwardfuture.com My Links 🔗 👉🏻 X: https://x.com/matthewberman 👉🏻…",
-      "useCases": [
-        "科技自媒体与内容创作者追踪当日破圈热议选题",
-        "创业者与技术管理者把握 AI 行业竞争格局变化"
-      ],
-      "keyTakeaways": [
-        "社区热度：观看 36,120，点赞 577",
-        "Join My Newsletter for Regular AI Updates 👇🏼 https://forwardfuture.com My Links 🔗 👉🏻 X: https://x.com/matthewberman"
-      ],
-      "url": "https://www.youtube.com/watch?v=SVLbVKZwFkc",
-      "author": {
-        "name": "Matthew Berman",
-        "handle": "@matthewberman"
-      },
-      "kolMeta": {
-        "kolId": "matthewberman",
-        "name": "Matthew Berman",
-        "region": "global",
-        "role": "开源大模型、AI Agent 与前沿实测大V",
-        "avatarFallback": "MB",
-        "accentHex": "#06b6d4",
-        "keyQuote": "Join My Newsletter for Regular AI Updates 👇🏼 https://forwardfuture.com My Links 🔗 👉🏻 X: https://x.com/matthewberm…",
-        "stance": "bullish"
-      },
-      "media": {
-        "type": "video",
-        "thumbnailUrl": "https://i.ytimg.com/vi/SVLbVKZwFkc/hqdefault.jpg",
-        "embedUrl": "https://www.youtube-nocookie.com/embed/SVLbVKZwFkc?rel=0",
-        "videoId": "SVLbVKZwFkc",
-        "videoTopic": "ai-trends"
-      },
-      "metrics": {
-        "primaryLabel": "观看",
-        "primaryValue": 36120,
-        "secondaryLabel": "点赞",
-        "secondaryValue": 577
-      },
-      "category": "industry-trends",
-      "tags": [
-        "OpenAI",
-        "AI趋势",
-        "YouTube",
-        "Matthew Berman"
-      ],
-      "aiScore": 9.5,
-      "viralScore": 40,
-      "normalizedHotScore": 57,
-      "publishedAt": "2026-12-22T23:08:38.000Z",
-      "fetchedAt": "2026-12-23T12:40:50.693Z",
+      "fetchedAt": "2026-12-23T12:44:19.784Z",
       "isLastHour": false,
       "language": "en"
     },
@@ -5829,8 +5829,8 @@
       "aiScore": 9.4,
       "viralScore": 53,
       "normalizedHotScore": 56,
-      "publishedAt": "2026-12-23T06:40:50.693Z",
-      "fetchedAt": "2026-12-23T12:40:50.693Z",
+      "publishedAt": "2026-12-23T06:44:19.784Z",
+      "fetchedAt": "2026-12-23T12:44:19.784Z",
       "isLastHour": false,
       "language": "zh"
     },
@@ -5890,7 +5890,7 @@
       "viralScore": 33,
       "normalizedHotScore": 55,
       "publishedAt": "2026-12-22T21:00:18.000Z",
-      "fetchedAt": "2026-12-23T12:40:50.693Z",
+      "fetchedAt": "2026-12-23T12:44:19.784Z",
       "isLastHour": false,
       "language": "en"
     },
@@ -5946,8 +5946,8 @@
       "aiScore": 9.4,
       "viralScore": 73,
       "normalizedHotScore": 55,
-      "publishedAt": "2026-12-23T09:40:50.693Z",
-      "fetchedAt": "2026-12-23T12:40:50.693Z",
+      "publishedAt": "2026-12-23T09:44:19.784Z",
+      "fetchedAt": "2026-12-23T12:44:19.784Z",
       "isLastHour": false,
       "language": "zh"
     },
@@ -5995,7 +5995,7 @@
       "viralScore": 18,
       "normalizedHotScore": 54,
       "publishedAt": "2026-12-21T19:00:00.000Z",
-      "fetchedAt": "2026-12-23T12:40:50.693Z",
+      "fetchedAt": "2026-12-23T12:44:19.784Z",
       "isLastHour": false,
       "language": "en"
     },
@@ -6041,7 +6041,7 @@
       "viralScore": 18,
       "normalizedHotScore": 53,
       "publishedAt": "2026-12-21T19:00:00.000Z",
-      "fetchedAt": "2026-12-23T12:40:50.693Z",
+      "fetchedAt": "2026-12-23T12:44:19.784Z",
       "isLastHour": false,
       "language": "en"
     },
@@ -6052,14 +6052,14 @@
       "isDemo": false,
       "titleZh": "【硅谷热议】Tell HN: Claude Is Stopping My Everything",
       "originalTitle": "Tell HN: Claude Is Stopping My Everything",
-      "attractiveHook": "展示最新大模型推理加速、架构演进或本地低成本部署方案，实操参考价值极高（HN 热度 542 Points）。",
-      "summaryZh": "【中文精炼】来自 Hacker News（Points 542 / 评论 196）。展示最新大模型推理加速、架构演进或本地低成本部署方案，实操参考价值极高（HN 热度 542 Points）。 典型适用于：技术选型决策者对比不同底座模型能力与 API 性价比。 原文核心要点：Claude has gotten out of control. I too am quitting it. As a user, and past investor I'm kind of aggravated by the track. I'm…",
+      "attractiveHook": "展示最新大模型推理加速、架构演进或本地低成本部署方案，实操参考价值极高（HN 热度 553 Points）。",
+      "summaryZh": "【中文精炼】来自 Hacker News（Points 553 / 评论 199）。展示最新大模型推理加速、架构演进或本地低成本部署方案，实操参考价值极高（HN 热度 553 Points）。 典型适用于：技术选型决策者对比不同底座模型能力与 API 性价比。 原文核心要点：Claude has gotten out of control. I too am quitting it. As a user, and past investor I'm kind of aggravated by the track. I'm…",
       "useCases": [
         "技术选型决策者对比不同底座模型能力与 API 性价比",
         "关注大模型最新能力边界的产品经理与创业者"
       ],
       "keyTakeaways": [
-        "社区热度：Points 542，评论 196",
+        "社区热度：Points 553，评论 199",
         "Claude has gotten out of control.",
         "I too am quitting it."
       ],
@@ -6073,9 +6073,9 @@
       },
       "metrics": {
         "primaryLabel": "Points",
-        "primaryValue": 542,
+        "primaryValue": 553,
         "secondaryLabel": "评论",
-        "secondaryValue": 196
+        "secondaryValue": 199
       },
       "category": "llm-models",
       "tags": [
@@ -6086,7 +6086,7 @@
       "viralScore": 18,
       "normalizedHotScore": 67,
       "publishedAt": "2026-12-23T08:07:08.000Z",
-      "fetchedAt": "2026-12-23T12:40:50.693Z",
+      "fetchedAt": "2026-12-23T12:44:19.784Z",
       "isLastHour": false,
       "language": "en"
     },
@@ -6097,15 +6097,15 @@
       "isDemo": false,
       "titleZh": "【硅谷热议】Google got Gemini back to the frontier",
       "originalTitle": "Google got Gemini back to the frontier",
-      "attractiveHook": "展示最新大模型推理加速、架构演进或本地低成本部署方案，实操参考价值极高（HN 热度 452 Points）。",
-      "summaryZh": "【中文精炼】来自 Hacker News（Points 452 / 评论 227）。展示最新大模型推理加速、架构演进或本地低成本部署方案，实操参考价值极高（HN 热度 452 Points）。 典型适用于：技术选型决策者对比不同底座模型能力与 API 性价比。 原文核心要点：Hacker News 热议话题（452 分，227 条技术讨论）。…",
+      "attractiveHook": "展示最新大模型推理加速、架构演进或本地低成本部署方案，实操参考价值极高（HN 热度 453 Points）。",
+      "summaryZh": "【中文精炼】来自 Hacker News（Points 453 / 评论 227）。展示最新大模型推理加速、架构演进或本地低成本部署方案，实操参考价值极高（HN 热度 453 Points）。 典型适用于：技术选型决策者对比不同底座模型能力与 API 性价比。 原文核心要点：Hacker News 热议话题（453 分，227 条技术讨论）。…",
       "useCases": [
         "技术选型决策者对比不同底座模型能力与 API 性价比",
         "关注大模型最新能力边界的产品经理与创业者"
       ],
       "keyTakeaways": [
-        "社区热度：Points 452，评论 227",
-        "Hacker News 热议话题（452 分，227 条技术讨论）。"
+        "社区热度：Points 453，评论 227",
+        "Hacker News 热议话题（453 分，227 条技术讨论）。"
       ],
       "url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/gemini-post-training-qa-melvin-johnson/",
       "author": {
@@ -6117,7 +6117,7 @@
       },
       "metrics": {
         "primaryLabel": "Points",
-        "primaryValue": 452,
+        "primaryValue": 453,
         "secondaryLabel": "评论",
         "secondaryValue": 227
       },
@@ -6130,7 +6130,7 @@
       "viralScore": 18,
       "normalizedHotScore": 67,
       "publishedAt": "2026-12-22T19:47:35.000Z",
-      "fetchedAt": "2026-12-23T12:40:50.693Z",
+      "fetchedAt": "2026-12-23T12:44:19.784Z",
       "isLastHour": false,
       "language": "en"
     },
@@ -6176,7 +6176,7 @@
       "viralScore": 18,
       "normalizedHotScore": 50,
       "publishedAt": "2026-12-20T19:00:00.000Z",
-      "fetchedAt": "2026-12-23T12:40:50.693Z",
+      "fetchedAt": "2026-12-23T12:44:19.784Z",
       "isLastHour": false,
       "language": "en"
     },
@@ -6223,8 +6223,8 @@
       "aiScore": 7.1,
       "viralScore": 18,
       "normalizedHotScore": 65,
-      "publishedAt": "2026-12-23T12:40:50.693Z",
-      "fetchedAt": "2026-12-23T12:40:50.693Z",
+      "publishedAt": "2026-12-23T12:44:19.784Z",
+      "fetchedAt": "2026-12-23T12:44:19.784Z",
       "isLastHour": false,
       "language": "en"
     },
@@ -6235,14 +6235,14 @@
       "isDemo": false,
       "titleZh": "【硅谷热议】Cloudflare's Responsible AI page stops saying they don't train LLMs on your data",
       "originalTitle": "Cloudflare's Responsible AI page stops saying they don't train LLMs on your data",
-      "attractiveHook": "引发海内外科技圈密集讨论的高关注热点，折射 AI 行业最新竞争与产品风向（HN 热度 609 Points）。",
-      "summaryZh": "【中文精炼】来自 Hacker News（Points 609 / 评论 65）。引发海内外科技圈密集讨论的高关注热点，折射 AI 行业最新竞争与产品风向（HN 热度 609 Points）。 典型适用于：科技自媒体与内容创作者追踪当日破圈热议选题。 原文核心要点：On December 8, the page said: > What sets us apart is we do not train large language models (LLMs) ourselves, so customers ne…",
+      "attractiveHook": "引发海内外科技圈密集讨论的高关注热点，折射 AI 行业最新竞争与产品风向（HN 热度 610 Points）。",
+      "summaryZh": "【中文精炼】来自 Hacker News（Points 610 / 评论 65）。引发海内外科技圈密集讨论的高关注热点，折射 AI 行业最新竞争与产品风向（HN 热度 610 Points）。 典型适用于：科技自媒体与内容创作者追踪当日破圈热议选题。 原文核心要点：On December 8, the page said: > What sets us apart is we do not train large language models (LLMs) ourselves, so customers ne…",
       "useCases": [
         "科技自媒体与内容创作者追踪当日破圈热议选题",
         "创业者与技术管理者把握 AI 行业竞争格局变化"
       ],
       "keyTakeaways": [
-        "社区热度：Points 609，评论 65",
+        "社区热度：Points 610，评论 65",
         "On December 8, the page said: > What sets us apart is we do not train large language models (LLMs) ourselves, so custome",
         "https:&#x2F;&#x2F;web.archive.org&#x2F;web&#x2F;20261208220914&#x2F;https:&#x2F;&#x2F;www.cloud..."
       ],
@@ -6256,7 +6256,7 @@
       },
       "metrics": {
         "primaryLabel": "Points",
-        "primaryValue": 609,
+        "primaryValue": 610,
         "secondaryLabel": "评论",
         "secondaryValue": 65
       },
@@ -6268,7 +6268,7 @@
       "viralScore": 18,
       "normalizedHotScore": 61,
       "publishedAt": "2026-12-23T00:28:03.000Z",
-      "fetchedAt": "2026-12-23T12:40:50.693Z",
+      "fetchedAt": "2026-12-23T12:44:19.784Z",
       "isLastHour": false,
       "language": "en"
     },
@@ -6280,13 +6280,13 @@
       "titleZh": "【大V发言视频 · Y Combinator】Xendit Built A Company Doing $70B In Payments By Starting With Lego",
       "originalTitle": "Xendit Built A Company Doing $70B In Payments By Starting With Lego",
       "attractiveHook": "Y Combinator（硅谷 AI 创业趋势、团队组建与招聘标准）最新视频发言：深度拆解一线 AI 技术演进与行业风向，支持站内直接播放。",
-      "summaryZh": "【中文精炼】来自 YouTube · Y Combinator（观看 12,144 / 点赞 76）。Y Combinator（硅谷 AI 创业趋势、团队组建与招聘标准）最新视频发言：深度拆解一线 AI 技术演进与行业风向，支持站内直接播放。 典型适用于：科技自媒体与内容创作者追踪当日破圈热议选题。 原文核心要点：Xendit (S15) works on the payments infrastructure for Southeast Asia, processing about $70 billion across seven countries. At…",
+      "summaryZh": "【中文精炼】来自 YouTube · Y Combinator（观看 12,184 / 点赞 76）。Y Combinator（硅谷 AI 创业趋势、团队组建与招聘标准）最新视频发言：深度拆解一线 AI 技术演进与行业风向，支持站内直接播放。 典型适用于：科技自媒体与内容创作者追踪当日破圈热议选题。 原文核心要点：Xendit (S15) works on the payments infrastructure for Southeast Asia, processing about $70 billion across seven countries. At…",
       "useCases": [
         "科技自媒体与内容创作者追踪当日破圈热议选题",
         "创业者与技术管理者把握 AI 行业竞争格局变化"
       ],
       "keyTakeaways": [
-        "社区热度：观看 12,144，点赞 76",
+        "社区热度：观看 12,184，点赞 76",
         "Xendit (S15) works on the payments infrastructure for Southeast Asia, processing about $70 billion across seven countrie",
         "At Startup School Taipei, co-founder and CEO Moses Lo sat down with YC General Partner Ankit Gupta to share how two pivo"
       ],
@@ -6314,7 +6314,7 @@
       },
       "metrics": {
         "primaryLabel": "观看",
-        "primaryValue": 12144,
+        "primaryValue": 12184,
         "secondaryLabel": "点赞",
         "secondaryValue": 76
       },
@@ -6328,7 +6328,7 @@
       "viralScore": 28,
       "normalizedHotScore": 44,
       "publishedAt": "2026-12-22T15:00:07.000Z",
-      "fetchedAt": "2026-12-23T12:40:50.693Z",
+      "fetchedAt": "2026-12-23T12:44:19.784Z",
       "isLastHour": false,
       "language": "en"
     },
@@ -6339,15 +6339,15 @@
       "isDemo": false,
       "titleZh": "【开源飙升】NVIDIA/NOCA — NVIDIA Open Computer Agent (NOCA): a computer-use agent and CLI for desktop, bro…",
       "originalTitle": "NVIDIA/NOCA — NVIDIA Open Computer Agent (NOCA): a computer-use agent and CLI for desktop, browser, and ",
-      "attractiveHook": "单日暴涨 +2,976 Stars（总计 10,152），社区开发者正在密集上手的爆款开源项目。",
-      "summaryZh": "【中文精炼】来自 GitHub Trending（Stars 10,152 / 今日新增 2,976）。单日暴涨 +2,976 Stars（总计 10,152），社区开发者正在密集上手的爆款开源项目。 典型适用于：搭建个人或团队自动化 AI Agent 工作流与工具调用链路。 原文核心要点：NVIDIA Open Computer Agent (NOCA): a computer-use agent and CLI for desktop, browser, and terminal workflows on isolated targ…",
+      "attractiveHook": "单日暴涨 +2,976 Stars（总计 10,153），社区开发者正在密集上手的爆款开源项目。",
+      "summaryZh": "【中文精炼】来自 GitHub Trending（Stars 10,153 / 今日新增 2,976）。单日暴涨 +2,976 Stars（总计 10,153），社区开发者正在密集上手的爆款开源项目。 典型适用于：搭建个人或团队自动化 AI Agent 工作流与工具调用链路。 原文核心要点：NVIDIA Open Computer Agent (NOCA): a computer-use agent and CLI for desktop, browser, and terminal workflows on isolated targ…",
       "useCases": [
         "搭建个人或团队自动化 AI Agent 工作流与工具调用链路",
         "每天 5 分钟跟进 AI 领域最新高价值工程实战经验",
         "作为团队内部分享或技术周报的精选参考素材"
       ],
       "keyTakeaways": [
-        "社区热度：Stars 10,152，今日新增 2,976",
+        "社区热度：Stars 10,153，今日新增 2,976",
         "NVIDIA Open Computer Agent (NOCA): a computer-use agent and CLI for desktop, browser, and terminal workflows on isolated"
       ],
       "url": "https://github.com/NVIDIA/NOCA",
@@ -6362,7 +6362,7 @@
       },
       "metrics": {
         "primaryLabel": "Stars",
-        "primaryValue": 10152,
+        "primaryValue": 10153,
         "secondaryLabel": "今日新增",
         "secondaryValue": 2976
       },
@@ -6375,8 +6375,8 @@
       "aiScore": 7.3,
       "viralScore": 18,
       "normalizedHotScore": 56,
-      "publishedAt": "2026-12-23T12:40:50.693Z",
-      "fetchedAt": "2026-12-23T12:40:50.693Z",
+      "publishedAt": "2026-12-23T12:44:19.784Z",
+      "fetchedAt": "2026-12-23T12:44:19.784Z",
       "isLastHour": false,
       "language": "en"
     },
@@ -6387,12 +6387,12 @@
       "isDemo": false,
       "titleZh": "你们真的分得清 ai 的强弱吗?",
       "originalTitle": "你们真的分得清 ai 的强弱吗?",
-      "attractiveHook": "全网正在刷屏的实时高热话题（热评 194），情绪共鸣强、大众讨论度高，适合立刻二创蹭热点。",
+      "attractiveHook": "全网超 194 关注的热议焦点，戳中无数普通人的真实痛点，评论区观点已经彻底分成两派。",
       "summaryZh": "每天都有\"发现 xxxx 降智了\",\"xxxx 不如 xxx\"之类的对比言论.内容说得有理有据有模有样,一副看透底层,尽在掌握的样子. 我想起一句话:\"以绝大多数人的努力程度还不到拼天赋的地步\". 对应现在这种场景就是:\"以绝大多数人干的活,还不到拼 ai 的地步\" 我自己买的 cursor,主要用 Grok 4.7. 公司发的是 codebuddy 和 qoder,主要用 ds4.1 flash. 其他的什么杂七杂八的 GLM,Qwe",
       "useCases": [
-        "提升 AI 辅助编程代码质量、界面美学与大型仓库重构效率",
-        "每天 5 分钟跟进 AI 领域最新高价值工程实战经验",
-        "作为团队内部分享或技术周报的精选参考素材"
+        "关心社会民生、消费体验与日常热点的普通网友",
+        "想快速看懂全网热搜背后真实利弊与趋势的观察者",
+        "提升 AI 辅助编程代码质量、界面美学与大型仓库重构效率"
       ],
       "keyTakeaways": [
         "来源信号：V2EX 热议 · 程序员（热评 194）",
@@ -6421,7 +6421,7 @@
       "viralScore": 55,
       "normalizedHotScore": 43,
       "publishedAt": "2026-12-23T00:31:28.000Z",
-      "fetchedAt": "2026-12-23T12:40:50.693Z",
+      "fetchedAt": "2026-12-23T12:44:19.784Z",
       "isLastHour": false,
       "language": "zh"
     },
@@ -6467,8 +6467,8 @@
       "aiScore": 9.2,
       "viralScore": 35,
       "normalizedHotScore": 42,
-      "publishedAt": "2026-12-23T11:59:50.693Z",
-      "fetchedAt": "2026-12-23T12:40:50.693Z",
+      "publishedAt": "2026-12-23T12:03:19.784Z",
+      "fetchedAt": "2026-12-23T12:44:19.784Z",
       "isLastHour": true,
       "subreddit": "r/MachineLearning",
       "language": "en"
@@ -6480,15 +6480,15 @@
       "isDemo": false,
       "titleZh": "【硅谷热议】Mistral launching new Max-Tier: $1.8k in Vibe usage",
       "originalTitle": "Mistral launching new Max-Tier: $1.8k in Vibe usage",
-      "attractiveHook": "展示最新大模型推理加速、架构演进或本地低成本部署方案，实操参考价值极高（HN 热度 362 Points）。",
-      "summaryZh": "【中文精炼】来自 Hacker News（Points 362 / 评论 100）。展示最新大模型推理加速、架构演进或本地低成本部署方案，实操参考价值极高（HN 热度 362 Points）。 典型适用于：技术选型决策者对比不同底座模型能力与 API 性价比。 原文核心要点：Hacker News 热议话题（362 分，100 条技术讨论）。…",
+      "attractiveHook": "展示最新大模型推理加速、架构演进或本地低成本部署方案，实操参考价值极高（HN 热度 363 Points）。",
+      "summaryZh": "【中文精炼】来自 Hacker News（Points 363 / 评论 100）。展示最新大模型推理加速、架构演进或本地低成本部署方案，实操参考价值极高（HN 热度 363 Points）。 典型适用于：技术选型决策者对比不同底座模型能力与 API 性价比。 原文核心要点：Hacker News 热议话题（363 分，100 条技术讨论）。…",
       "useCases": [
         "技术选型决策者对比不同底座模型能力与 API 性价比",
         "关注大模型最新能力边界的产品经理与创业者"
       ],
       "keyTakeaways": [
-        "社区热度：Points 362，评论 100",
-        "Hacker News 热议话题（362 分，100 条技术讨论）。"
+        "社区热度：Points 363，评论 100",
+        "Hacker News 热议话题（363 分，100 条技术讨论）。"
       ],
       "url": "https://mistral.ai/pricing/",
       "author": {
@@ -6500,7 +6500,7 @@
       },
       "metrics": {
         "primaryLabel": "Points",
-        "primaryValue": 362,
+        "primaryValue": 363,
         "secondaryLabel": "评论",
         "secondaryValue": 100
       },
@@ -6512,7 +6512,7 @@
       "viralScore": 18,
       "normalizedHotScore": 56,
       "publishedAt": "2026-12-22T22:02:33.000Z",
-      "fetchedAt": "2026-12-23T12:40:50.693Z",
+      "fetchedAt": "2026-12-23T12:44:19.784Z",
       "isLastHour": false,
       "language": "en"
     },
@@ -6562,7 +6562,7 @@
       "viralScore": 18,
       "normalizedHotScore": 40,
       "publishedAt": "2026-12-22T23:53:09.000Z",
-      "fetchedAt": "2026-12-23T12:40:50.693Z",
+      "fetchedAt": "2026-12-23T12:44:19.784Z",
       "isLastHour": false,
       "language": "en"
     },
@@ -6609,8 +6609,8 @@
       "aiScore": 9.2,
       "viralScore": 84,
       "normalizedHotScore": 40,
-      "publishedAt": "2026-12-23T04:40:50.693Z",
-      "fetchedAt": "2026-12-23T12:40:50.693Z",
+      "publishedAt": "2026-12-23T04:44:19.784Z",
+      "fetchedAt": "2026-12-23T12:44:19.784Z",
       "isLastHour": false,
       "language": "zh"
     },
@@ -6656,8 +6656,8 @@
       "aiScore": 9.2,
       "viralScore": 22,
       "normalizedHotScore": 40,
-      "publishedAt": "2026-12-23T12:13:50.693Z",
-      "fetchedAt": "2026-12-23T12:40:50.693Z",
+      "publishedAt": "2026-12-23T12:17:19.784Z",
+      "fetchedAt": "2026-12-23T12:44:19.784Z",
       "isLastHour": true,
       "language": "en"
     },
@@ -6702,8 +6702,8 @@
       "aiScore": 9.2,
       "viralScore": 18,
       "normalizedHotScore": 40,
-      "publishedAt": "2026-12-23T11:47:50.693Z",
-      "fetchedAt": "2026-12-23T12:40:50.693Z",
+      "publishedAt": "2026-12-23T11:51:19.784Z",
+      "fetchedAt": "2026-12-23T12:44:19.784Z",
       "isLastHour": true,
       "subreddit": "r/OpenAI",
       "language": "en"
@@ -6747,7 +6747,7 @@
       "viralScore": 18,
       "normalizedHotScore": 40,
       "publishedAt": "2026-12-22T19:00:00.000Z",
-      "fetchedAt": "2026-12-23T12:40:50.693Z",
+      "fetchedAt": "2026-12-23T12:44:19.784Z",
       "isLastHour": false,
       "language": "en"
     },
@@ -6759,14 +6759,14 @@
       "titleZh": "【AI 趋势视频 · Lenny's Podcast】Why AI is silently making everyone a creator | Inside the next creator economy",
       "originalTitle": "Why AI is silently making everyone a creator | Inside the next creator economy",
       "attractiveHook": "Lenny's Podcast（硅谷 AI 产品、增长与科技职场招聘风向标）最新视频发言：深度拆解一线 AI 技术演进与行业风向，支持站内直接播放。",
-      "summaryZh": "【中文精炼】来自 YouTube · Lenny's Podcast（观看 8,938 / 点赞 91）。Lenny's Podcast（硅谷 AI 产品、增长与科技职场招聘风向标）最新视频发言：深度拆解一线 AI 技术演进与行业风向，支持站内直接播放。 典型适用于：提升 AI 辅助编程代码质量、界面美学与大型仓库重构效率。 原文核心要点：Suno is one of the fastest-growing consumer businesses of all time and one of the most under-the-radar success stories in AI.…",
+      "summaryZh": "【中文精炼】来自 YouTube · Lenny's Podcast（观看 8,932 / 点赞 89）。Lenny's Podcast（硅谷 AI 产品、增长与科技职场招聘风向标）最新视频发言：深度拆解一线 AI 技术演进与行业风向，支持站内直接播放。 典型适用于：提升 AI 辅助编程代码质量、界面美学与大型仓库重构效率。 原文核心要点：Suno is one of the fastest-growing consumer businesses of all time and one of the most under-the-radar success stories in AI.…",
       "useCases": [
         "提升 AI 辅助编程代码质量、界面美学与大型仓库重构效率",
         "科技自媒体与内容创作者追踪当日破圈热议选题",
         "创业者与技术管理者把握 AI 行业竞争格局变化"
       ],
       "keyTakeaways": [
-        "社区热度：观看 8,938，点赞 91",
+        "社区热度：观看 8,932，点赞 89",
         "Suno is one of the fastest-growing consumer businesses of all time and one of the most under-the-radar success stories i",
         "Jack Brody is its chief product officer, leading product, design, growth, and data science."
       ],
@@ -6794,9 +6794,9 @@
       },
       "metrics": {
         "primaryLabel": "观看",
-        "primaryValue": 8938,
+        "primaryValue": 8932,
         "secondaryLabel": "点赞",
-        "secondaryValue": 91
+        "secondaryValue": 89
       },
       "category": "industry-trends",
       "tags": [
@@ -6808,7 +6808,7 @@
       "viralScore": 26,
       "normalizedHotScore": 40,
       "publishedAt": "2026-12-22T13:30:00.000Z",
-      "fetchedAt": "2026-12-23T12:40:50.693Z",
+      "fetchedAt": "2026-12-23T12:44:19.784Z",
       "isLastHour": false,
       "language": "en"
     },
@@ -6855,8 +6855,8 @@
       "aiScore": 6.8,
       "viralScore": 18,
       "normalizedHotScore": 53,
-      "publishedAt": "2026-12-23T12:40:50.693Z",
-      "fetchedAt": "2026-12-23T12:40:50.693Z",
+      "publishedAt": "2026-12-23T12:44:19.784Z",
+      "fetchedAt": "2026-12-23T12:44:19.784Z",
       "isLastHour": false,
       "language": "en"
     },
@@ -6903,53 +6903,10 @@
       "aiScore": 6.9,
       "viralScore": 18,
       "normalizedHotScore": 52,
-      "publishedAt": "2026-12-23T12:40:50.693Z",
-      "fetchedAt": "2026-12-23T12:40:50.693Z",
+      "publishedAt": "2026-12-23T12:44:19.784Z",
+      "fetchedAt": "2026-12-23T12:44:19.784Z",
       "isLastHour": false,
       "language": "en"
-    },
-    {
-      "id": "hot-topics_b4d79bb1f38f",
-      "platform": "hot-topics",
-      "sourceName": "V2EX 热议 · 问与答",
-      "isDemo": false,
-      "titleZh": "两个月前还在劝大家别换车，昨天老婆给我换了辆 SU7",
-      "originalTitle": "两个月前还在劝大家别换车，昨天老婆给我换了辆 SU7",
-      "attractiveHook": "全网正在刷屏的实时高热话题（热评 157），情绪共鸣强、大众讨论度高，适合立刻二创蹭热点。",
-      "summaryZh": "前情提要：[考虑再三，我发现，不换车最省钱](https://www.v2ex.com/t/1248672) 本来我是计划 all in QQQ，骑电动车上下班，能省就省，早日实现财富自由。 由于油价太高，我的老宝马基本上不开。结果就是老婆整天坐着我的电动车，风里来，雨里去。 最近这边下了场雪，一早上摔了两跤，晚上跟老婆说了这件事。 第二天她就约好了上门试驾，说我每次经过小米都要跟她念叨 SU7，干脆直接帮我做主买了。 当时敷衍着说了 ",
-      "useCases": [
-        "准备 AI / 研发岗位跳槽、面试复盘与薪资谈判的职场人",
-        "想调整技术栈方向、避开被自动化替代岗位的开发者"
-      ],
-      "keyTakeaways": [
-        "来源信号：V2EX 热议 · 问与答（热评 157）",
-        "前情提要：[考虑再三，我发现，不换车最省钱](https://www.v2ex.com/t/1248672) 本来我是计划 all in QQQ，骑电动车上下班，能省就省，早日实现财富自由。",
-        "由于油价太高，我的老宝马基本上不开。结果就是老婆整天坐着我的电动车，风里来，雨里去。"
-      ],
-      "url": "https://www.v2ex.com/t/1266945",
-      "author": {
-        "name": "@clacf"
-      },
-      "media": {
-        "type": "none"
-      },
-      "metrics": {
-        "primaryLabel": "热评",
-        "primaryValue": 157
-      },
-      "category": "industry-trends",
-      "tags": [
-        "社区热议",
-        "问与答",
-        "职场AI热点"
-      ],
-      "aiScore": 8.3,
-      "viralScore": 69,
-      "normalizedHotScore": 42,
-      "publishedAt": "2026-12-23T06:06:33.000Z",
-      "fetchedAt": "2026-12-23T12:40:50.693Z",
-      "isLastHour": false,
-      "language": "zh"
     },
     {
       "id": "rss_1e770a5d470f",
@@ -6998,7 +6955,7 @@
       "viralScore": 18,
       "normalizedHotScore": 40,
       "publishedAt": "2026-12-22T23:57:20.000Z",
-      "fetchedAt": "2026-12-23T12:40:50.693Z",
+      "fetchedAt": "2026-12-23T12:44:19.784Z",
       "isLastHour": false,
       "language": "en"
     },
@@ -7044,7 +7001,7 @@
       "viralScore": 18,
       "normalizedHotScore": 36,
       "publishedAt": "2026-12-21T19:00:00.000Z",
-      "fetchedAt": "2026-12-23T12:40:50.693Z",
+      "fetchedAt": "2026-12-23T12:44:19.784Z",
       "isLastHour": false,
       "language": "en"
     },
@@ -7089,50 +7046,49 @@
       "viralScore": 18,
       "normalizedHotScore": 43,
       "publishedAt": "2026-12-21T19:00:00.000Z",
-      "fetchedAt": "2026-12-23T12:40:50.693Z",
+      "fetchedAt": "2026-12-23T12:44:19.784Z",
       "isLastHour": false,
       "language": "en"
     },
     {
-      "id": "hot-topics_a9e599b6809a",
+      "id": "hot-topics_b4d79bb1f38f",
       "platform": "hot-topics",
       "sourceName": "V2EX 热议 · 问与答",
       "isDemo": false,
-      "titleZh": "今年你换手机了吗？",
-      "originalTitle": "今年你换手机了吗？",
-      "attractiveHook": "全网正在刷屏的实时高热话题（热评 116），情绪共鸣强、大众讨论度高，适合立刻二创蹭热点。",
-      "summaryZh": "公司强制不允许使用水果设备，给了华为的优惠券，但是对于换机而已九牛一毛，远不如平台优惠划算。 顶着巨大的逆反心理换了小米 18 pro，幸好碰到了一家线下店搞活动：国补券 + 以旧换新券 + 旧机折价比线上便宜很多。 系统的切换还是很让我难受的，各种问题层出，数据丢失，操作不顺，😔。",
+      "titleZh": "两个月前还在劝大家别换车，昨天老婆给我换了辆 SU7",
+      "originalTitle": "两个月前还在劝大家别换车，昨天老婆给我换了辆 SU7",
+      "attractiveHook": "全网超 157 关注的热议焦点，戳中无数普通人的真实痛点，评论区观点已经彻底分成两派。",
+      "summaryZh": "前情提要：[考虑再三，我发现，不换车最省钱](https://www.v2ex.com/t/1248672) 本来我是计划 all in QQQ，骑电动车上下班，能省就省，早日实现财富自由。 由于油价太高，我的老宝马基本上不开。结果就是老婆整天坐着我的电动车，风里来，雨里去。 最近这边下了场雪，一早上摔了两跤，晚上跟老婆说了这件事。 第二天她就约好了上门试驾，说我每次经过小米都要跟她念叨 SU7，干脆直接帮我做主买了。 当时敷衍着说了 ",
       "useCases": [
-        "准备 AI / 研发岗位跳槽、面试复盘与薪资谈判的职场人",
-        "想调整技术栈方向、避开被自动化替代岗位的开发者"
+        "关心社会民生、消费体验与日常热点的普通网友",
+        "想快速看懂全网热搜背后真实利弊与趋势的观察者"
       ],
       "keyTakeaways": [
-        "来源信号：V2EX 热议 · 问与答（热评 116）",
-        "公司强制不允许使用水果设备，给了华为的优惠券，但是对于换机而已九牛一毛，远不如平台优惠划算。",
-        "顶着巨大的逆反心理换了小米 18 pro，幸好碰到了一家线下店搞活动：国补券 + 以旧换新券 + 旧机折价比线上便宜很多。"
+        "来源信号：V2EX 热议 · 问与答（热评 157）",
+        "前情提要：[考虑再三，我发现，不换车最省钱](https://www.v2ex.com/t/1248672) 本来我是计划 all in QQQ，骑电动车上下班，能省就省，早日实现财富自由。",
+        "由于油价太高，我的老宝马基本上不开。结果就是老婆整天坐着我的电动车，风里来，雨里去。"
       ],
-      "url": "https://www.v2ex.com/t/1266857",
+      "url": "https://www.v2ex.com/t/1266945",
       "author": {
-        "name": "@JaneHan"
+        "name": "@clacf"
       },
       "media": {
         "type": "none"
       },
       "metrics": {
         "primaryLabel": "热评",
-        "primaryValue": 116
+        "primaryValue": 157
       },
       "category": "industry-trends",
       "tags": [
         "社区热议",
-        "问与答",
-        "职场AI热点"
+        "问与答"
       ],
-      "aiScore": 8.2,
-      "viralScore": 68,
-      "normalizedHotScore": 40,
-      "publishedAt": "2026-12-23T02:20:25.000Z",
-      "fetchedAt": "2026-12-23T12:40:50.693Z",
+      "aiScore": 7.6,
+      "viralScore": 69,
+      "normalizedHotScore": 42,
+      "publishedAt": "2026-12-23T06:06:33.000Z",
+      "fetchedAt": "2026-12-23T12:44:19.784Z",
       "isLastHour": false,
       "language": "zh"
     },
@@ -7179,7 +7135,7 @@
       "viralScore": 18,
       "normalizedHotScore": 31,
       "publishedAt": "2026-12-17T19:00:00.000Z",
-      "fetchedAt": "2026-12-23T12:40:50.693Z",
+      "fetchedAt": "2026-12-23T12:44:19.784Z",
       "isLastHour": false,
       "language": "en"
     },
@@ -7225,8 +7181,50 @@
       "aiScore": 7.7,
       "viralScore": 64,
       "normalizedHotScore": 40,
-      "publishedAt": "2026-12-23T01:40:50.693Z",
-      "fetchedAt": "2026-12-23T12:40:50.693Z",
+      "publishedAt": "2026-12-23T01:44:19.784Z",
+      "fetchedAt": "2026-12-23T12:44:19.784Z",
+      "isLastHour": false,
+      "language": "zh"
+    },
+    {
+      "id": "hot-topics_a9e599b6809a",
+      "platform": "hot-topics",
+      "sourceName": "V2EX 热议 · 问与答",
+      "isDemo": false,
+      "titleZh": "今年你换手机了吗？",
+      "originalTitle": "今年你换手机了吗？",
+      "attractiveHook": "全网超 116 关注的热议焦点，戳中无数普通人的真实痛点，评论区观点已经彻底分成两派。",
+      "summaryZh": "公司强制不允许使用水果设备，给了华为的优惠券，但是对于换机而已九牛一毛，远不如平台优惠划算。 顶着巨大的逆反心理换了小米 18 pro，幸好碰到了一家线下店搞活动：国补券 + 以旧换新券 + 旧机折价比线上便宜很多。 系统的切换还是很让我难受的，各种问题层出，数据丢失，操作不顺，😔。",
+      "useCases": [
+        "关心社会民生、消费体验与日常热点的普通网友",
+        "想快速看懂全网热搜背后真实利弊与趋势的观察者"
+      ],
+      "keyTakeaways": [
+        "来源信号：V2EX 热议 · 问与答（热评 116）",
+        "公司强制不允许使用水果设备，给了华为的优惠券，但是对于换机而已九牛一毛，远不如平台优惠划算。",
+        "顶着巨大的逆反心理换了小米 18 pro，幸好碰到了一家线下店搞活动：国补券 + 以旧换新券 + 旧机折价比线上便宜很多。"
+      ],
+      "url": "https://www.v2ex.com/t/1266857",
+      "author": {
+        "name": "@JaneHan"
+      },
+      "media": {
+        "type": "none"
+      },
+      "metrics": {
+        "primaryLabel": "热评",
+        "primaryValue": 116
+      },
+      "category": "industry-trends",
+      "tags": [
+        "社区热议",
+        "问与答"
+      ],
+      "aiScore": 7.6,
+      "viralScore": 68,
+      "normalizedHotScore": 40,
+      "publishedAt": "2026-12-23T02:20:25.000Z",
+      "fetchedAt": "2026-12-23T12:44:19.784Z",
       "isLastHour": false,
       "language": "zh"
     },
@@ -7273,8 +7271,8 @@
       "aiScore": 7.1,
       "viralScore": 18,
       "normalizedHotScore": 43,
-      "publishedAt": "2026-12-23T12:40:50.693Z",
-      "fetchedAt": "2026-12-23T12:40:50.693Z",
+      "publishedAt": "2026-12-23T12:44:19.784Z",
+      "fetchedAt": "2026-12-23T12:44:19.784Z",
       "isLastHour": false,
       "language": "en"
     },
@@ -7316,7 +7314,7 @@
       "viralScore": 22,
       "normalizedHotScore": 36,
       "publishedAt": "2026-12-22T00:00:00.000Z",
-      "fetchedAt": "2026-12-23T12:40:50.693Z",
+      "fetchedAt": "2026-12-23T12:44:19.784Z",
       "isLastHour": false,
       "language": "en"
     },
@@ -7358,7 +7356,7 @@
       "viralScore": 18,
       "normalizedHotScore": 36,
       "publishedAt": "2026-12-22T12:00:00.000Z",
-      "fetchedAt": "2026-12-23T12:40:50.693Z",
+      "fetchedAt": "2026-12-23T12:44:19.784Z",
       "isLastHour": false,
       "language": "en"
     },
@@ -7369,14 +7367,14 @@
       "isDemo": false,
       "titleZh": "受够了远程软件的会员限制，我花了146亿Token自己做了一个！8K、240帧、全部免费！",
       "originalTitle": "受够了远程软件的会员限制，我花了146亿Token自己做了一个！8K、240帧、全部免费！",
-      "attractiveHook": "B站高热科技/知识区视频（273,082 播放），直击国内一线 AI 趋势与开发者关注焦点，支持站内嵌播。",
+      "attractiveHook": "B站高热科技/知识区视频（274,123 播放），直击国内一线 AI 趋势与开发者关注焦点，支持站内嵌播。",
       "summaryZh": "远程办公、远程写代码、远程打游戏，远程软件几乎成了我每天都要用的工具。 但想要更高的分辨率？开会员。 想要更高的帧率？开会员。 想要更多的功能？还是开会员。 而且大多数商业远程软件都是闭源的，自己的数据究竟是怎么传输的，也无从得知。 于是我决定，干脆自己做一个。 一个人，146 亿 Token，做出了这款远程软件——开源远控（OpenRemote）。 目前已经实现的功能： 🖥️ 六端互通：Windows、macOS、Linux、iOS",
       "useCases": [
         "快速评估可直接集成到业务中的高星开源组件",
         "独立开发者寻找二次开发灵感与参考架构"
       ],
       "keyTakeaways": [
-        "社区热度：播放 273,082，点赞 18,884",
+        "社区热度：播放 274,123，点赞 18,936",
         "远程办公、远程写代码、远程打游戏，远程软件几乎成了我每天都要用的工具。",
         "而且大多数商业远程软件都是闭源的，自己的数据究竟是怎么传输的，也无从得知。"
       ],
@@ -7395,9 +7393,9 @@
       },
       "metrics": {
         "primaryLabel": "播放",
-        "primaryValue": 273082,
+        "primaryValue": 274123,
         "secondaryLabel": "点赞",
-        "secondaryValue": 18884
+        "secondaryValue": 18936
       },
       "category": "open-source",
       "tags": [
@@ -7410,7 +7408,7 @@
       "viralScore": 68,
       "normalizedHotScore": 31,
       "publishedAt": "2026-12-21T06:21:32.000Z",
-      "fetchedAt": "2026-12-23T12:40:50.693Z",
+      "fetchedAt": "2026-12-23T12:44:19.784Z",
       "isLastHour": false,
       "language": "zh"
     },
@@ -7421,14 +7419,14 @@
       "isDemo": false,
       "titleZh": "【开源飙升】openhackai/OpenHack — The #1 开源 Pentest Harness",
       "originalTitle": "openhackai/OpenHack — The #1 Open Source Pentest Harness",
-      "attractiveHook": "单日暴涨 +821 Stars（总计 5,423），社区开发者正在密集上手的爆款开源项目。",
-      "summaryZh": "【中文精炼】来自 GitHub Trending（Stars 5,423 / 今日新增 821）。单日暴涨 +821 Stars（总计 5,423），社区开发者正在密集上手的爆款开源项目。 典型适用于：快速评估可直接集成到业务中的高星开源组件。 原文核心要点：The #1 Open Source Pentest Harness…",
+      "attractiveHook": "单日暴涨 +821 Stars（总计 5,424），社区开发者正在密集上手的爆款开源项目。",
+      "summaryZh": "【中文精炼】来自 GitHub Trending（Stars 5,424 / 今日新增 821）。单日暴涨 +821 Stars（总计 5,424），社区开发者正在密集上手的爆款开源项目。 典型适用于：快速评估可直接集成到业务中的高星开源组件。 原文核心要点：The #1 Open Source Pentest Harness…",
       "useCases": [
         "快速评估可直接集成到业务中的高星开源组件",
         "独立开发者寻找二次开发灵感与参考架构"
       ],
       "keyTakeaways": [
-        "社区热度：Stars 5,423，今日新增 821",
+        "社区热度：Stars 5,424，今日新增 821",
         "The #1 Open Source Pentest Harness"
       ],
       "url": "https://github.com/openhackai/OpenHack",
@@ -7443,7 +7441,7 @@
       },
       "metrics": {
         "primaryLabel": "Stars",
-        "primaryValue": 5423,
+        "primaryValue": 5424,
         "secondaryLabel": "今日新增",
         "secondaryValue": 821
       },
@@ -7456,8 +7454,8 @@
       "aiScore": 6.6,
       "viralScore": 18,
       "normalizedHotScore": 40,
-      "publishedAt": "2026-12-23T12:40:50.693Z",
-      "fetchedAt": "2026-12-23T12:40:50.693Z",
+      "publishedAt": "2026-12-23T12:44:19.784Z",
+      "fetchedAt": "2026-12-23T12:44:19.784Z",
       "isLastHour": false,
       "language": "en"
     }

@@ -18,6 +18,9 @@ import {
 const SOCIAL_SAFE_BLOCK_RE =
   /习近平|李强|政治局|国务院|中纪委|双开|落马|腐败|违纪|审查调查|市委书记|省委|政协|人大常委会|外交部|国防部|解放军|台海|南海|导弹|空袭|枪击|凶杀|杀人|死刑|自杀|遇难|身亡|坠亡|失联|地震|洪水|火灾|疫情|反腐|党纪|老干部|统战|巡视组|逮捕|判刑|涉黑|诈骗团伙|赌博/i;
 
+const TECH_CAREER_TAG_RE =
+  /ai|人工智能|大模型|deepseek|openai|gpt|claude|机器人|招聘|求职|裁员|薪资|年薪|面试|职场|大厂|打工人|程序员|互联网/i;
+
 const MASS_APPEAL_BOOST_RE =
   /ai|人工智能|大模型|deepseek|openai|gpt|claude|机器人|招聘|求职|裁员|薪资|年薪|面试|职场|大厂|打工人|普通人|副业|赚钱|创业|华为|苹果|小米|su7|特斯拉|马斯克|雷军|英伟达|手机|汽车|新能源|豪车|房价|教育|英语|上班|退休|消费|改革|吐槽|热议|争议|趋势|未来|免费|神器|颠覆|淘汰|效率|程序员|互联网/i;
 
@@ -58,14 +61,14 @@ export function parseToutiaoHotBoard(
     const hotVal = Math.max(100000, Number(entry.HotValue ?? 0) || 500000);
     const idKey = String(entry.ClusterIdStr || entry.ClusterId || title);
     const thumb = entry.Image?.url?.startsWith('http') ? entry.Image.url : undefined;
-    const isHotTechOrCareer = MASS_APPEAL_BOOST_RE.test(title);
+    const isHotTechOrCareer = TECH_CAREER_TAG_RE.test(title);
 
     items.push({
       id: stableHashId('hot-topics', `toutiao:${idKey}`),
       platform: 'hot-topics',
       sourceName: '今日头条 · 全网实时热榜',
       title,
-      content: `全网实时热议话题（头条热度 ${Math.round(hotVal / 10000)} 万）：「${title}」。话题讨论度极高、大众情绪共鸣强，适合切入观点解读、避坑盘点或普通人影响分析进行小红书/抖音二创。`,
+      content: `全网实时热议焦点（热度 ${Math.round(hotVal / 10000)} 万）：「${title}」，引发大量网友围观讨论，正反两派观点正在评论区激烈交锋。`,
       url: cleanUrl,
       author: { name: '今日头条热榜' },
       media: thumb ? { type: 'image', thumbnailUrl: thumb } : { type: 'none' },
@@ -115,7 +118,7 @@ export function parseBaiduHotBoard(entries: BaiduHotEntry[], nowIso: string): Ra
       content:
         desc && desc.length >= 14
           ? desc
-          : `百度热搜实时飙升话题：「${title}」，大众搜索热度居高不下，非常适合提炼反差观点或生活/职场启示做成图文与短视频。`,
+          : `百度热搜实时飙升话题：「${title}」，全网搜索热度持续攀升，引发广泛热议与围观。`,
       url,
       author: { name: '百度热搜' },
       media: thumb ? { type: 'image', thumbnailUrl: thumb } : { type: 'none' },
@@ -128,7 +131,7 @@ export function parseBaiduHotBoard(entries: BaiduHotEntry[], nowIso: string): Ra
       language: 'zh',
       rawTags: [
         '百度热搜',
-        MASS_APPEAL_BOOST_RE.test(`${title} ${desc}`) ? '科技消费热点' : '全民热议',
+        TECH_CAREER_TAG_RE.test(`${title} ${desc}`) ? '科技职场热点' : '全民热议',
       ],
     });
   }
@@ -172,7 +175,7 @@ export function parseV2exHotTopics(entries: V2exHotEntry[], nowIso: string): Raw
       content:
         body && body.length >= 20
           ? body
-          : `V2EX 社区高争议热议帖（${replies} 条真实讨论）：「${title}」，天然具备高评论互动基因，适合提炼正反观点做小红书/抖音互动二创。`,
+          : `社区高热讨论帖（${replies} 条真实回复）：「${title}」，网友观点针锋相对，讨论度极高。`,
       url,
       author: {
         name: entry.member?.username ? `@${entry.member.username}` : 'V2EX 热议',
@@ -185,7 +188,7 @@ export function parseV2exHotTopics(entries: V2exHotEntry[], nowIso: string): Raw
       publishedAt: pubIso,
       isLastHour: Date.now() - Date.parse(pubIso) <= 6 * 3600 * 1000,
       language: detectLanguage(`${title} ${body}`),
-      rawTags: ['社区热议', nodeLabel, ...(MASS_APPEAL_BOOST_RE.test(title) ? ['职场AI热点'] : [])],
+      rawTags: ['社区热议', nodeLabel, ...(TECH_CAREER_TAG_RE.test(title) ? ['职场AI热点'] : [])],
     });
   }
   return items;

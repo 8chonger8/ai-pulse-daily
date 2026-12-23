@@ -175,7 +175,11 @@ export function craftAttractiveHook(params: {
   const { content, language, platform, category, metrics, kolMeta, videoTopic } = params;
 
   if (platform === 'hot-topics') {
-    return `全网正在刷屏的实时高热话题（${metrics.primaryLabel} ${metrics.primaryValue.toLocaleString()}），情绪共鸣强、大众讨论度高，适合立刻二创蹭热点。`;
+    const heatStr =
+      metrics.primaryValue >= 10000
+        ? `${Math.round(metrics.primaryValue / 10000)} 万`
+        : `${metrics.primaryValue.toLocaleString()}`;
+    return `全网超 ${heatStr} 关注的热议焦点，戳中无数普通人的真实痛点，评论区观点已经彻底分成两派。`;
   }
 
   if (videoTopic === 'career-hiring' || CAREER_HIRING_RE.test(`${params.titleZh} ${content}`)) {
@@ -236,6 +240,11 @@ export function inferUseCases(params: {
 }): string[] {
   const hay = `${params.title} ${params.content} ${params.tags.join(' ')}`.toLowerCase();
   const cases: string[] = [];
+
+  if (params.platform === 'hot-topics' && !CAREER_HIRING_RE.test(hay)) {
+    cases.push('关心社会民生、消费体验与日常热点的普通网友');
+    cases.push('想快速看懂全网热搜背后真实利弊与趋势的观察者');
+  }
 
   if (CAREER_HIRING_RE.test(hay)) {
     cases.push('准备 AI / 研发岗位跳槽、面试复盘与薪资谈判的职场人');
@@ -320,9 +329,9 @@ const TOPIC_TYPE_META: Record<
   },
   'industry-drama': {
     label: '全网高争议热门话题',
-    hookPrefix: '全网都在吵翻的 AI 新变化',
+    hookPrefix: '全网都在吵翻的热议话题',
     arc: '跌→升→跌（抛出争议事件 → 拆解正反两派底层逻辑 → 结尾抛问引发评论区站队）',
-    hashtags: ['#AI热点', '#科技观察', '#人工智能', '#效率革命', '#行业真相', '#未来趋势', '#热议话题'],
+    hashtags: ['#全网热议', '#热点解读', '#社会观察', '#真实看法', '#普通人视角', '#热搜话题', '#干货分享'],
   },
   'trending-tech': {
     label: '高热度破圈 AI 黑科技',

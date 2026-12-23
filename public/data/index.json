@@ -1,19 +1,19 @@
 {
-  "updatedAt": "2026-12-22T18:58:29.524Z",
+  "updatedAt": "2026-12-23T05:28:36.359Z",
   "latestDate": "2026-12-23",
   "entries": [
     {
       "date": "2026-12-23",
-      "headline": "2026-12-23 AI 技术脉搏：【前沿论文】Hidden Positives: Why Code Retrieval 性能实测…",
-      "itemCount": 31,
+      "headline": "2026-12-23 AI 技术脉搏：【大V原声 · Simon Willison】Using OpenTelemetry Traces…",
+      "itemCount": 48,
       "aiMode": "rule-fallback",
       "platformsActive": [
+        "rss",
         "huggingface",
-        "bilibili",
         "youtube",
         "github",
         "hackernews",
-        "rss"
+        "bilibili"
       ]
     },
     {

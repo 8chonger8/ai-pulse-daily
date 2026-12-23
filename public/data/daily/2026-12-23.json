@@ -40,18 +40,16 @@
         ]
       },
       {
-        "title": "歸藏深度实测：把多模态模型接入前端设计流，如何消除一眼假的“AI 模板味”",
-        "reason": "AI 写网页最容易翻车的是千篇一律的紫蓝渐变和扁平卡片。用明确的瑞士编辑网格、克制配色加物理动效组件库作为设计约束，生成质感直接跃升到设计工作室水准。",
-        "itemId": "xiaohongshu_1e2174c64080",
+        "title": "【前沿论文】WorkX: A Privacy-first and Cost-efficient AI Assistant",
+        "reason": "【中文精炼】来自 Hugging Face Daily Papers（Upvotes 90 / 讨论 1）。前沿研究给出清晰可复现的新思路与基准提升，适合快速跟踪下一代模型方向。 典型适用于：",
+        "itemId": "huggingface_e941334f4550",
         "platforms": [
-          "xiaohongshu"
+          "huggingface"
         ]
       }
     ],
     "emergingKeywords": [
       "AI Agent",
-      "AI Coding",
-      "Reasoning",
       "OpenAI",
       "AI趋势",
       "Open Source",
@@ -84,21 +82,21 @@
     },
     {
       "platform": "x",
-      "provider": "演示预览模式（配置 X_BEARER_TOKEN 自动每小时直连）",
-      "status": "demo",
-      "fetchedCount": 3,
-      "keptCount": 5,
-      "durationMs": 1,
-      "message": "当前为示例预览数据，配置官方 X_BEARER_TOKEN 或 APIFY/TAVILY 后每小时自动拉取 X 新帖。"
+      "provider": "未配置 X 采集凭据",
+      "status": "unconfigured",
+      "fetchedCount": 0,
+      "keptCount": 0,
+      "durationMs": 0,
+      "message": "配置官方 X_BEARER_TOKEN（推荐每 6 小时直连 X API v2）或 APIFY_API_TOKEN / TAVILY_API_KEY 即可自动刷新 X 新帖。"
     },
     {
       "platform": "reddit",
-      "provider": "Reddit 示例兜底（配置 OAuth2 稳定直连）",
-      "status": "demo",
-      "fetchedCount": 4,
-      "keptCount": 4,
-      "durationMs": 1,
-      "message": "当前网络直连 Reddit 受限，已展示兜底示例；配置 REDDIT_CLIENT_ID/SECRET 即可稳定直连。"
+      "provider": "Reddit AI Connector",
+      "status": "error",
+      "fetchedCount": 0,
+      "keptCount": 0,
+      "durationMs": 709,
+      "message": "Reddit 公开接口临时限流，配置 REDDIT_CLIENT_ID 与 REDDIT_CLIENT_SECRET 可稳定直连 OAuth2。"
     },
     {
       "platform": "youtube",
@@ -120,21 +118,21 @@
     },
     {
       "platform": "douyin",
-      "provider": "演示预览模式（配置 TIKHUB/TAVILY 自动切真）",
-      "status": "demo",
-      "fetchedCount": 3,
-      "keptCount": 4,
-      "durationMs": 1,
-      "message": "当前为示例预览数据，配置 TIKHUB_API_KEY 或 TAVILY_API_KEY 后自动抓取抖音 AI 热门视频。"
+      "provider": "未配置采集凭据",
+      "status": "unconfigured",
+      "fetchedCount": 0,
+      "keptCount": 0,
+      "durationMs": 0,
+      "message": "配置 TIKHUB_API_KEY、APIFY_API_TOKEN 或 TAVILY_API_KEY 即可每日自动拉取抖音 AI 热门短视频。"
     },
     {
       "platform": "xiaohongshu",
-      "provider": "演示预览模式（配置 TIKHUB/TAVILY 自动切真）",
-      "status": "demo",
-      "fetchedCount": 2,
-      "keptCount": 4,
-      "durationMs": 1,
-      "message": "当前为示例预览数据，配置 TIKHUB_API_KEY 或 TAVILY_API_KEY 后自动抓取小红书 AI 爆款笔记。"
+      "provider": "未配置采集凭据",
+      "status": "unconfigured",
+      "fetchedCount": 0,
+      "keptCount": 0,
+      "durationMs": 0,
+      "message": "配置 TIKHUB_API_KEY、APIFY_API_TOKEN、TAVILY_API_KEY 或自建 RSSHub 即可每日拉取小红书 AI 爆款笔记。"
     },
     {
       "platform": "hackernews",
@@ -228,7 +226,7 @@
       "accentHex": "#22C55E",
       "xHandle": "DrJimFan",
       "hasRss": false,
-      "todayPostCount": 1
+      "todayPostCount": 0
     },
     {
       "id": "raschka",
@@ -329,7 +327,7 @@
       "accentHex": "#EC4899",
       "xHandle": "op7418",
       "hasRss": false,
-      "todayPostCount": 1
+      "todayPostCount": 0
     },
     {
       "id": "linjunyang",
@@ -346,7 +344,7 @@
       "accentHex": "#8B7FFF",
       "xHandle": "JustinLin610",
       "hasRss": false,
-      "todayPostCount": 1
+      "todayPostCount": 0
     },
     {
       "id": "kazike",
@@ -362,7 +360,7 @@
       "avatarFallback": "卡",
       "accentHex": "#00E5D1",
       "hasRss": false,
-      "todayPostCount": 1
+      "todayPostCount": 0
     },
     {
       "id": "lijigang",
@@ -379,7 +377,7 @@
       "accentHex": "#F5B82E",
       "xHandle": "lijigang_com",
       "hasRss": false,
-      "todayPostCount": 1
+      "todayPostCount": 0
     },
     {
       "id": "xiaohu",
@@ -2315,6 +2313,28 @@
     "hourlyVelocityTop50": [
       {
         "rank": 1,
+        "fullName": "PycKamil/skyfall",
+        "owner": "PycKamil",
+        "name": "skyfall",
+        "url": "https://github.com/PycKamil/skyfall",
+        "description": "A local-first macOS computer-use agent powered by Gemma and Apple Core AI. It understands your screen and proposes actions without sending data to the cloud.",
+        "language": "Swift",
+        "stars": 926,
+        "forks": 52,
+        "starsPerHour": 149.1,
+        "starsDelta": 112,
+        "velocitySource": "measured-1h",
+        "sparkline": [
+          16,
+          26,
+          100,
+          21
+        ],
+        "isAiRelated": true,
+        "createdAt": "2026-12-19T22:45:06Z"
+      },
+      {
+        "rank": 2,
         "fullName": "stablyai/orca",
         "owner": "stablyai",
         "name": "orca",
@@ -2335,7 +2355,7 @@
         "isAiRelated": true
       },
       {
-        "rank": 2,
+        "rank": 3,
         "fullName": "NVIDIA/NOCA",
         "owner": "NVIDIA",
         "name": "NOCA",
@@ -2358,7 +2378,7 @@
         "isAiRelated": true
       },
       {
-        "rank": 3,
+        "rank": 4,
         "fullName": "Ray-lea/Argus",
         "owner": "Ray-lea",
         "name": "Argus",
@@ -2458,7 +2478,6 @@
         "starsToday": 1059,
         "velocitySource": "measured-1h",
         "sparkline": [
-          16,
           100,
           55,
           45,
@@ -2839,7 +2858,7 @@
           72,
           28
         ],
-        "isAiRelated": true
+        "isAiRelated": false
       },
       {
         "rank": 25,
@@ -4089,7 +4108,7 @@
       ],
       "aiScore": 9.6,
       "viralScore": 18,
-      "normalizedHotScore": 89,
+      "normalizedHotScore": 88,
       "publishedAt": "2026-12-20T19:00:00.000Z",
       "fetchedAt": "2026-12-23T14:52:13.988Z",
       "isLastHour": false,
@@ -4239,50 +4258,37 @@
       "language": "en"
     },
     {
-      "id": "x_b93501086eee",
-      "platform": "x",
-      "sourceName": "范麟熙 (Jim Fan) (大V示例 · 配 Key 自动同步实时贴)",
-      "isDemo": true,
-      "titleZh": "【大V原声 · 范麟熙 (Jim Fan)】Jim Fan：具身智能的“数据飞轮拐点”已经出现，仿真合成轨迹首次追平真机遥操作",
-      "originalTitle": "Jim Fan：具身智能的“数据飞轮拐点”已经出现，仿真合成轨迹首次追平真机遥操作",
-      "attractiveHook": "大V暴论：结合物理仿真的合成轨迹与 VLA 策略，正首次在未见过的真实场景中解锁零样本泛化能力，具身智能的数据飞轮拐点已至。",
-      "summaryZh": "【中文精炼】来自 范麟熙 (Jim Fan) (大V示例 · 配 Key 自动同步实时贴)（Likes 9,650 / Reposts 1,840）。大V暴论：结合物理仿真的合成轨迹与 VLA 策略，正首次在未见过的真实场景中解锁零样本泛化能力，具身智能的数据飞轮拐点已至。 典型适用于：科技自媒体与内容创作者追踪当日破圈热议选题。 原文核心要点：Physics-grounded synthetic trajectories combined with Vision-Language-Action (VLA) policies are unlocking zero-shot manipulat…",
+      "id": "hot-topics_5cc1c1314f29",
+      "platform": "hot-topics",
+      "sourceName": "今日头条 · 全网实时热榜",
+      "isDemo": false,
+      "titleZh": "AI拼到最后拼的是什么",
+      "originalTitle": "AI拼到最后拼的是什么",
+      "attractiveHook": "全网超 142 万 关注的热议焦点，戳中无数普通人的真实痛点，评论区观点已经彻底分成两派。",
+      "summaryZh": "全网实时热议焦点（热度 142 万）：「AI拼到最后拼的是什么」，引发大量网友围观讨论，正反两派观点正在评论区激烈交锋。",
       "useCases": [
-        "科技自媒体与内容创作者追踪当日破圈热议选题",
-        "创业者与技术管理者把握 AI 行业竞争格局变化"
+        "准备 AI / 研发岗位跳槽、面试复盘与薪资谈判的职场人",
+        "想调整技术栈方向、避开被自动化替代岗位的开发者"
       ],
       "keyTakeaways": [
         "Physics-grounded synthetic trajectories combined with Vision-Language-Action (VLA) policies are unlocking zero-shot manipulation…"
       ],
-      "url": "https://x.com/DrJimFan",
+      "url": "https://www.toutiao.com/trending/7722436986132237887/",
       "author": {
-        "name": "范麟熙 (Jim Fan)",
-        "handle": "@DrJimFan"
-      },
-      "kolMeta": {
-        "kolId": "drjimfan",
-        "name": "范麟熙 (Jim Fan)",
-        "region": "global",
-        "role": "NVIDIA 高级研究总监 · 具身智能与 Agent 权威",
-        "avatarFallback": "JF",
-        "accentHex": "#22C55E",
-        "keyQuote": "结合物理仿真的合成轨迹与 VLA 策略，正首次在未见过的真实场景中解锁零样本泛化能力，具身智能的数据飞轮拐点已至。",
-        "stance": "bullish"
+        "name": "今日头条热榜"
       },
       "media": {
-        "type": "none"
+        "type": "image",
+        "thumbnailUrl": "https://p3-sign.toutiaoimg.com/tos-cn-i-qvj2lq49k0/7616349fa7854b559daed01cdfb52fef~tplv-tt-shrink:960:540.jpeg?_iz=30575&from=sign_default&lk3s=8d617dac&x-expires=1800576000&x-signature=XGW2kyBT5L1qPqkrRNaz3MFZEF0%3D"
       },
       "metrics": {
-        "primaryLabel": "Likes",
-        "primaryValue": 9650,
-        "secondaryLabel": "Reposts",
-        "secondaryValue": 1840
+        "primaryLabel": "热度",
+        "primaryValue": 1420635
       },
       "category": "industry-trends",
       "tags": [
-        "Embodied AI",
-        "VLA",
-        "Robotics"
+        "全网热榜",
+        "科技职场热点"
       ],
       "aiScore": 8.9,
       "viralScore": 99,
@@ -4635,21 +4641,23 @@
       },
       "media": {
         "type": "video",
-        "durationSec": 186,
-        "videoTopic": "tech-demo"
+        "thumbnailUrl": "https://i0.hdslb.com/bfs/archive/c5148d60b078e9dc4faebac941dbf094cac2ded8.jpg",
+        "durationSec": 282,
+        "embedUrl": "https://player.bilibili.com/player.html?bvid=BV1JvSAzSE7a&high_quality=1&autoplay=0&danmaku=0",
+        "videoId": "BV1JvSAzSE7a",
+        "videoTopic": "ai-trends"
       },
       "metrics": {
-        "primaryLabel": "点赞",
-        "primaryValue": 48200,
-        "secondaryLabel": "评论",
-        "secondaryValue": 2340
+        "primaryLabel": "播放",
+        "primaryValue": 1300102,
+        "secondaryLabel": "点赞",
+        "secondaryValue": 70947
       },
-      "category": "dev-tools",
+      "category": "industry-trends",
       "tags": [
-        "Local LLM",
-        "Multimodal",
-        "AI Coding",
-        "Open Source"
+        "AI趋势",
+        "B站",
+        "短片"
       ],
       "aiScore": 9.6,
       "viralScore": 62,
@@ -4764,41 +4772,84 @@
       "language": "en"
     },
     {
-      "id": "reddit_64c79c43af00",
-      "platform": "reddit",
-      "sourceName": "Reddit r/ClaudeAI (示例兜底)",
-      "isDemo": true,
-      "titleZh": "【Reddit 热议】用 VoltAgent DESIGN.md + MCP 自动审查前端视觉一致性的完整工作流复盘",
-      "originalTitle": "用 VoltAgent DESIGN.md + MCP 自动审查前端视觉一致性的完整工作流复盘",
-      "attractiveHook": "聚焦自主 Agent 工程化落地与多步任务闭环，直接压缩人工干预与试错成本（Reddit 热度 286 Upvotes）。",
-      "summaryZh": "【中文精炼】来自 Reddit r/ClaudeAI (示例兜底)（Upvotes 286 / Comments 64）。聚焦自主 Agent 工程化落地与多步任务闭环，直接压缩人工干预与试错成本（Reddit 热度 286 Upvotes）。 典型适用于：搭建个人或团队自动化 AI Agent 工作流与工具调用链路。 原文核心要点：Putting a real brand DESIGN.md at repo root eliminated generic purple gradients and cut UI review rounds by 60%.…",
+      "id": "hot-topics_f3adbbba2fb8",
+      "platform": "hot-topics",
+      "sourceName": "今日头条 · 全网实时热榜",
+      "isDemo": false,
+      "titleZh": "AI硬件龙头为何大跌",
+      "originalTitle": "AI硬件龙头为何大跌",
+      "attractiveHook": "全网超 10 万 关注的热议焦点，戳中无数普通人的真实痛点，评论区观点已经彻底分成两派。",
+      "summaryZh": "全网实时热议焦点（热度 10 万）：「AI硬件龙头为何大跌」，引发大量网友围观讨论，正反两派观点正在评论区激烈交锋。",
       "useCases": [
-        "搭建个人或团队自动化 AI Agent 工作流与工具调用链路",
-        "提升 AI 辅助编程代码质量、界面美学与大型仓库重构效率"
+        "准备 AI / 研发岗位跳槽、面试复盘与薪资谈判的职场人",
+        "想调整技术栈方向、避开被自动化替代岗位的开发者"
       ],
       "keyTakeaways": [
         "Putting a real brand DESIGN.",
         "md at repo root eliminated generic purple gradients and cut UI review rounds by 60%."
       ],
-      "url": "https://www.reddit.com/r/ClaudeAI/",
+      "url": "https://www.toutiao.com/trending/7722476938647834153/",
       "author": {
-        "name": "u/design_systems_eng",
-        "handle": "r/ClaudeAI"
+        "name": "今日头条热榜"
       },
       "media": {
-        "type": "none"
+        "type": "image",
+        "thumbnailUrl": "https://p3-sign.toutiaoimg.com/tos-cn-i-qvj2lq49k0/3336884a4686407f890ca774df09d902~tplv-tt-shrink:960:540.jpeg?_iz=30575&from=sign_default&lk3s=8d617dac&x-expires=1800576000&x-signature=w3q1qGFmlHLfboAMHyza9EtZOC8%3D"
+      },
+      "metrics": {
+        "primaryLabel": "热度",
+        "primaryValue": 100000
+      },
+      "category": "industry-trends",
+      "tags": [
+        "全网热榜",
+        "科技职场热点"
+      ],
+      "aiScore": 8.8,
+      "viralScore": 84,
+      "normalizedHotScore": 76,
+      "publishedAt": "2026-12-23T13:25:54.982Z",
+      "fetchedAt": "2026-12-23T13:25:54.982Z",
+      "isLastHour": true,
+      "language": "zh"
+    },
+    {
+      "id": "huggingface_af65190ddda8",
+      "platform": "huggingface",
+      "sourceName": "Hugging Face Daily Papers",
+      "isDemo": false,
+      "titleZh": "【前沿论文】AstraBrain-Agent: Real-Time Agentic Robotics for Concurrent Human Interaction and Standing Roles",
+      "originalTitle": "AstraBrain-Agent: Real-Time Agentic Robotics for Concurrent Human Interaction and Standing Roles",
+      "attractiveHook": "前沿研究给出清晰可复现的新思路与基准提升，适合快速跟踪下一代模型方向。",
+      "summaryZh": "【中文精炼】来自 Hugging Face Daily Papers（Upvotes 52 / 讨论 1）。前沿研究给出清晰可复现的新思路与基准提升，适合快速跟踪下一代模型方向。 典型适用于：搭建个人或团队自动化 AI Agent 工作流与工具调用链路。 原文核心要点：Agentic robotics pairs foundation models with structured runtime harnesses to plan, invoke skills, and recover from failures …",
+      "useCases": [
+        "搭建个人或团队自动化 AI Agent 工作流与工具调用链路",
+        "算法工程师/研究者快速追踪前沿论文架构与实验结论"
+      ],
+      "keyTakeaways": [
+        "社区热度：Upvotes 52，讨论 1",
+        "Agentic robotics pairs foundation models with structured runtime harnesses to plan, invoke skills, and recover from fail",
+        "Existing systems typically target single-episode, object-centric manipulation with fixed goals and allow execution to pa"
+      ],
+      "url": "https://huggingface.co/papers/2612.30173",
+      "author": {
+        "name": "Wei Wang et al.",
+        "handle": "arXiv:2612.30173"
+      },
+      "media": {
+        "type": "image",
+        "thumbnailUrl": "https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/2612.30173.png"
       },
       "metrics": {
         "primaryLabel": "Upvotes",
-        "primaryValue": 286,
-        "secondaryLabel": "Comments",
-        "secondaryValue": 64
+        "primaryValue": 52,
+        "secondaryLabel": "讨论",
+        "secondaryValue": 1
       },
-      "category": "ai-agents",
+      "category": "research-papers",
       "tags": [
-        "MCP",
-        "AI Coding",
-        "r/ClaudeAI"
+        "AI Agent",
+        "Paper"
       ],
       "aiScore": 9.6,
       "viralScore": 79,
@@ -4944,17 +4995,13 @@
         "type": "none"
       },
       "metrics": {
-        "primaryLabel": "Likes",
-        "primaryValue": 6420,
-        "secondaryLabel": "Reposts",
-        "secondaryValue": 1380
+        "primaryLabel": "关注度",
+        "primaryValue": 85000
       },
-      "category": "research-papers",
+      "category": "industry-trends",
       "tags": [
-        "MCP",
-        "AI Agent",
-        "AI Coding",
-        "Coding Agent"
+        "大众科技热点",
+        "IT之家"
       ],
       "aiScore": 9.2,
       "viralScore": 85,
@@ -5272,51 +5319,39 @@
       "language": "en"
     },
     {
-      "id": "douyin_101fe28e3747",
-      "platform": "douyin",
-      "sourceName": "数字生命卡兹克 (大V示例 · 配 Key 自动同步实时贴)",
-      "isDemo": true,
-      "titleZh": "数字生命卡兹克：2026 国内开源模型与 Agent 工具横评，普通开发者该怎么选栈？",
-      "originalTitle": "数字生命卡兹克：2026 国内开源模型与 Agent 工具横评，普通开发者该怎么选栈？",
-      "attractiveHook": "大V暴论：别盲目追单一旗舰，用高性价比国产推理模型跑批量流水线 + 顶级编程模型把关架构，成本立降 70%。",
-      "summaryZh": "连续一周高强度实测国内外 6 套主流大模型与 Agent CLI，从代码重构准确率、长上下文稳定性、API 性价比三个维度给出可直接抄作业的组合建议。",
+      "id": "hackernews_8d5d65ff837a",
+      "platform": "hackernews",
+      "sourceName": "Hacker News",
+      "isDemo": false,
+      "titleZh": "【硅谷热议】Tell HN: Claude Is Stopping My Everything",
+      "originalTitle": "Tell HN: Claude Is Stopping My Everything",
+      "attractiveHook": "展示最新大模型推理加速、架构演进或本地低成本部署方案，实操参考价值极高（HN 热度 689 Points）。",
+      "summaryZh": "【中文精炼】来自 Hacker News（Points 689 / 评论 248）。展示最新大模型推理加速、架构演进或本地低成本部署方案，实操参考价值极高（HN 热度 689 Points）。 典型适用于：技术选型决策者对比不同底座模型能力与 API 性价比。 原文核心要点：Claude has gotten out of control. I too am quitting it. As a user, and past investor I'm kind of aggravated by the track. I'm…",
       "useCases": [
-        "搭建个人或团队自动化 AI Agent 工作流与工具调用链路",
-        "算法工程师/研究者快速追踪前沿论文架构与实验结论"
+        "技术选型决策者对比不同底座模型能力与 API 性价比",
+        "关注大模型最新能力边界的产品经理与创业者"
       ],
       "keyTakeaways": [
         "连续一周高强度实测国内外 6 套主流大模型与 Agent CLI，从代码重构准确率、长上下文稳定性、API 性价比三个维度给出可直接抄作业的组合建议。"
       ],
-      "url": "https://www.douyin.com/search/%E6%95%B0%E5%AD%97%E7%94%9F%E5%91%BD%E5%8D%A1%E5%85%B9%E5%85%8B%20AI",
+      "url": "https://news.ycombinator.com/item?id=51019938",
       "author": {
-        "name": "数字生命卡兹克"
-      },
-      "kolMeta": {
-        "kolId": "kazike",
-        "name": "数字生命卡兹克",
-        "region": "china",
-        "role": "中文 AI 一线深度评测与行业观察头部创作者",
-        "avatarFallback": "卡",
-        "accentHex": "#00E5D1",
-        "keyQuote": "别盲目追单一旗舰，用高性价比国产推理模型跑批量流水线 + 顶级编程模型把关架构，成本立降 70%。",
-        "stance": "cautious"
+        "name": "cik",
+        "handle": "@cik"
       },
       "media": {
-        "type": "video",
-        "videoTopic": "ai-trends"
+        "type": "none"
       },
       "metrics": {
-        "primaryLabel": "点赞",
-        "primaryValue": 36800,
+        "primaryLabel": "Points",
+        "primaryValue": 689,
         "secondaryLabel": "评论",
-        "secondaryValue": 2150
+        "secondaryValue": 248
       },
-      "category": "research-papers",
+      "category": "llm-models",
       "tags": [
-        "AI Agent",
-        "Open Source",
-        "LLM",
-        "Benchmark"
+        "Claude",
+        "Hacker News"
       ],
       "aiScore": 9.4,
       "viralScore": 65,
@@ -5324,7 +5359,7 @@
       "publishedAt": "2026-12-23T08:52:13.988Z",
       "fetchedAt": "2026-12-23T14:52:13.988Z",
       "isLastHour": false,
-      "language": "zh"
+      "language": "en"
     },
     {
       "id": "huggingface_f36552bc3979",
@@ -5432,52 +5467,40 @@
       "language": "en"
     },
     {
-      "id": "x_cf9efebfcff3",
-      "platform": "x",
-      "sourceName": "林俊旸 (Qwen 技术负责人) (大V示例 · 配 Key 自动同步实时贴)",
-      "isDemo": true,
-      "titleZh": "林俊旸谈开源模型演进：原生多模态与长程 Agent 强化学习将成为下一代底座标配",
-      "originalTitle": "林俊旸谈开源模型演进：原生多模态与长程 Agent 强化学习将成为下一代底座标配",
-      "attractiveHook": "大V暴论：端到端环境交互强化学习正取代静态 SFT 成为开源大模型突破复杂 Agent 任务上限的核心引擎。",
-      "summaryZh": "开源社区正在迅速缩小与闭源旗舰在复杂工具调用和视觉推理上的差距，关键在于将端到端环境交互奖励直接纳入后训练阶段，而非仅靠静态 SFT 堆数据。",
+      "id": "huggingface_f36552bc3979",
+      "platform": "huggingface",
+      "sourceName": "Hugging Face Daily Papers",
+      "isDemo": false,
+      "titleZh": "【前沿论文】Nested-MoE: Learning a Model Family Across Memory Budgets from One Pretrained MoE",
+      "originalTitle": "Nested-MoE: Learning a Model Family Across Memory Budgets from One Pretrained MoE",
+      "attractiveHook": "前沿研究给出清晰可复现的新思路与基准提升，适合快速跟踪下一代模型方向。",
+      "summaryZh": "【中文精炼】来自 Hugging Face Daily Papers（Upvotes 33 / 讨论 1）。前沿研究给出清晰可复现的新思路与基准提升，适合快速跟踪下一代模型方向。 典型适用于：构建高精度企业知识库问答与代码库智能检索系统。 原文核心要点：Mixture-of-experts (MoE) models activate few experts per token yet keep all routed experts in memory, so one fixed checkpoint…",
       "useCases": [
-        "搭建个人或团队自动化 AI Agent 工作流与工具调用链路",
-        "每天 5 分钟跟进 AI 领域最新高价值工程实战经验",
-        "作为团队内部分享或技术周报的精选参考素材"
+        "构建高精度企业知识库问答与代码库智能检索系统",
+        "算法工程师/研究者快速追踪前沿论文架构与实验结论"
       ],
       "keyTakeaways": [
         "开源社区正在迅速缩小与闭源旗舰在复杂工具调用和视觉推理上的差距，关键在于将端到端环境交互奖励直接纳入后训练阶段，而非仅靠静态 SFT 堆数据。"
       ],
-      "url": "https://x.com/JustinLin610",
+      "url": "https://huggingface.co/papers/2612.37744",
       "author": {
-        "name": "林俊旸 (Qwen 技术负责人)",
-        "handle": "@JustinLin610"
-      },
-      "kolMeta": {
-        "kolId": "linjunyang",
-        "name": "林俊旸 (Qwen 技术负责人)",
-        "region": "china",
-        "role": "通义千问 Qwen 开源大模型核心掌舵人",
-        "avatarFallback": "林",
-        "accentHex": "#8B7FFF",
-        "keyQuote": "端到端环境交互强化学习正取代静态 SFT 成为开源大模型突破复杂 Agent 任务上限的核心引擎。",
-        "stance": "technical"
+        "name": "Chongjun Tu et al.",
+        "handle": "含开源代码"
       },
       "media": {
-        "type": "none"
+        "type": "image",
+        "thumbnailUrl": "https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/2612.37744.png"
       },
       "metrics": {
-        "primaryLabel": "Likes",
-        "primaryValue": 5420,
-        "secondaryLabel": "Reposts",
-        "secondaryValue": 1120
+        "primaryLabel": "Upvotes",
+        "primaryValue": 33,
+        "secondaryLabel": "讨论",
+        "secondaryValue": 1
       },
-      "category": "ai-agents",
+      "category": "research-papers",
       "tags": [
-        "Qwen",
-        "AI Agent",
-        "Multimodal",
-        "Reasoning"
+        "Reasoning",
+        "Paper"
       ],
       "aiScore": 9.4,
       "viralScore": 66,
@@ -5485,7 +5508,7 @@
       "publishedAt": "2026-12-23T11:52:13.988Z",
       "fetchedAt": "2026-12-23T14:52:13.988Z",
       "isLastHour": false,
-      "language": "zh"
+      "language": "en"
     },
     {
       "id": "huggingface_5ab07bde274e",
@@ -6289,23 +6312,22 @@
       "language": "en"
     },
     {
-      "id": "douyin_2fbdb112d4de",
-      "platform": "douyin",
-      "sourceName": "抖音 (示例预览 · 配置 API 后自动替换)",
-      "isDemo": true,
-      "titleZh": "硬核拆解 AI Agent 趋势与浏览器自动操作原理：为什么大厂今年都在押注自主智能体？",
-      "originalTitle": "硬核拆解 AI Agent 趋势与浏览器自动操作原理：为什么大厂今年都在押注自主智能体？",
-      "attractiveHook": "直击 AI 时代招聘门槛、薪资结构与岗位洗牌真相，拆解高溢价核心能力与职场突围路径（抖音 29,600 点赞）。",
-      "summaryZh": "深度对比目前主流自主 Agent 控制浏览器的两条技术路线，结合硅谷投资人与一线 CTO 最新发言，预判 2026 下半年 AI Agent 在企业工作流与个人助手上的爆发拐点。",
+      "id": "hot-topics_5a45c7d16122",
+      "platform": "hot-topics",
+      "sourceName": "V2EX 热议 · 推广",
+      "isDemo": false,
+      "titleZh": "A6API：每天可领 1000 万 token，万家商家比价，留言 ID 再加 1000 万",
+      "originalTitle": "A6API：每天可领 1000 万 token，万家商家比价，留言 ID 再加 1000 万",
+      "attractiveHook": "全网超 103 关注的热议焦点，戳中无数普通人的真实痛点，评论区观点已经彻底分成两派。",
+      "summaryZh": "开门见山：这是我自己做的站，推广帖，不感兴趣直接划走就行。 这次主要更新免费额度：注册后每天可以在站内领取 1000 万 token 先试用。在本帖留言你的 A6API 用户编号，我核对后会再加 1000 万。同一账号只加一次，批量处理，不是实时到账。 网站：https://a6api.ai A6API 是什么？ 它不是一家普通的中转站，而是一个 API 市场：上万家商家在上面挂牌卖同样的模型，价格、速度、成功率都摆在广场上，你自己比、",
       "useCases": [
-        "准备 AI / 研发岗位跳槽、面试复盘与薪资谈判的职场人",
-        "想调整技术栈方向、避开被自动化替代岗位的开发者",
-        "搭建个人或团队自动化 AI Agent 工作流与工具调用链路"
+        "关心社会民生、消费体验与日常热点的普通网友",
+        "想快速看懂全网热搜背后真实利弊与趋势的观察者"
       ],
       "keyTakeaways": [
         "深度对比目前主流自主 Agent 控制浏览器的两条技术路线，结合硅谷投资人与一线 CTO 最新发言，预判 2026 下半年 AI Agent 在企业工作流与个人助手上的爆发拐点。"
       ],
-      "url": "https://www.douyin.com/search/AI%20Agent%20%E8%B6%8B%E5%8A%BF",
+      "url": "https://www.v2ex.com/t/1266936",
       "author": {
         "name": "架构师老张聊AI",
         "handle": "@arch_ai_talk"
@@ -6361,17 +6383,15 @@
         "type": "none"
       },
       "metrics": {
-        "primaryLabel": "Likes",
-        "primaryValue": 4190,
-        "secondaryLabel": "Reposts",
-        "secondaryValue": 920
+        "primaryLabel": "热评",
+        "primaryValue": 103
       },
       "category": "llm-models",
       "tags": [
-        "Inference",
-        "Reasoning",
-        "Open Source",
-        "vLLM"
+        "DeepSeek",
+        "Claude",
+        "Gemini",
+        "OpenAI"
       ],
       "aiScore": 9.2,
       "viralScore": 29,
@@ -6554,6 +6574,50 @@
       "publishedAt": "2026-12-23T13:33:06.000Z",
       "fetchedAt": "2026-12-23T14:52:13.988Z",
       "isLastHour": true,
+      "language": "zh"
+    },
+    {
+      "id": "hot-topics_759117e87814",
+      "platform": "hot-topics",
+      "sourceName": "V2EX 热议 · 分享创造",
+      "isDemo": false,
+      "titleZh": "做了个换发型换五官的 app 上架后曝光量为 0",
+      "originalTitle": "做了个换发型换五官的 app 上架后曝光量为 0",
+      "attractiveHook": "全网超 100 关注的热议焦点，戳中无数普通人的真实痛点，评论区观点已经彻底分成两派。",
+      "summaryZh": "### 1 实现效果 3 年前的想法，最近终于做出来了，看了几十篇论文，改了几十稿，最后还是借助强大的 Gemini neno 完整实现了并且上架了，但是感觉有点落寞，费了天大的劲，醒来已是黄昏。我将分享一些经历，可以作为各位大佬踏上这条路的行动参考。 效果图 ![发型图](https://file.market.xiaomi.com/thumbnail/jpeg/l395/AppStore/03b245a978e1540f3939d4",
+      "useCases": [
+        "关心社会民生、消费体验与日常热点的普通网友",
+        "想快速看懂全网热搜背后真实利弊与趋势的观察者",
+        "算法工程师/研究者快速追踪前沿论文架构与实验结论"
+      ],
+      "keyTakeaways": [
+        "来源信号：V2EX 热议 · 分享创造（热评 100）",
+        "### 1 实现效果 3 年前的想法，最近终于做出来了，看了几十篇论文，改了几十稿，最后还是借助强大的 Gemini neno 完整实现了并且上架了，但是感觉有点落寞，费了天大的劲，醒来已是黄昏。我将分享一些经历，可以作为各位大佬踏上这条路",
+        "效果图 ![发型图](https://file.market.xiaomi.com/thumbnail/jpeg/l395/AppStore/03b245a978e1540f3939d43287b976e3acc802af9) ![眉毛图]"
+      ],
+      "url": "https://www.v2ex.com/t/1266877",
+      "author": {
+        "name": "@webhub123"
+      },
+      "media": {
+        "type": "none"
+      },
+      "metrics": {
+        "primaryLabel": "热评",
+        "primaryValue": 100
+      },
+      "category": "research-papers",
+      "tags": [
+        "Gemini",
+        "社区热议",
+        "分享创造"
+      ],
+      "aiScore": 8.9,
+      "viralScore": 54,
+      "normalizedHotScore": 40,
+      "publishedAt": "2026-12-23T02:56:05.000Z",
+      "fetchedAt": "2026-12-23T13:25:54.982Z",
+      "isLastHour": false,
       "language": "zh"
     },
     {
@@ -7084,35 +7148,29 @@
       "attractiveHook": "为什么 AI 生成的网站一眼假？",
       "summaryZh": "为什么 AI 生成的网站一眼假？核心在于缺少平滑滚动、弹簧微交互、版式留白和克制的色彩系统。整理了一套 Lenis + GSAP + Motion + Three.js 的实战搭配规范与代码分包技巧。",
       "useCases": [
-        "提升 AI 辅助编程代码质量、界面美学与大型仓库重构效率",
-        "每天 5 分钟跟进 AI 领域最新高价值工程实战经验",
-        "作为团队内部分享或技术周报的精选参考素材"
+        "关心社会民生、消费体验与日常热点的普通网友",
+        "想快速看懂全网热搜背后真实利弊与趋势的观察者"
       ],
       "keyTakeaways": [
         "为什么 AI 生成的网站一眼假？",
         "核心在于缺少平滑滚动、弹簧微交互、版式留白和克制的色彩系统。",
         "整理了一套 Lenis + GSAP + Motion + Three."
       ],
-      "url": "https://www.xiaohongshu.com/search_result?keyword=AI%E7%BC%96%E7%A8%8B%20%E5%89%8D%E7%AB%AF%E8%AE%BE%E8%AE%A1",
+      "url": "https://www.v2ex.com/t/1266945",
       "author": {
-        "name": "像素与代码实验室",
-        "handle": "@pixel_code_studio"
+        "name": "@clacf"
       },
       "media": {
-        "type": "image"
+        "type": "none"
       },
       "metrics": {
-        "primaryLabel": "点赞",
-        "primaryValue": 8650,
-        "secondaryLabel": "收藏",
-        "secondaryValue": 7310
+        "primaryLabel": "热评",
+        "primaryValue": 159
       },
-      "category": "dev-tools",
+      "category": "industry-trends",
       "tags": [
-        "AI Coding",
-        "AI编程",
-        "前端美学",
-        "动效设计"
+        "社区热议",
+        "问与答"
       ],
       "aiScore": 7.7,
       "viralScore": 78,

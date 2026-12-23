@@ -9,7 +9,7 @@ import {
 } from './schema.js';
 
 const CAREER_HIRING_RE =
-  /\b(hiring|hire|job|jobs|salary|layoff|career|interview|recruit|engineer role|compensation|intern)\b|招聘|年薪|薪资|裁员|面试|求职|职场|大厂|校招|社招|跳槽|打工人|上班|退休|副业|赚钱/i;
+  /\b(hiring|hire|job|jobs|salary|layoff|career|interview|recruit|engineer role|compensation|intern)\b|招聘|年薪|薪资|裁员|面试|求职|职场|校招|社招|跳槽|打工人|上班|退休|副业|程序员的时代/i;
 
 const DRAMA_DEBATE_RE =
   /\b(dead|overhyp|bubble|replace|controvers|debate|vs\b|war|lawsuit|quit|fired|warning|shock)\b|淘汰|取代|泡沫|争议|揭秘|避坑|反转|崩盘|暴论|反思|吐槽|吵翻|名存实亡|改革|阵痛|真相|惊呆/i;

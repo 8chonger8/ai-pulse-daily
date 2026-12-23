@@ -87,41 +87,69 @@ export const COVER_THEMES: Record<CoverThemeId, CoverThemeStyle> = {
   },
 };
 
+const NO_LINE_START_PUNCT = /^[，。！？；：、）】》」”’…,.!?;:)\]]$/;
+
+/**
+ * Tokenizes mixed CJK + English/numeric text so ASCII words & percentages (e.g. "90%", "Agent", "2026")
+ * never get split mid-word across lines, and avoids leading CJK closing punctuation at line start.
+ */
+function tokenizeForWrap(text: string): string[] {
+  const tokens: string[] = [];
+  const regex = /\n|[A-Za-z0-9]+(?:[.%+-][A-Za-z0-9]+)*%?|./gu;
+  let m: RegExpExecArray | null;
+  while ((m = regex.exec(text)) !== null) {
+    tokens.push(m[0]);
+  }
+  return tokens;
+}
+
 function wrapCanvasText(
   ctx: CanvasRenderingContext2D,
   text: string,
   maxWidth: number,
   maxLines: number
 ): string[] {
-  const chars = Array.from(text.trim());
+  const tokens = tokenizeForWrap(text.trim());
   const lines: string[] = [];
   let current = '';
+  let overflowed = false;
 
-  for (const ch of chars) {
-    if (ch === '\n') {
-      if (current) lines.push(current);
+  for (let i = 0; i < tokens.length; i++) {
+    const tok = tokens[i];
+    if (tok === '\n') {
+      if (current) lines.push(current.trimEnd());
       current = '';
-      if (lines.length >= maxLines) break;
+      if (lines.length >= maxLines) {
+        overflowed = i < tokens.length - 1;
+        break;
+      }
       continue;
     }
-    const test = current + ch;
-    if (ctx.measureText(test).width > maxWidth && current.length > 0) {
-      lines.push(current);
-      current = ch;
-      if (lines.length >= maxLines) break;
+
+    const test = current + tok;
+    const isTrailingPunct = NO_LINE_START_PUNCT.test(tok);
+    // Allow minor slack for trailing CJK punctuation so commas/periods don't orphan on next line
+    const limit = isTrailingPunct ? maxWidth + 26 : maxWidth;
+
+    if (ctx.measureText(test).width > limit && current.length > 0) {
+      lines.push(current.trimEnd());
+      current = tok.trimStart();
+      if (lines.length >= maxLines) {
+        overflowed = true;
+        break;
+      }
     } else {
       current = test;
     }
   }
-  if (current && lines.length < maxLines) {
-    lines.push(current);
-  } else if (lines.length === maxLines) {
-    const consumed = lines.join('').length;
-    if (chars.filter((c) => c !== '\n').length > consumed) {
-      lines[maxLines - 1] = `${lines[maxLines - 1].slice(0, -1)}…`;
-    }
+
+  if (!overflowed && current && lines.length < maxLines) {
+    lines.push(current.trimEnd());
+  } else if (overflowed && lines.length >= maxLines) {
+    const last = lines[maxLines - 1];
+    lines[maxLines - 1] = `${last.replace(/[，。！？；：、\s]+$/, '').slice(0, -1)}…`;
   }
-  return lines;
+  return lines.slice(0, maxLines);
 }
 
 function drawPlatformBackdrop(

@@ -1,6 +1,7 @@
 import { z } from 'zod';
 
 export const PlatformIdSchema = z.enum([
+  'hot-topics',
   'github',
   'x',
   'reddit',
@@ -303,6 +304,7 @@ export interface PlatformMeta {
 }
 
 export const PLATFORM_ORDER: PlatformId[] = [
+  'hot-topics',
   'github',
   'x',
   'reddit',
@@ -316,6 +318,17 @@ export const PLATFORM_ORDER: PlatformId[] = [
 ];
 
 export const PLATFORM_META: Record<PlatformId, PlatformMeta> = {
+  'hot-topics': {
+    id: 'hot-topics',
+    label: '全网热榜',
+    shortLabel: '全网热榜',
+    accentHex: '#ff0080',
+    badgeBgClass: 'bg-[#ff0080]/12 text-[#ff0080] border-[#ff0080]/25',
+    description: '百度实时热搜、今日头条热榜、IT之家大众科技热点与 V2EX 职场/AI 高赞热议（二创首选）',
+    requiresKey: false,
+    envHints: [],
+    setupSummary: '开箱即用，零 Key 直连国内四大实时大众热榜，已内置社交平台合规过滤，专供爆款二创选题。',
+  },
   github: {
     id: 'github',
     label: 'GitHub',

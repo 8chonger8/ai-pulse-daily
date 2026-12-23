@@ -9,10 +9,26 @@ import {
 } from './schema.js';
 
 const CAREER_HIRING_RE =
-  /\b(hiring|hire|job|salary|layoff|career|interview|recruit|engineer role|compensation|intern)\b|招聘|年薪|薪资|裁员|面试|求职|职场|大厂|校招|社招|跳槽/i;
+  /\b(hiring|hire|job|jobs|salary|layoff|career|interview|recruit|engineer role|compensation|intern)\b|招聘|年薪|薪资|裁员|面试|求职|职场|大厂|校招|社招|跳槽|打工人|上班|退休|副业|赚钱/i;
 
 const DRAMA_DEBATE_RE =
-  /\b(dead|overhyp|bubble|replace|controvers|debate|vs\b|war|lawsuit|quit|fired|warning|shock)\b|淘汰|取代|泡沫|争议|揭秘|避坑|反转|崩盘|暴论|反思/i;
+  /\b(dead|overhyp|bubble|replace|controvers|debate|vs\b|war|lawsuit|quit|fired|warning|shock)\b|淘汰|取代|泡沫|争议|揭秘|避坑|反转|崩盘|暴论|反思|吐槽|吵翻|名存实亡|改革|阵痛|真相|惊呆/i;
+
+const MASS_HOT_TOPIC_RE =
+  /热搜|热榜|全网|爆火|普通人|打工人|职场|招聘|薪资|裁员|面试|大厂|副业|赚钱|免费|神器|颠覆|淘汰|马斯克|雷军|华为|苹果|小米|su7|特斯拉|英伟达|豪车|手机|汽车|新能源|房价|教育|英语|消费|生活|AI时代|未来|趋势|实测|争议|真相|吐槽|改革/i;
+
+/**
+ * Hardcore / niche engineering jargon that underperforms on Xiaohongshu & Douyin.
+ * Heavily penalized during viral selection so `#studio` picks relatable hot topics.
+ */
+const HARDCORE_TECH_PENALTY_RE =
+  /\b(opentelemetry|telemetry|kernel|cuda|fp4|fp8|kv[- ]?cache|compiler|quantization|vllm|sglang|monorepo|pull request|arxiv|theorem|sdk|cli|rust|c\+\+|dockerfile|kubernetes|webpack|linux kernel|rfc|pull-request|syscall|wasm|llvm|onnx|triton|tensorrt|sharding|raft|grpc|protobuf|sqlite|postgres|regex|ast)\b|内核|编译器|量化|链路追踪|底层源码|单元测试|汇编|微架构|字节码|静态类型|指针/i;
+
+export type ViralPickMode = 'hot-mass' | 'career-hiring' | 'kol-talk' | 'tech-tools';
+
+export function isHardcoreNicheTech(text: string): boolean {
+  return HARDCORE_TECH_PENALTY_RE.test(text);
+}
 
 export function classifyViralTopicType(item: {
   titleZh?: string;
@@ -22,8 +38,8 @@ export function classifyViralTopicType(item: {
 }): ViralTopicType {
   const hay = `${item.titleZh ?? ''} ${item.originalTitle ?? ''} ${item.summaryZh ?? ''} ${item.kolMeta?.keyQuote ?? ''}`;
   if (CAREER_HIRING_RE.test(hay)) return 'career-hiring';
-  if (item.kolMeta) return 'kol-hot-take';
   if (DRAMA_DEBATE_RE.test(hay)) return 'industry-drama';
+  if (item.kolMeta) return 'kol-hot-take';
   return 'trending-tech';
 }
 
@@ -36,25 +52,42 @@ export function computeViralPotentialScore(item: {
   metrics: { primaryValue: number; secondaryValue?: number };
 }): number {
   const hay = `${item.title} ${item.content} ${item.kolMeta?.keyQuote ?? ''}`;
-  let score = item.normalizedHotScore * 0.52;
+  let score = item.normalizedHotScore * 0.45;
 
-  // Mass-appeal boosters: KOL opinions, hiring/career topics, controversy/debates, social traction
-  if (item.kolMeta) score += 18;
-  if (CAREER_HIRING_RE.test(hay)) score += 16;
-  if (DRAMA_DEBATE_RE.test(hay)) score += 12;
-  if (/\d+%|\d+x|\d+ 倍|分钟|小时|成本|免费|开源/.test(hay)) score += 7;
-  if (
-    item.platform === 'x' ||
-    item.platform === 'xiaohongshu' ||
-    item.platform === 'douyin' ||
-    item.platform === 'youtube' ||
-    item.platform === 'bilibili'
-  ) {
-    score += 8;
+  // 1) Strong boost for mass-appeal platforms & Chinese mainstream hot topics
+  if (item.platform === 'hot-topics') score += 26;
+  else if (item.platform === 'bilibili' || item.platform === 'douyin' || item.platform === 'xiaohongshu') {
+    score += 18;
+  } else if (item.platform === 'x' || item.platform === 'youtube') {
+    score += 10;
   }
+
+  // 2) Mass-appeal topics: hot searches, careers/hiring, relatable debates, consumer tech
+  if (CAREER_HIRING_RE.test(hay)) score += 18;
+  if (MASS_HOT_TOPIC_RE.test(hay)) score += 14;
+  if (DRAMA_DEBATE_RE.test(hay)) score += 12;
+  if (item.kolMeta) score += 10;
+  if (/\d+%|\d+x|\d+ 倍|\d+万|分钟|小时|成本|免费/.test(hay)) score += 6;
   if ((item.metrics.secondaryValue ?? 0) >= 500) score += 6;
 
-  return Math.max(35, Math.min(99, Math.round(score)));
+  // Chinese titles perform dramatically better on Xiaohongshu / Douyin than raw English titles
+  const zhChars = (item.title.match(/[\u4e00-\u9fff]/g) || []).length;
+  if (zhChars >= 8) score += 10;
+  else if (zhChars < 3) score -= 12;
+
+  // 3) Strict anti-geek penalty: avoid pure coding/kernel/paper/repo topics in viral studio
+  if (HARDCORE_TECH_PENALTY_RE.test(hay)) {
+    score -= 36;
+  }
+  if (
+    (item.platform === 'github' || item.platform === 'huggingface' || item.platform === 'hackernews') &&
+    !CAREER_HIRING_RE.test(hay) &&
+    !MASS_HOT_TOPIC_RE.test(hay)
+  ) {
+    score -= 22;
+  }
+
+  return Math.max(18, Math.min(99, Math.round(score)));
 }
 
 const PHRASE_GLOSSARY: Array<[RegExp, string]> = [
@@ -103,25 +136,27 @@ export function craftChineseTitle(params: {
   }
 
   const prefix =
-    platform === 'youtube'
-      ? videoTopic === 'career-hiring'
-        ? `【AI 招聘职场视频 · ${kolName ?? 'YouTube'}】`
-        : videoTopic === 'ai-trends'
-          ? `【AI 趋势视频 · ${kolName ?? 'YouTube'}】`
-          : `【大V发言视频 · ${kolName ?? 'YouTube'}】`
-      : platform === 'bilibili'
-        ? '【B站热门视频】'
-        : kolName
-          ? `【大V原声 · ${kolName}】`
-          : platform === 'github'
-            ? '【开源飙升】'
-            : platform === 'huggingface'
-              ? '【前沿论文】'
-              : platform === 'reddit'
-                ? '【Reddit 热议】'
-                : platform === 'hackernews'
-                  ? '【硅谷热议】'
-                  : `【${CATEGORY_META[category].label}】`;
+    platform === 'hot-topics'
+      ? '【全网热议】'
+      : platform === 'youtube'
+        ? videoTopic === 'career-hiring'
+          ? `【AI 招聘职场视频 · ${kolName ?? 'YouTube'}】`
+          : videoTopic === 'ai-trends'
+            ? `【AI 趋势视频 · ${kolName ?? 'YouTube'}】`
+            : `【大V发言视频 · ${kolName ?? 'YouTube'}】`
+        : platform === 'bilibili'
+          ? '【B站热门视频】'
+          : kolName
+            ? `【大V原声 · ${kolName}】`
+            : platform === 'github'
+              ? '【开源飙升】'
+              : platform === 'huggingface'
+                ? '【前沿论文】'
+                : platform === 'reddit'
+                  ? '【Reddit 热议】'
+                  : platform === 'hackernews'
+                    ? '【硅谷热议】'
+                    : `【${CATEGORY_META[category].label}】`;
 
   const body = translated.length > 96 ? `${translated.slice(0, 94).trim()}…` : translated;
   return `${prefix}${body}`;
@@ -138,6 +173,10 @@ export function craftAttractiveHook(params: {
   videoTopic?: 'kol-talk' | 'ai-trends' | 'career-hiring' | 'tech-demo';
 }): string {
   const { content, language, platform, category, metrics, kolMeta, videoTopic } = params;
+
+  if (platform === 'hot-topics') {
+    return `全网正在刷屏的实时高热话题（${metrics.primaryLabel} ${metrics.primaryValue.toLocaleString()}），情绪共鸣强、大众讨论度高，适合立刻二创蹭热点。`;
+  }
 
   if (videoTopic === 'career-hiring' || CAREER_HIRING_RE.test(`${params.titleZh} ${content}`)) {
     return `直击 AI 时代招聘门槛、薪资结构与岗位洗牌真相，拆解高溢价核心能力与职场突围路径（${PLATFORM_META[platform].shortLabel} ${metrics.primaryValue.toLocaleString()} ${metrics.primaryLabel}）。`;
@@ -297,9 +336,16 @@ export function getViralTopicLabel(type: ViralTopicType): string {
   return TOPIC_TYPE_META[type].label;
 }
 
+function fitXhsTitle20(raw: string): string {
+  const trimmed = raw.replace(/\s+/g, ' ').trim();
+  const chars = Array.from(trimmed);
+  if (chars.length <= 20) return trimmed;
+  return `${chars.slice(0, 19).join('')}…`;
+}
+
 /**
  * Generates a Tuan Le 5-Step (STOP / STAY / FEEL / FINISH / SEND) viral remix package
- * for both Xiaohongshu (illustrated carousel post) and Douyin (45-second short video script).
+ * for both Xiaohongshu (illustrated 4-slide carousel, <=20-char title) and Douyin (image-carousel / 45s script).
  */
 export function buildRuleViralRemix(
   item: FeedItem,
@@ -308,61 +354,87 @@ export function buildRuleViralRemix(
   const topicType = classifyViralTopicType(item);
   const meta = TOPIC_TYPE_META[topicType];
   const cleanTitle = item.titleZh.replace(/^【[^】]+】/, '').trim();
-  const shortCore = cleanTitle.slice(0, 32);
-  const hook = item.attractiveHook || item.kolMeta?.keyQuote || item.summaryZh.slice(0, 64);
-  const cases = item.useCases.length > 0 ? item.useCases : ['希望抢先抓住 AI 效率红利的职场人与开发者', '每天跟进海内外一线趋势的内容与产品从业者'];
+  const shortCore = Array.from(cleanTitle).slice(0, 16).join('');
+  const hook = item.attractiveHook || item.kolMeta?.keyQuote || item.summaryZh.slice(0, 68);
+  const cases =
+    item.useCases.length > 0
+      ? item.useCases
+      : ['想第一时间看懂全网热点背后机会的普通人', '关注职场趋势与实用效率红利的打工人'];
   const sourceLabel = PLATFORM_META[item.platform].label;
 
+  // Xiaohongshu strictly caps titles at 20 characters — keep all 3 options punchy & <= 20 chars!
   const xhsTitles = [
-    `🔥 ${meta.hookPrefix}！${shortCore}，看完直接省走半年弯路`,
-    `💥 刚刷爆 ${sourceLabel}：${item.author.name} 最新重磅分享，普通人怎么抓住这波红利？`,
-    `⚠️ 别再按老方法卷了！关于「${shortCore}」的 3 个真实真相`,
+    fitXhsTitle20(`全网吵翻！${shortCore}`),
+    fitXhsTitle20(`刚冲上热榜：${shortCore}`),
+    fitXhsTitle20(`普通人必看！${shortCore}`),
   ];
 
-  const xhsBody = [
-    `姐妹/兄弟们，今天刷 ${sourceLabel} 看到这条直接头皮发麻 👇`,
-    '',
-    `📌 发生了什么？`,
-    `${item.author.name} 刚刚放出一个在圈内疯传的新动态：「${cleanTitle}」`,
-    '',
-    `🔥 最炸裂的核心看点：`,
-    `${hook}`,
-    '',
-    `💡 为什么这件事和你息息相关？（3 个直接落地场景）`,
-    ...cases.map((c, idx) => `${idx + 1}️⃣ ${c}`),
-    '',
-    `🧠 我的 3 句大白话总结：`,
-    `• 过去大家拼的是信息差和堆时间，但是现在真正的分水岭是“会不会借力新范式”`,
-    `• 越早上手验证的人，越容易吃到第一波效率与薪资溢价`,
-    `• 建议先点赞收藏，今天抽 10 分钟照着原帖实测一遍！`,
-    '',
-    `👇 评论区聊聊：你觉得这个趋势会最快改变哪个岗位？蹲一个神回复！`,
-  ].join('\n');
+  const isMainstreamHot = item.platform === 'hot-topics' || topicType === 'industry-drama';
+
+  const xhsBody = isMainstreamHot
+    ? [
+        `今天刷到这条热榜直接惊呆了，评论区已经吵翻 👇`,
+        '',
+        `📌 刚发生了什么？`,
+        `「${cleanTitle}」瞬间冲上 ${sourceLabel} 热门！`,
+        '',
+        `🔥 为什么大家都在讨论？`,
+        `${hook}`,
+        '',
+        `💡 冷静扒完背后的 3 个真相：`,
+        `1️⃣ 表面看是一次热闹事件，但其实戳中了当下大多数人最在意的痛点`,
+        `2️⃣ 对我们普通人最直接的影响：${cases[0]}`,
+        `3️⃣ 接下来更值得关注的信号：${cases[1] ?? '提前看懂趋势的人，总能少踩 80% 的坑'}`,
+        '',
+        `✅ 给普通人的 1 条实用建议：`,
+        `别光跟着吃瓜焦虑，先收藏这篇，看懂背后逻辑再做决定才不吃亏！`,
+        '',
+        `👇 评论区说说你的真实看法：这件事你站哪一边？`,
+      ].join('\n')
+    : [
+        `刷到这条直接清醒了！今天最值得普通人看懂的一条热点 👇`,
+        '',
+        `📌 发生了什么？`,
+        `${item.author.name} 刚在 ${sourceLabel} 抛出重磅分享：「${cleanTitle}」`,
+        '',
+        `🔥 最扎心的核心看点：`,
+        `${hook}`,
+        '',
+        `💡 和你我最直接相关的 3 个启发：`,
+        ...cases.map((c, idx) => `${idx + 1}️⃣ ${c}`),
+        '',
+        `🧠 我的 3 句大白话复盘：`,
+        `• 时代节奏越来越快，拼苦力不如先看清风向`,
+        `• 早半步试水的人，往往吃掉第一波红利`,
+        `• 建议先点个收藏，抽 5 分钟对照自己的现状复盘一遍！`,
+        '',
+        `👇 评论区聊聊：你觉得这波变化最先影响到哪个行业？`,
+      ].join('\n');
 
   const xhsSlides = [
     {
       page: 1,
-      heading: `${meta.hookPrefix}！`,
-      subtext: shortCore,
-      visualHint: '高对比杂志大字封面：大号黑体主标题 + 亮色数据角标（如热度/大V认证）',
+      heading: fitXhsTitle20(meta.hookPrefix),
+      subtext: cleanTitle.slice(0, 44),
+      visualHint: '高对比杂志大字封面：大号黑体主标题 + 亮色爆款热榜角标',
     },
     {
       page: 2,
-      heading: '为什么全网都在转？',
-      subtext: hook.slice(0, 58),
-      visualHint: `原帖关键截图拼贴 + 红框圈出核心金句与 ${sourceLabel} 爆款互动数据`,
+      heading: '为什么全网都在吵？',
+      subtext: hook.slice(0, 66),
+      visualHint: `热点核心事实卡片 + ${sourceLabel} 热度背书`,
     },
     {
       page: 3,
-      heading: '普通人最直接的 3 个机会',
+      heading: '普通人该怎么看？',
       subtext: cases.slice(0, 2).join('；'),
-      visualHint: '三栏极简清单卡片，每条配一个醒目编号与痛点对比',
+      visualHint: '极简要点拆解卡片，大白话讲透利弊与机会',
     },
     {
       page: 4,
-      heading: '今天立刻能做的 1 件事',
-      subtext: '收藏保存原链接，挑一个真实工作场景跑通最小闭环',
-      visualHint: '极简行动清单 + 底部引导评论区互动提问',
+      heading: '一句大白话总结',
+      subtext: '看懂趋势比盲目焦虑更有用，评论区聊聊你的看法 👇',
+      visualHint: '收尾金句 + 互动投票提问引导评论',
     },
   ];
 
@@ -438,11 +510,47 @@ export function buildRuleViralRemix(
   };
 }
 
-export function pickDailyViralCandidates(items: FeedItem[]): FeedItem[] {
-  return [...items]
-    .sort((a, b) => {
-      if (b.viralScore !== a.viralScore) return b.viralScore - a.viralScore;
-      return b.normalizedHotScore - a.normalizedHotScore;
-    })
-    .slice(0, 6);
+export function pickDailyViralCandidates(
+  items: FeedItem[],
+  mode: ViralPickMode = 'hot-mass'
+): FeedItem[] {
+  const scored = items.map((item) => {
+    const hay = `${item.titleZh} ${item.originalTitle} ${item.summaryZh} ${item.tags.join(' ')}`;
+    const recomputed = computeViralPotentialScore({
+      platform: item.platform,
+      title: item.titleZh,
+      content: item.summaryZh,
+      normalizedHotScore: item.normalizedHotScore,
+      kolMeta: item.kolMeta,
+      metrics: item.metrics,
+    });
+    let rankScore = Math.max(item.viralScore * 0.45 + recomputed * 0.55, recomputed);
+
+    // Extra mode-specific shaping
+    if (mode === 'hot-mass') {
+      if (item.platform === 'hot-topics') rankScore += 18;
+      if (item.platform === 'bilibili' || item.platform === 'douyin' || item.platform === 'xiaohongshu') {
+        rankScore += 10;
+      }
+      if (isHardcoreNicheTech(hay)) rankScore -= 30;
+    } else if (mode === 'career-hiring') {
+      if (CAREER_HIRING_RE.test(hay) || item.media?.videoTopic === 'career-hiring') rankScore += 32;
+      if (isHardcoreNicheTech(hay)) rankScore -= 20;
+    } else if (mode === 'kol-talk') {
+      if (item.kolMeta || item.media?.videoTopic === 'kol-talk') rankScore += 28;
+      if (isHardcoreNicheTech(hay)) rankScore -= 18;
+    } else if (mode === 'tech-tools') {
+      if (item.category === 'dev-tools' || item.category === 'ai-agents' || item.platform === 'bilibili') {
+        rankScore += 18;
+      }
+    }
+
+    // Prefer real live items over demo placeholders when live hot topics exist
+    if (item.isDemo) rankScore -= 12;
+
+    return { item, rankScore };
+  });
+
+  scored.sort((a, b) => b.rankScore - a.rankScore);
+  return scored.slice(0, 8).map((s) => s.item);
 }

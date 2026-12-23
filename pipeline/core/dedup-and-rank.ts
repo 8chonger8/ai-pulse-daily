@@ -88,7 +88,8 @@ export function computeTopicMatchScore(
     if (haystack.includes(kw.toLowerCase())) score += 1.0;
   }
 
-  // Native AI & verified KOL / video sources get a baseline boost
+  // Native AI, verified KOL, video & mainstream hot-topic sources get a baseline boost
+  if (item.platform === 'hot-topics') score += 5.0;
   if (item.platform === 'huggingface') score += 4.5;
   if (item.platform === 'youtube') score += 3.5;
   if (item.platform === 'bilibili') score += 3.2;
@@ -214,7 +215,11 @@ export function dedupAndRankItems(params: {
           : group;
 
     const platformLimit =
-      platform === 'rss' || platform === 'reddit' || platform === 'x' || platform === 'youtube'
+      platform === 'rss' ||
+      platform === 'reddit' ||
+      platform === 'x' ||
+      platform === 'youtube' ||
+      platform === 'hot-topics'
         ? Math.max(config.maxItemsPerPlatform, 18)
         : platform === 'bilibili'
           ? Math.max(config.maxItemsPerPlatform, 12)
@@ -226,17 +231,19 @@ export function dedupAndRankItems(params: {
     const compA =
       a.normalizedHotScore * 0.65 +
       a.topicMatchScore * 5 +
+      (a.platform === 'hot-topics' ? 16 : 0) +
       (a.kolMeta ? 18 : 0) +
       (a.media?.type === 'video' ? 14 : 0) +
       (a.isLastHour ? 12 : 0);
     const compB =
       b.normalizedHotScore * 0.65 +
       b.topicMatchScore * 5 +
+      (b.platform === 'hot-topics' ? 16 : 0) +
       (b.kolMeta ? 18 : 0) +
       (b.media?.type === 'video' ? 14 : 0) +
       (b.isLastHour ? 12 : 0);
     return compB - compA;
   });
 
-  return selected.slice(0, Math.max(config.maxTotalItems, 96));
+  return selected.slice(0, Math.max(config.maxTotalItems, 108));
 }

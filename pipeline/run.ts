@@ -11,6 +11,7 @@ import { bilibiliConnector } from './connectors/bilibili.js';
 import { douyinConnector } from './connectors/douyin.js';
 import { githubConnector } from './connectors/github.js';
 import { hackerNewsConnector } from './connectors/hackernews.js';
+import { hotTopicsConnector } from './connectors/hot-topics.js';
 import { huggingFaceConnector } from './connectors/huggingface.js';
 import {
   attachKolMetaToItems,
@@ -53,6 +54,7 @@ async function main() {
   );
 
   const connectors: SourceConnector[] = [
+    hotTopicsConnector,
     ...(config.github.enabled ? [githubConnector] : []),
     ...(config.x.enabled ? [xConnector] : []),
     ...(config.reddit?.enabled !== false ? [redditConnector] : []),

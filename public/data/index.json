@@ -1,19 +1,24 @@
 {
-  "updatedAt": "2026-12-23T05:28:36.359Z",
+  "updatedAt": "2026-12-23T12:40:50.693Z",
   "latestDate": "2026-12-23",
   "entries": [
     {
       "date": "2026-12-23",
-      "headline": "2026-12-23 AI 技术脉搏：【大V原声 · Simon Willison】Using OpenTelemetry Traces…",
-      "itemCount": 48,
+      "headline": "2026-12-23 AI 技术脉搏：【AI 趋势视频 · Fireship】Anthropic's best model now…",
+      "itemCount": 82,
       "aiMode": "rule-fallback",
       "platformsActive": [
-        "rss",
-        "huggingface",
         "youtube",
+        "rss",
+        "xiaohongshu",
+        "reddit",
+        "douyin",
+        "x",
+        "huggingface",
+        "hot-topics",
         "github",
-        "hackernews",
-        "bilibili"
+        "bilibili",
+        "hackernews"
       ]
     },
     {

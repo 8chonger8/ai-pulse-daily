@@ -1,0 +1,38 @@
+{
+  "manifest_version": 3,
+  "name": "AI Pulse 一键自动填稿助手（小红书 & 抖音）",
+  "version": "1.0.0",
+  "description": "将 AI Pulse 二创工作台生成的 4 张高清图文、标题与正文自动填进小红书与抖音创作者发布页，审核后一键点击发布。",
+  "permissions": ["storage", "tabs"],
+  "host_permissions": [
+    "https://8chonger8.github.io/*",
+    "http://127.0.0.1/*",
+    "http://localhost/*",
+    "https://creator.xiaohongshu.com/*",
+    "https://creator.douyin.com/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://8chonger8.github.io/*",
+        "http://127.0.0.1/*",
+        "http://localhost/*"
+      ],
+      "js": ["studio-bridge.js"],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": ["https://creator.xiaohongshu.com/*"],
+      "js": ["autofill-common.js", "autofill-xiaohongshu.js"],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": ["https://creator.douyin.com/*"],
+      "js": ["autofill-common.js", "autofill-douyin.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}

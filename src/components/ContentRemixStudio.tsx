@@ -2,79 +2,46 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import {
   ArrowLeft,
   ArrowUpRight,
+  Briefcase,
   Check,
   Copy,
   Download,
   Film,
   Flame,
   Image as ImageIcon,
+  Mic,
+  Puzzle,
+  Rocket,
   Send,
   Settings2,
   Sparkles,
   Wand2,
   Webhook,
+  Zap,
 } from 'lucide-react';
 import { PLATFORM_META, type FeedItem, type ViralRemix } from '@shared/schema';
 import {
   buildRuleViralRemix,
   getViralTopicLabel,
   pickDailyViralCandidates,
+  type ViralPickMode,
 } from '@shared/viral-remix';
+import {
+  COVER_THEMES,
+  generateAllSlideDataUrls,
+  renderSlideToCanvas,
+  type CoverThemeId,
+} from '@/utils/carouselRenderer';
 
 const WEBHOOK_STORAGE_KEY = 'ai-pulse-publish-webhooks-v1';
+const LOCAL_EXTENSION_DIR =
+  'C:\\Users\\15623\\.gemini\\antigravity\\scratch\\ai-pulse-daily\\extension';
 
 interface PublishWebhookConfig {
   xhsWebhookUrl: string;
   douyinWebhookUrl: string;
   authToken: string;
 }
-
-type CoverThemeId = 'swiss-bw' | 'xhs-red' | 'editorial-cream';
-
-const COVER_THEMES: Record<
-  CoverThemeId,
-  {
-    label: string;
-    bg: string;
-    cardBg: string;
-    ink: string;
-    subInk: string;
-    accent: string;
-    badgeBg: string;
-    badgeText: string;
-  }
-> = {
-  'swiss-bw': {
-    label: '极简黑白',
-    bg: '#111113',
-    cardBg: '#1b1b1f',
-    ink: '#ffffff',
-    subInk: '#b4b4bc',
-    accent: '#00dfd8',
-    badgeBg: '#0070f3',
-    badgeText: '#ffffff',
-  },
-  'xhs-red': {
-    label: '爆款红黑',
-    bg: '#16090b',
-    cardBg: '#261014',
-    ink: '#ffffff',
-    subInk: '#f4c7ce',
-    accent: '#ff2442',
-    badgeBg: '#ff2442',
-    badgeText: '#ffffff',
-  },
-  'editorial-cream': {
-    label: '暖纸大刊',
-    bg: '#f7f4ec',
-    cardBg: '#ffffff',
-    ink: '#141413',
-    subInk: '#57544d',
-    accent: '#cc543a',
-    badgeBg: '#141413',
-    badgeText: '#faf9f5',
-  },
-};
 
 function loadWebhooks(): PublishWebhookConfig {
   try {
@@ -91,32 +58,10 @@ function loadWebhooks(): PublishWebhookConfig {
   }
 }
 
-function wrapCanvasText(
-  ctx: CanvasRenderingContext2D,
-  text: string,
-  maxWidth: number,
-  maxLines: number
-): string[] {
-  const chars = Array.from(text);
-  const lines: string[] = [];
-  let current = '';
-
-  for (const ch of chars) {
-    const test = current + ch;
-    if (ctx.measureText(test).width > maxWidth && current.length > 0) {
-      lines.push(current);
-      current = ch;
-      if (lines.length >= maxLines) break;
-    } else {
-      current = test;
-    }
-  }
-  if (current && lines.length < maxLines) {
-    lines.push(current);
-  } else if (lines.length === maxLines && chars.join('').length > lines.join('').length) {
-    lines[maxLines - 1] = `${lines[maxLines - 1].slice(0, -1)}…`;
-  }
-  return lines;
+function resolvePublicAsset(relativePath: string): string {
+  const base = import.meta.env.BASE_URL || './';
+  const cleanBase = base.endsWith('/') ? base : `${base}/`;
+  return `${cleanBase}${relativePath.replace(/^\/+/, '')}`;
 }
 
 interface ContentRemixStudioProps {
@@ -127,6 +72,13 @@ interface ContentRemixStudioProps {
   onBackToRadar: () => void;
 }
 
+const PICK_MODE_TABS: Array<{ id: ViralPickMode; label: string; icon: typeof Flame }> = [
+  { id: 'hot-mass', label: '全网最热（去技术化）', icon: Flame },
+  { id: 'career-hiring', label: '职场招聘与普通人', icon: Briefcase },
+  { id: 'kol-talk', label: '大V犀利观点', icon: Mic },
+  { id: 'tech-tools', label: '破圈实用神器', icon: Rocket },
+];
+
 export function ContentRemixStudio({
   items,
   dailyViralPick,
@@ -134,22 +86,22 @@ export function ContentRemixStudio({
   onSelectSourceItem,
   onBackToRadar,
 }: ContentRemixStudioProps) {
-  const candidates = useMemo(() => pickDailyViralCandidates(items), [items]);
+  const [pickMode, setPickMode] = useState<ViralPickMode>('hot-mass');
+  const candidates = useMemo(() => pickDailyViralCandidates(items, pickMode), [items, pickMode]);
 
   const activeItem: FeedItem | null = useMemo(() => {
     if (customSourceItem) return customSourceItem;
+    // Prefer top anti-geek candidate for the chosen mode first!
+    if (candidates.length > 0) return candidates[0];
     if (dailyViralPick) {
       const found = items.find((i) => i.id === dailyViralPick.sourceItemId);
       if (found) return found;
     }
-    return candidates[0] ?? items[0] ?? null;
+    return items[0] ?? null;
   }, [customSourceItem, dailyViralPick, items, candidates]);
 
   const activeRemix: ViralRemix | null = useMemo(() => {
     if (!activeItem) return dailyViralPick ?? null;
-    if (dailyViralPick && dailyViralPick.sourceItemId === activeItem.id) {
-      return dailyViralPick;
-    }
     return buildRuleViralRemix(
       activeItem,
       candidates.map((c) => c.id)
@@ -162,24 +114,67 @@ export function ContentRemixStudio({
   const [xhsBody, setXhsBody] = useState('');
   const [xhsTags, setXhsTags] = useState('');
   const [dyTitle, setDyTitle] = useState('');
+  const [dyBody, setDyBody] = useState('');
   const [dyBeats, setDyBeats] = useState<ViralRemix['douyin']['scriptBeats']>([]);
   const [coverTheme, setCoverTheme] = useState<CoverThemeId>('swiss-bw');
+  const [previewSlideIdx, setPreviewSlideIdx] = useState(0);
   const [toast, setToast] = useState<string | null>(null);
   const [webhookOpen, setWebhookOpen] = useState(false);
+  const [extGuideOpen, setExtGuideOpen] = useState(false);
+  const [extVersion, setExtVersion] = useState<string | null>(() =>
+    typeof document !== 'undefined' ? document.documentElement.dataset.aiPulseExtension || null : null
+  );
+  const [autofillingTarget, setAutofillingTarget] = useState<'xiaohongshu' | 'douyin' | null>(null);
   const [webhooks, setWebhooks] = useState<PublishWebhookConfig>(loadWebhooks);
   const [pushingPlatform, setPushingPlatform] = useState<'xiaohongshu' | 'douyin' | null>(null);
   const [copiedId, setCopiedId] = useState<string | null>(null);
 
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
+  // Detect AI Pulse Auto-Fill browser extension on mount
+  useEffect(() => {
+    const onMsg = (event: MessageEvent) => {
+      if (event.source !== window || !event.data || typeof event.data !== 'object') return;
+      if (event.data.type === 'AI_PULSE_EXT_READY') {
+        setExtVersion(String(event.data.version || '1.0.0'));
+      }
+    };
+    window.addEventListener('message', onMsg);
+    if (document.documentElement.dataset.aiPulseExtension) {
+      setExtVersion(document.documentElement.dataset.aiPulseExtension);
+    }
+    window.postMessage({ type: 'AI_PULSE_EXT_PING' }, '*');
+    const retry = window.setTimeout(() => {
+      if (document.documentElement.dataset.aiPulseExtension) {
+        setExtVersion(document.documentElement.dataset.aiPulseExtension);
+      } else {
+        window.postMessage({ type: 'AI_PULSE_EXT_PING' }, '*');
+      }
+    }, 600);
+
+    return () => {
+      window.removeEventListener('message', onMsg);
+      window.clearTimeout(retry);
+    };
+  }, []);
+
   // Sync editable state whenever activeRemix switches
   useEffect(() => {
     if (!activeRemix) return;
     setSelectedTitleIdx(0);
+    setPreviewSlideIdx(0);
     setXhsTitle(activeRemix.xiaohongshu.titles[0] ?? activeRemix.sourceTitle);
     setXhsBody(activeRemix.xiaohongshu.body);
     setXhsTags(activeRemix.xiaohongshu.hashtags.join(' '));
-    setDyTitle(activeRemix.douyin.title);
+    const cleanDyTitle = activeRemix.douyin.title.replace(/#[^\s]+/g, '').trim();
+    setDyTitle(Array.from(cleanDyTitle).slice(0, 30).join(''));
+    setDyBody(
+      [
+        activeRemix.douyin.stopHook,
+        '',
+        activeRemix.xiaohongshu.body,
+      ].join('\n')
+    );
     setDyBeats(activeRemix.douyin.scriptBeats);
   }, [activeRemix]);
 
@@ -194,114 +189,22 @@ export function ContentRemixStudio({
 
   const showToast = (msg: string) => {
     setToast(msg);
-    setTimeout(() => setToast((cur) => (cur === msg ? null : cur)), 4200);
+    setTimeout(() => setToast((cur) => (cur === msg ? null : cur)), 5200);
   };
 
-  // Render high-resolution 1080x1440 (3:4) Xiaohongshu cover onto Canvas
+  // Render high-resolution 1080x1440 (3:4) active slide onto Canvas
   useEffect(() => {
     const canvas = canvasRef.current;
-    if (!canvas || !activeRemix) return;
-    const ctx = canvas.getContext('2d');
-    if (!ctx) return;
-
-    const W = 1080;
-    const H = 1440;
-    canvas.width = W;
-    canvas.height = H;
-    const th = COVER_THEMES[coverTheme];
-
-    // Background
-    ctx.fillStyle = th.bg;
-    ctx.fillRect(0, 0, W, H);
-
-    // Subtle architectural grid lines
-    ctx.strokeStyle =
-      coverTheme === 'editorial-cream' ? 'rgba(20,20,19,0.06)' : 'rgba(255,255,255,0.055)';
-    ctx.lineWidth = 1;
-    for (let x = 0; x < W; x += 72) {
-      ctx.beginPath();
-      ctx.moveTo(x, 0);
-      ctx.lineTo(x, H);
-      ctx.stroke();
-    }
-    for (let y = 0; y < H; y += 72) {
-      ctx.beginPath();
-      ctx.moveTo(0, y);
-      ctx.lineTo(W, y);
-      ctx.stroke();
-    }
-
-    // Top Accent Bar
-    ctx.fillStyle = th.accent;
-    ctx.fillRect(0, 0, W, 18);
-
-    // Top Category Pill
-    const badgeLabel = `${getViralTopicLabel(activeRemix.viralTopicType)} · 爆款指数 ${activeRemix.viralScore}`;
-    ctx.font = '700 32px "Noto Sans SC", "Inter", sans-serif';
-    const badgeW = Math.min(W - 144, ctx.measureText(badgeLabel).width + 64);
-    ctx.fillStyle = th.badgeBg;
-    ctx.beginPath();
-    ctx.roundRect(72, 96, badgeW, 68, 34);
-    ctx.fill();
-    ctx.fillStyle = th.badgeText;
-    ctx.textBaseline = 'middle';
-    ctx.fillText(badgeLabel, 104, 131);
-
-    // Main Headline (Big bold Xiaohongshu editorial impact)
-    const displayTitle = xhsTitle.replace(/^[🔥💥⚠️📌💡👇]+\s*/, '').trim();
-    ctx.fillStyle = th.ink;
-    ctx.font = '800 84px "Noto Sans SC", "Inter", sans-serif';
-    ctx.textBaseline = 'top';
-    const headlineLines = wrapCanvasText(ctx, displayTitle, W - 144, 4);
-    let yCursor = 230;
-    for (const line of headlineLines) {
-      ctx.fillText(line, 72, yCursor);
-      yCursor += 114;
-    }
-
-    // Accent Divider
-    ctx.fillStyle = th.accent;
-    ctx.fillRect(72, yCursor + 24, 140, 10);
-
-    // Recessed Quote / Core Hook Card
-    const cardTop = Math.max(yCursor + 78, 760);
-    const cardH = 380;
-    ctx.fillStyle = th.cardBg;
-    ctx.beginPath();
-    ctx.roundRect(72, cardTop, W - 144, cardH, 32);
-    ctx.fill();
-    ctx.strokeStyle =
-      coverTheme === 'editorial-cream' ? 'rgba(20,20,19,0.12)' : 'rgba(255,255,255,0.12)';
-    ctx.lineWidth = 2;
-    ctx.stroke();
-
-    ctx.fillStyle = th.accent;
-    ctx.font = '700 28px "JetBrains Mono", "Noto Sans SC", sans-serif';
-    ctx.fillText('CORE TAKEAWAY · 核心看点', 116, cardTop + 44);
-
-    ctx.fillStyle = th.subInk;
-    ctx.font = '600 42px "Noto Sans SC", "Inter", sans-serif';
-    const hookText =
-      activeItem?.attractiveHook || activeRemix.oneSentenceShareHook || activeRemix.whyItWillGoViral;
-    const hookLines = wrapCanvasText(ctx, hookText, W - 232, 4);
-    let hy = cardTop + 106;
-    for (const hl of hookLines) {
-      ctx.fillText(hl, 116, hy);
-      hy += 62;
-    }
-
-    // Footer Signature Strip
-    ctx.fillStyle = th.subInk;
-    ctx.font = '600 28px "JetBrains Mono", "Noto Sans SC", sans-serif';
-    ctx.fillText(
-      `来源：${PLATFORM_META[activeRemix.sourcePlatform].label} · ${activeRemix.sourceAuthor}`,
-      72,
-      H - 130
-    );
-    ctx.fillStyle = th.accent;
-    ctx.font = '700 30px "JetBrains Mono", sans-serif';
-    ctx.fillText('▲ AI PULSE STUDIO', 72, H - 80);
-  }, [activeRemix, activeItem, xhsTitle, coverTheme, channelTab]);
+    if (!canvas || !activeRemix || !activeItem) return;
+    renderSlideToCanvas({
+      canvas,
+      slideIndex: previewSlideIdx,
+      themeId: coverTheme,
+      xhsTitle,
+      remix: activeRemix,
+      item: activeItem,
+    });
+  }, [activeRemix, activeItem, xhsTitle, coverTheme, channelTab, previewSlideIdx]);
 
   if (!activeRemix || !activeItem) {
     return (
@@ -311,13 +214,32 @@ export function ContentRemixStudio({
     );
   }
 
-  const downloadCoverPng = () => {
+  const downloadAllSlidesPng = () => {
+    const slides = generateAllSlideDataUrls({
+      themeId: coverTheme,
+      xhsTitle,
+      remix: activeRemix,
+      item: activeItem,
+      count: 4,
+    });
+    slides.forEach((s, idx) => {
+      setTimeout(() => {
+        const a = document.createElement('a');
+        a.href = s.dataUrl;
+        a.download = s.filename;
+        a.click();
+      }, idx * 180);
+    });
+    showToast(`正在下载全部 ${slides.length} 张 1080×1440 高清轮播图文 PNG`);
+  };
+
+  const downloadCurrentSlidePng = () => {
     const canvas = canvasRef.current;
     if (!canvas) return;
     const url = canvas.toDataURL('image/png');
     const a = document.createElement('a');
     a.href = url;
-    a.download = `xhs-cover-${activeItem.id}.png`;
+    a.download = `ai-pulse-${activeItem.id}-slide-${previewSlideIdx + 1}.png`;
     a.click();
   };
 
@@ -327,7 +249,7 @@ export function ContentRemixStudio({
   const buildDouyinFullText = () =>
     [
       `【抖音发布标题】\n${dyTitle}`,
-      `\n【黄金前 3 秒钩子 (STOP)】\n${activeRemix.douyin.stopHook}`,
+      `\n【图文正文与标签】\n${dyBody}\n${xhsTags}`,
       `\n【45秒分镜口播逐字稿】`,
       ...dyBeats.map(
         (b) =>
@@ -347,20 +269,98 @@ export function ContentRemixStudio({
     }
   };
 
-  const handleOneClickPublish = async (target: 'xiaohongshu' | 'douyin') => {
+  /**
+   * Sends 4 generated HD PNG slides + title + body + hashtags directly to our Edge/Chrome
+   * auto-fill extension, which opens Xiaohongshu / Douyin Creator Center and fills everything
+   * automatically so the user only reviews and clicks Publish.
+   */
+  const handleAutoFillPublish = async (target: 'xiaohongshu' | 'douyin') => {
+    const isExtReady = Boolean(extVersion || document.documentElement.dataset.aiPulseExtension);
+
+    if (!isExtReady) {
+      setExtGuideOpen(true);
+      showToast(
+        '请先花 20 秒在 Edge/Chrome 加载免费自动填稿插件，即可自动上传 4 张图文并填好标题正文（无需手动贴文案和传图）！'
+      );
+      return;
+    }
+
+    setAutofillingTarget(target);
+    try {
+      const images = generateAllSlideDataUrls({
+        themeId: coverTheme,
+        xhsTitle: target === 'xiaohongshu' ? xhsTitle : dyTitle || xhsTitle,
+        remix: activeRemix,
+        item: activeItem,
+        count: 4,
+      });
+
+      const payload =
+        target === 'xiaohongshu'
+          ? {
+              platform: 'xiaohongshu',
+              title: xhsTitle,
+              body: xhsBody,
+              hashtags: xhsTags,
+              images,
+            }
+          : {
+              platform: 'douyin',
+              title: dyTitle || xhsTitle,
+              body: dyBody || xhsBody,
+              hashtags: xhsTags,
+              images,
+            };
+
+      const requestId = `req_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`;
+
+      const ack = await new Promise<{ ok: boolean; error?: string }>((resolve) => {
+        const timer = window.setTimeout(() => {
+          window.removeEventListener('message', onAck);
+          resolve({ ok: false, error: '插件响应超时，请刷新页面后重试' });
+        }, 6000);
+
+        const onAck = (event: MessageEvent) => {
+          if (
+            event.source === window &&
+            event.data?.type === 'AI_PULSE_PUBLISH_ACK' &&
+            event.data?.requestId === requestId
+          ) {
+            window.clearTimeout(timer);
+            window.removeEventListener('message', onAck);
+            resolve({ ok: Boolean(event.data.ok), error: event.data.error });
+          }
+        };
+        window.addEventListener('message', onAck);
+        window.postMessage({ type: 'AI_PULSE_PUBLISH_DRAFT', requestId, payload }, '*');
+      });
+
+      if (ack.ok) {
+        showToast(
+          `✅ 已自动打开${
+            target === 'xiaohongshu' ? '小红书' : '抖音'
+          }创作者发布页，并开始自动上传 4 张高清图文 + 填入标题正文！你审核无误后直接点红色「发布」即可。`
+        );
+      } else {
+        showToast(`自动填稿未响应：${ack.error || '请确认浏览器已启用插件并刷新本页'}`);
+      }
+    } finally {
+      setAutofillingTarget(null);
+    }
+  };
+
+  const handleManualFallbackPublish = async (target: 'xiaohongshu' | 'douyin') => {
     if (target === 'xiaohongshu') {
       await copyText(buildXhsFullText(), 'pub-xhs', '小红书完整标题 + 正文 + 标签');
-      downloadCoverPng();
+      downloadCurrentSlidePng();
       window.open('https://creator.xiaohongshu.com/publish/publish', '_blank', 'noopener,noreferrer');
-      showToast('已复制小红书文案 + 下载 1080×1440 高清封面，并打开小红书创作者发布页（Ctrl+V 即发）');
     } else {
-      await copyText(buildDouyinFullText(), 'pub-dy', '抖音标题 + 口播脚本 + 标签');
+      await copyText(buildDouyinFullText(), 'pub-dy', '抖音标题 + 图文/脚本 + 标签');
       window.open(
-        'https://creator.douyin.com/creator-micro/content/upload',
+        'https://creator.douyin.com/creator-micro/content/upload?default-tab=3',
         '_blank',
         'noopener,noreferrer'
       );
-      showToast('已复制抖音标题与口播脚本，并打开抖音创作者上传中心！');
     }
   };
 
@@ -375,10 +375,13 @@ export function ContentRemixStudio({
 
     setPushingPlatform(target);
     try {
-      const coverDataUrl =
-        target === 'xiaohongshu' && canvasRef.current
-          ? canvasRef.current.toDataURL('image/png')
-          : undefined;
+      const images = generateAllSlideDataUrls({
+        themeId: coverTheme,
+        xhsTitle,
+        remix: activeRemix,
+        item: activeItem,
+        count: 4,
+      });
 
       const payload =
         target === 'xiaohongshu'
@@ -390,16 +393,19 @@ export function ContentRemixStudio({
               hashtags: xhsTags.split(/\s+/).filter(Boolean),
               slides: activeRemix.xiaohongshu.slides,
               pinnedComment: activeRemix.xiaohongshu.pinnedComment,
-              coverPngBase64: coverDataUrl,
+              coverPngBase64: images[0]?.dataUrl,
+              images,
             }
           : {
               platform: 'douyin',
               sourceUrl: activeRemix.sourceUrl,
               title: dyTitle,
+              body: dyBody,
               stopHook: activeRemix.douyin.stopHook,
               scriptBeats: dyBeats,
               hashtags: activeRemix.douyin.hashtags,
               pinnedComment: activeRemix.douyin.pinnedComment,
+              images,
             };
 
       const headers: Record<string, string> = { 'Content-Type': 'application/json' };
@@ -448,6 +454,8 @@ export function ContentRemixStudio({
     showToast('已导出 Vox Director beats.json 分镜文件（适合 30–60 秒科普/观点讲解拼贴片）');
   };
 
+  const xhsTitleCharCount = Array.from(xhsTitle.trim()).length;
+
   return (
     <div className="pb-24">
       {/* Studio Toast Notification */}
@@ -485,22 +493,101 @@ export function ContentRemixStudio({
               </div>
 
               <h1 className="mt-4 font-editorial text-3xl sm:text-4xl font-extrabold tracking-tight text-[var(--ink-primary)]">
-                每日爆款选材 · 抖音 &amp; 小红书一键二创发布台
+                全网最热选材 · 小红书 &amp; 抖音自动填稿发布台
               </h1>
               <p className="mt-2 max-w-3xl text-sm text-[var(--ink-secondary)]">
-                每天自动挑选 1 条最具点击率与破圈潜力的高热素材（大V犀利言论 / AI 招聘与职场风向 / 热门争议话题），基于 <strong>5 步爆款叙事心理学</strong> 自动生成小红书图文（含高清 3:4 封面）与抖音口播脚本，一键发布。
+                自动过滤枯燥的纯底层技术文档，直连<strong>百度热搜、今日头条热榜、V2EX 热议、B站与大V热点</strong>，一键生成 <strong>4 张 1080×1440 高清图文 + 爆款文案</strong>，并自动填进你的小红书和抖音发布页，审核后直接点发布。
               </p>
             </div>
 
-            <button
-              type="button"
-              onClick={() => setWebhookOpen((v) => !v)}
-              className="inline-flex items-center gap-1.5 self-start lg:self-auto rounded-lg border border-[var(--hairline-strong)] bg-[var(--bg-surface)] px-3.5 py-2 text-xs font-semibold text-[var(--ink-primary)] hover:bg-[var(--bg-subtle)] cursor-pointer"
-            >
-              <Settings2 className="h-3.5 w-3.5 text-[#0070f3]" />
-              <span>自动发布 Webhook 桥接</span>
-            </button>
+            <div className="flex flex-wrap items-center gap-2 self-start lg:self-auto">
+              <button
+                type="button"
+                onClick={() => setExtGuideOpen((v) => !v)}
+                className={`inline-flex items-center gap-1.5 rounded-lg border px-3.5 py-2 text-xs font-semibold cursor-pointer ${
+                  extVersion
+                    ? 'border-[#29bc9b]/45 bg-[#29bc9b]/12 text-[#147a63] dark:text-[#29bc9b]'
+                    : 'border-[#ff0080]/40 bg-[#ff0080]/10 text-[#ff0080] hover:bg-[#ff0080]/16'
+                }`}
+              >
+                <Puzzle className="h-3.5 w-3.5" />
+                {extVersion
+                  ? `✅ 自动填稿插件已连接 (v${extVersion})`
+                  : '安装免费自动填稿插件（免贴文案传图）'}
+              </button>
+
+              <button
+                type="button"
+                onClick={() => setWebhookOpen((v) => !v)}
+                className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--hairline-strong)] bg-[var(--bg-surface)] px-3 py-2 text-xs font-medium text-[var(--ink-secondary)] hover:text-[var(--ink-primary)] cursor-pointer"
+              >
+                <Settings2 className="h-3.5 w-3.5" />
+                <span>Webhook</span>
+              </button>
+            </div>
           </div>
+
+          {/* 20-Second Browser Extension Install Card */}
+          {extGuideOpen && (
+            <div className="mt-5 rounded-2xl border border-[#0070f3]/35 bg-[var(--bg-surface)] p-5 shadow-sm space-y-3.5">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <div className="flex items-center gap-2 text-xs sm:text-sm font-bold text-[var(--ink-primary)]">
+                  <Zap className="h-4 w-4 text-[#0070f3]" />
+                  <span>
+                    20 秒在 Edge / Chrome 启用「AI Pulse 一键自动填稿插件」（完全免费 · 复用你已登录的小红书/抖音账号）
+                  </span>
+                </div>
+                <span className="font-mono-tech text-[11px] text-[#29bc9b]">
+                  自动传 4 张图 + 填标题正文 · 审核后你点发布
+                </span>
+              </div>
+
+              <ol className="grid gap-2.5 md:grid-cols-3 text-xs text-[var(--ink-secondary)]">
+                <li className="rounded-xl border border-[var(--hairline)] bg-[var(--bg-subtle)]/60 p-3">
+                  <div className="font-bold text-[var(--ink-primary)]">① 打开浏览器扩展管理页</div>
+                  <p className="mt-1">
+                    在 Edge 地址栏输入 <code className="font-mono-tech text-[#0070f3]">edge://extensions</code>（Chrome 输入{' '}
+                    <code className="font-mono-tech text-[#0070f3]">chrome://extensions</code>），打开右侧或左侧的<strong>「开发人员模式」</strong>开关。
+                  </p>
+                </li>
+                <li className="rounded-xl border border-[var(--hairline)] bg-[var(--bg-subtle)]/60 p-3">
+                  <div className="font-bold text-[var(--ink-primary)]">② 加载解压缩的扩展</div>
+                  <p className="mt-1">
+                    点<strong>「加载解压缩的扩展」</strong>：本机直接选项目下的 <code className="font-mono-tech">extension</code> 文件夹；其他电脑点击下方「下载插件包 (.zip)」解压后选中即可。
+                  </p>
+                </li>
+                <li className="rounded-xl border border-[var(--hairline)] bg-[var(--bg-subtle)]/60 p-3">
+                  <div className="font-bold text-[var(--ink-primary)]">③ 刷新本页即刻自动填稿</div>
+                  <p className="mt-1">
+                    刷新本页后顶部变绿<strong>「✅ 自动填稿插件已连接」</strong>，以后点小红书/抖音发布按钮，全自动传图填文案，审核满意直接点平台红色「发布」！
+                  </p>
+                </li>
+              </ol>
+
+              <div className="flex flex-wrap items-center gap-2 pt-1">
+                <a
+                  href={resolvePublicAsset('downloads/ai-pulse-autofill-extension.zip')}
+                  download="ai-pulse-autofill-extension.zip"
+                  className="inline-flex items-center gap-1.5 rounded-lg bg-[#171717] dark:bg-[#ededed] px-3.5 py-2 text-xs font-semibold text-white dark:text-black hover:opacity-90"
+                >
+                  <Download className="h-3.5 w-3.5" />
+                  下载免费插件压缩包 (.zip)
+                </a>
+                <button
+                  type="button"
+                  onClick={() => copyText(LOCAL_EXTENSION_DIR, 'ext-path', '本机 extension 文件夹路径')}
+                  className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--hairline-strong)] bg-[var(--bg-subtle)] px-3 py-2 font-mono-tech text-xs font-medium text-[var(--ink-primary)] hover:border-[#0070f3] cursor-pointer"
+                >
+                  {copiedId === 'ext-path' ? (
+                    <Check className="h-3.5 w-3.5 text-[#29bc9b]" />
+                  ) : (
+                    <Copy className="h-3.5 w-3.5" />
+                  )}
+                  复制本机扩展文件夹路径
+                </button>
+              </div>
+            </div>
+          )}
 
           {/* Optional Webhook Bridge Configuration Drawer */}
           {webhookOpen && (
@@ -508,15 +595,12 @@ export function ContentRemixStudio({
               <div className="flex items-center justify-between gap-2">
                 <div className="flex items-center gap-2 text-xs font-bold text-[var(--ink-primary)]">
                   <Webhook className="h-4 w-4 text-[#0070f3]" />
-                  <span>配置全自动发布 Webhook（兼容 n8n / Make / 本地开源 social-auto-upload）</span>
+                  <span>进阶：Webhook 桥接（可选，兼容 n8n / Make / 自建自动发帖服务）</span>
                 </div>
                 <span className="font-mono-tech text-[10.5px] text-[var(--ink-muted)]">
                   仅保存在本机 localStorage
                 </span>
               </div>
-              <p className="text-xs leading-relaxed text-[var(--ink-secondary)]">
-                说明：小红书与抖音官方未向个人开发者开放免审核一键发帖 API。不填写 Webhook 时，下方按钮会执行<strong>官方合规零封号直达流程</strong>（自动复制排版文案 + 下载封面图 + 直达官方创作者发布页）；若您已自建 n8n 或本地发布桥接服务，填入地址即可实现真正的静默 POST 自动推送。
-              </p>
               <div className="grid gap-3 md:grid-cols-3">
                 <input
                   type="url"
@@ -548,20 +632,52 @@ export function ContentRemixStudio({
       </section>
 
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 mt-8 space-y-6">
-        {/* 01: Today's Viral Pick & Candidate Switcher */}
+        {/* 01: Today's Hot Viral Pick & Mode Filter */}
         <section className="rounded-2xl border border-[var(--hairline)] bg-[var(--bg-surface)] p-5">
+          {/* Anti-geek topic mode pills */}
+          <div className="mb-4 flex flex-wrap items-center justify-between gap-2 border-b border-[var(--hairline)] pb-3.5">
+            <div className="flex flex-wrap items-center gap-1.5">
+              {PICK_MODE_TABS.map((tab) => {
+                const Icon = tab.icon;
+                const active = pickMode === tab.id;
+                return (
+                  <button
+                    key={tab.id}
+                    type="button"
+                    onClick={() => {
+                      setPickMode(tab.id);
+                      const nextList = pickDailyViralCandidates(items, tab.id);
+                      if (nextList[0]) onSelectSourceItem(nextList[0]);
+                    }}
+                    className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-semibold cursor-pointer ${
+                      active
+                        ? 'border-[#171717] bg-[#171717] text-white dark:border-[#ededed] dark:bg-[#ededed] dark:text-black'
+                        : 'border-[var(--hairline)] bg-[var(--bg-subtle)] text-[var(--ink-secondary)] hover:border-[var(--hairline-strong)] hover:text-[var(--ink-primary)]'
+                    }`}
+                  >
+                    <Icon className="h-3.5 w-3.5" />
+                    {tab.label}
+                  </button>
+                );
+              })}
+            </div>
+            <span className="font-mono-tech text-[11px] text-[var(--ink-muted)]">
+              已自动降权底层代码/论文/内核类极客帖
+            </span>
+          </div>
+
           <div className="flex flex-wrap items-start justify-between gap-4">
             <div className="min-w-0 flex-1">
               <div className="flex flex-wrap items-center gap-2">
                 <span className="font-mono-tech text-[11px] font-semibold uppercase tracking-[0.14em] text-[#ff0080]">
-                  01 / TODAY&apos;S VIRAL PICK
+                  01 / TODAY&apos;S HOT TOPIC PICK
                 </span>
                 <span className="rounded-full bg-[#ff0080]/10 border border-[#ff0080]/30 px-2.5 py-0.5 text-[11px] font-semibold text-[#ff0080]">
                   {getViralTopicLabel(activeRemix.viralTopicType)}
                 </span>
                 <span className="font-mono-tech inline-flex items-center gap-1 rounded-full bg-[#0070f3]/10 px-2.5 py-0.5 text-[11px] font-bold text-[#0070f3]">
                   <Flame className="h-3 w-3" />
-                  爆款潜力 {activeRemix.viralScore}/100
+                  爆款指数 {activeRemix.viralScore}/100
                 </span>
               </div>
 
@@ -586,7 +702,7 @@ export function ContentRemixStudio({
               rel="noopener noreferrer"
               className="inline-flex shrink-0 items-center gap-1 rounded-lg border border-[var(--hairline-strong)] bg-[var(--bg-subtle)] px-3 py-1.5 text-xs font-medium text-[var(--ink-primary)] hover:border-[#0070f3] hover:text-[#0070f3]"
             >
-              查看原帖 ({PLATFORM_META[activeRemix.sourcePlatform].shortLabel})
+              查看原热帖 ({PLATFORM_META[activeRemix.sourcePlatform].shortLabel})
               <ArrowUpRight className="h-3.5 w-3.5" />
             </a>
           </div>
@@ -595,7 +711,7 @@ export function ContentRemixStudio({
           {candidates.length > 1 && (
             <div className="mt-4 border-t border-[var(--hairline)] pt-3.5">
               <div className="mb-2 font-mono-tech text-[11px] text-[var(--ink-muted)]">
-                切换今日备选高热话题（涵盖大V言论 / 招聘职场 / 行业爆款）：
+                点选切换今日最热备选话题（优先全网热搜 / 职场热点 / B站大众爆款 / 大V热议）：
               </div>
               <div className="flex gap-2 overflow-x-auto pb-1">
                 {candidates.map((cand, idx) => {
@@ -626,7 +742,7 @@ export function ContentRemixStudio({
           )}
         </section>
 
-        {/* 02: Dual-Platform Remix Workbench & One-Click Publish Bar */}
+        {/* 02: Dual-Platform Auto-Fill Workbench */}
         <section className="rounded-2xl border border-[var(--hairline)] bg-[var(--bg-surface)] overflow-hidden">
           <div className="flex flex-col gap-3 border-b border-[var(--hairline)] bg-[var(--bg-subtle)] px-5 py-4 sm:flex-row sm:items-center sm:justify-between">
             <div className="inline-flex rounded-lg border border-[var(--hairline-strong)] bg-[var(--bg-surface)] p-0.5 self-start">
@@ -639,7 +755,7 @@ export function ContentRemixStudio({
                     : 'text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'
                 }`}
               >
-                📕 小红书爆款图文包
+                📕 小红书 4 图自动填稿
               </button>
               <button
                 type="button"
@@ -650,21 +766,32 @@ export function ContentRemixStudio({
                     : 'text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'
                 }`}
               >
-                🎵 抖音 45s 爆款脚本包
+                🎵 抖音图文自动填稿 &amp; 脚本
               </button>
             </div>
 
-            {/* One-Click Publish Action Cluster */}
+            {/* One-Click Auto-Fill Action Cluster */}
             <div className="flex flex-wrap items-center gap-2">
               {channelTab === 'xiaohongshu' ? (
                 <>
                   <button
                     type="button"
-                    onClick={() => handleOneClickPublish('xiaohongshu')}
-                    className="inline-flex items-center gap-1.5 rounded-lg bg-[#ff2442] px-4 py-2 text-xs font-semibold text-white hover:opacity-92 cursor-pointer"
+                    disabled={autofillingTarget === 'xiaohongshu'}
+                    onClick={() => handleAutoFillPublish('xiaohongshu')}
+                    className="inline-flex items-center gap-1.5 rounded-lg bg-[#ff2442] px-4 py-2 text-xs font-semibold text-white hover:opacity-92 disabled:opacity-50 cursor-pointer shadow-sm"
                   >
                     <Send className="h-3.5 w-3.5" />
-                    一键发布到小红书（复制文案+下封面+直达）
+                    {autofillingTarget === 'xiaohongshu'
+                      ? '正在合成 4 图并打开小红书...'
+                      : '一键自动填好到小红书（传 4 图+填文案，审核即发）'}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => handleManualFallbackPublish('xiaohongshu')}
+                    className="inline-flex items-center gap-1 rounded-lg border border-[var(--hairline)] bg-[var(--bg-surface)] px-2.5 py-2 text-[11px] font-medium text-[var(--ink-secondary)] hover:text-[var(--ink-primary)] cursor-pointer"
+                    title="未装插件时的手动降级模式"
+                  >
+                    复制并手动打开
                   </button>
                   {webhooks.xhsWebhookUrl && (
                     <button
@@ -674,7 +801,7 @@ export function ContentRemixStudio({
                       className="inline-flex items-center gap-1.5 rounded-lg border border-[#0070f3] bg-[#0070f3]/10 px-3 py-2 text-xs font-semibold text-[#0070f3] cursor-pointer"
                     >
                       <Webhook className="h-3.5 w-3.5" />
-                      {pushingPlatform === 'xiaohongshu' ? '推送中...' : 'Webhook 静默直发'}
+                      {pushingPlatform === 'xiaohongshu' ? '推送中...' : 'Webhook 推送'}
                     </button>
                   )}
                 </>
@@ -682,11 +809,21 @@ export function ContentRemixStudio({
                 <>
                   <button
                     type="button"
-                    onClick={() => handleOneClickPublish('douyin')}
-                    className="inline-flex items-center gap-1.5 rounded-lg bg-[#171717] dark:bg-[#ededed] px-4 py-2 text-xs font-semibold text-white dark:text-black hover:opacity-90 cursor-pointer"
+                    disabled={autofillingTarget === 'douyin'}
+                    onClick={() => handleAutoFillPublish('douyin')}
+                    className="inline-flex items-center gap-1.5 rounded-lg bg-[#171717] dark:bg-[#ededed] px-4 py-2 text-xs font-semibold text-white dark:text-black hover:opacity-90 disabled:opacity-50 cursor-pointer shadow-sm"
                   >
                     <Send className="h-3.5 w-3.5" />
-                    一键发布到抖音（复制脚本+直达上传台）
+                    {autofillingTarget === 'douyin'
+                      ? '正在合成 4 图并打开抖音...'
+                      : '一键自动填好到抖音图文（传 4 图+填文案，审核即发）'}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => handleManualFallbackPublish('douyin')}
+                    className="inline-flex items-center gap-1 rounded-lg border border-[var(--hairline)] bg-[var(--bg-surface)] px-2.5 py-2 text-[11px] font-medium text-[var(--ink-secondary)] hover:text-[var(--ink-primary)] cursor-pointer"
+                  >
+                    复制并手动打开
                   </button>
                   <button
                     type="button"
@@ -695,7 +832,7 @@ export function ContentRemixStudio({
                     title="导出为 Vox Director 分镜文件，适合科普/观点类拼贴短片"
                   >
                     <Film className="h-3.5 w-3.5 text-[#0070f3]" />
-                    导出 Vox beats.json
+                    Vox beats.json
                   </button>
                   {webhooks.douyinWebhookUrl && (
                     <button
@@ -705,7 +842,7 @@ export function ContentRemixStudio({
                       className="inline-flex items-center gap-1.5 rounded-lg border border-[#0070f3] bg-[#0070f3]/10 px-3 py-2 text-xs font-semibold text-[#0070f3] cursor-pointer"
                     >
                       <Webhook className="h-3.5 w-3.5" />
-                      {pushingPlatform === 'douyin' ? '推送中...' : 'Webhook 静默直发'}
+                      {pushingPlatform === 'douyin' ? '推送中...' : 'Webhook 推送'}
                     </button>
                   )}
                 </>
@@ -713,132 +850,208 @@ export function ContentRemixStudio({
             </div>
           </div>
 
-          {channelTab === 'xiaohongshu' ? (
-            <div className="grid gap-6 p-5 lg:grid-cols-12">
-              {/* Left 7 Cols: Editable XHS Titles, Body, Hashtags, Carousel Slides */}
-              <div className="lg:col-span-7 space-y-5">
-                <div>
-                  <div className="mb-2 flex items-center justify-between text-xs">
-                    <span className="font-semibold text-[var(--ink-primary)]">
-                      1. 选择或微调爆款标题（3 组高点击备选）
-                    </span>
-                    <button
-                      type="button"
-                      onClick={() => copyText(xhsTitle, 'xhs-t', '小红书标题')}
-                      className="inline-flex items-center gap-1 font-mono-tech text-[11px] text-[#0070f3] cursor-pointer"
-                    >
-                      {copiedId === 'xhs-t' ? <Check className="h-3 w-3" /> : <Copy className="h-3 w-3" />}
-                      复制标题
-                    </button>
-                  </div>
-                  <div className="flex flex-wrap gap-1.5 mb-2">
-                    {activeRemix.xiaohongshu.titles.map((t, i) => (
+          <div className="grid gap-6 p-5 lg:grid-cols-12">
+            {/* Left 7 Cols: Channel-Specific Editable Copy */}
+            <div className="lg:col-span-7 space-y-5">
+              {channelTab === 'xiaohongshu' ? (
+                <>
+                  <div>
+                    <div className="mb-2 flex items-center justify-between text-xs">
+                      <span className="font-semibold text-[var(--ink-primary)]">
+                        1. 小红书爆款标题（严格适配 20 字上限 · 当前{' '}
+                        <span
+                          className={
+                            xhsTitleCharCount > 20 ? 'text-[#ff2442] font-bold' : 'text-[#29bc9b]'
+                          }
+                        >
+                          {xhsTitleCharCount}/20
+                        </span>
+                        ）
+                      </span>
                       <button
-                        key={i}
                         type="button"
-                        onClick={() => {
-                          setSelectedTitleIdx(i);
-                          setXhsTitle(t);
-                        }}
-                        className={`rounded-md border px-2.5 py-1 text-[11px] font-medium cursor-pointer ${
-                          selectedTitleIdx === i
-                            ? 'border-[#ff2442] bg-[#ff2442]/10 text-[#ff2442]'
-                            : 'border-[var(--hairline)] bg-[var(--bg-subtle)] text-[var(--ink-secondary)]'
-                        }`}
+                        onClick={() => copyText(xhsTitle, 'xhs-t', '小红书标题')}
+                        className="inline-flex items-center gap-1 font-mono-tech text-[11px] text-[#0070f3] cursor-pointer"
                       >
-                        备选标题 {i + 1}
+                        {copiedId === 'xhs-t' ? (
+                          <Check className="h-3 w-3" />
+                        ) : (
+                          <Copy className="h-3 w-3" />
+                        )}
+                        复制标题
                       </button>
-                    ))}
+                    </div>
+                    <div className="flex flex-wrap gap-1.5 mb-2">
+                      {activeRemix.xiaohongshu.titles.map((t, i) => (
+                        <button
+                          key={i}
+                          type="button"
+                          onClick={() => {
+                            setSelectedTitleIdx(i);
+                            setXhsTitle(t);
+                          }}
+                          className={`rounded-md border px-2.5 py-1 text-[11px] font-medium cursor-pointer ${
+                            selectedTitleIdx === i
+                              ? 'border-[#ff2442] bg-[#ff2442]/10 text-[#ff2442]'
+                              : 'border-[var(--hairline)] bg-[var(--bg-subtle)] text-[var(--ink-secondary)]'
+                          }`}
+                        >
+                          备选标题 {i + 1}
+                        </button>
+                      ))}
+                    </div>
+                    <input
+                      type="text"
+                      value={xhsTitle}
+                      onChange={(e) => setXhsTitle(e.target.value)}
+                      className="w-full rounded-xl border border-[var(--hairline-strong)] bg-[var(--bg-canvas)] px-3.5 py-2.5 text-sm font-semibold text-[var(--ink-primary)] outline-none focus:border-[#ff2442]"
+                    />
                   </div>
-                  <input
-                    type="text"
-                    value={xhsTitle}
-                    onChange={(e) => setXhsTitle(e.target.value)}
-                    className="w-full rounded-xl border border-[var(--hairline-strong)] bg-[var(--bg-canvas)] px-3.5 py-2.5 text-sm font-semibold text-[var(--ink-primary)] outline-none focus:border-[#ff2442]"
-                  />
-                </div>
 
-                <div>
-                  <div className="mb-2 flex items-center justify-between text-xs">
-                    <span className="font-semibold text-[var(--ink-primary)]">
-                      2. 小红书正文（支持直接编辑 · {xhsBody.length} 字）
-                    </span>
-                    <button
-                      type="button"
-                      onClick={() => copyText(buildXhsFullText(), 'xhs-all', '小红书完整发布文案')}
-                      className="inline-flex items-center gap-1 font-mono-tech text-[11px] text-[#0070f3] cursor-pointer"
-                    >
-                      {copiedId === 'xhs-all' ? (
-                        <Check className="h-3 w-3" />
-                      ) : (
-                        <Copy className="h-3 w-3" />
-                      )}
-                      复制全文+标签
-                    </button>
-                  </div>
-                  <textarea
-                    rows={11}
-                    value={xhsBody}
-                    onChange={(e) => setXhsBody(e.target.value)}
-                    className="w-full rounded-xl border border-[var(--hairline-strong)] bg-[var(--bg-canvas)] p-3.5 text-xs sm:text-sm leading-relaxed text-[var(--ink-primary)] outline-none focus:border-[#ff2442]"
-                  />
-                </div>
-
-                <div>
-                  <label className="block mb-1.5 text-xs font-semibold text-[var(--ink-primary)]">
-                    3. 精准爆款话题标签
-                  </label>
-                  <input
-                    type="text"
-                    value={xhsTags}
-                    onChange={(e) => setXhsTags(e.target.value)}
-                    className="w-full rounded-xl border border-[var(--hairline)] bg-[var(--bg-subtle)] px-3.5 py-2 font-mono-tech text-xs text-[#0070f3] outline-none focus:border-[#0070f3]"
-                  />
-                </div>
-
-                {/* 4-Slide Carousel Outline */}
-                <div>
-                  <h3 className="mb-2.5 text-xs font-semibold text-[var(--ink-primary)]">
-                    4. 图文分页大纲（建议 4 页滑屏，提升完播与收藏率）
-                  </h3>
-                  <div className="grid gap-2.5 sm:grid-cols-2">
-                    {activeRemix.xiaohongshu.slides.map((s) => (
-                      <div
-                        key={s.page}
-                        className="rounded-xl border border-[var(--hairline)] bg-[var(--bg-subtle)]/70 p-3.5"
+                  <div>
+                    <div className="mb-2 flex items-center justify-between text-xs">
+                      <span className="font-semibold text-[var(--ink-primary)]">
+                        2. 小红书正文（自动填入编辑框 · {xhsBody.length} 字）
+                      </span>
+                      <button
+                        type="button"
+                        onClick={() => copyText(buildXhsFullText(), 'xhs-all', '小红书完整发布文案')}
+                        className="inline-flex items-center gap-1 font-mono-tech text-[11px] text-[#0070f3] cursor-pointer"
                       >
-                        <div className="font-mono-tech text-[10px] font-bold text-[#ff2442]">
-                          P{s.page} · {s.heading}
+                        {copiedId === 'xhs-all' ? (
+                          <Check className="h-3 w-3" />
+                        ) : (
+                          <Copy className="h-3 w-3" />
+                        )}
+                        复制全文
+                      </button>
+                    </div>
+                    <textarea
+                      rows={11}
+                      value={xhsBody}
+                      onChange={(e) => setXhsBody(e.target.value)}
+                      className="w-full rounded-xl border border-[var(--hairline-strong)] bg-[var(--bg-canvas)] p-3.5 text-xs sm:text-sm leading-relaxed text-[var(--ink-primary)] outline-none focus:border-[#ff2442]"
+                    />
+                  </div>
+
+                  <div>
+                    <label className="block mb-1.5 text-xs font-semibold text-[var(--ink-primary)]">
+                      3. 爆款话题标签（将自动附加至正文末尾）
+                    </label>
+                    <input
+                      type="text"
+                      value={xhsTags}
+                      onChange={(e) => setXhsTags(e.target.value)}
+                      className="w-full rounded-xl border border-[var(--hairline)] bg-[var(--bg-subtle)] px-3.5 py-2 font-mono-tech text-xs text-[#0070f3] outline-none focus:border-[#0070f3]"
+                    />
+                  </div>
+                </>
+              ) : (
+                <>
+                  {/* Douyin Image-Post Editable Title + Body (auto-filled!) */}
+                  <div>
+                    <div className="mb-1.5 flex items-center justify-between text-xs">
+                      <span className="font-semibold text-[var(--ink-primary)]">
+                        1. 抖音作品标题（自动填入 · 建议 30 字内）
+                      </span>
+                      <button
+                        type="button"
+                        onClick={() => copyText(buildDouyinFullText(), 'dy-all', '抖音完整图文与脚本')}
+                        className="inline-flex items-center gap-1 font-mono-tech text-[11px] text-[#0070f3] cursor-pointer"
+                      >
+                        {copiedId === 'dy-all' ? (
+                          <Check className="h-3 w-3" />
+                        ) : (
+                          <Copy className="h-3 w-3" />
+                        )}
+                        复制全套
+                      </button>
+                    </div>
+                    <input
+                      type="text"
+                      value={dyTitle}
+                      onChange={(e) => setDyTitle(e.target.value)}
+                      className="w-full rounded-xl border border-[var(--hairline-strong)] bg-[var(--bg-canvas)] px-3.5 py-2.5 text-sm font-semibold text-[var(--ink-primary)] outline-none focus:border-[#0070f3]"
+                    />
+                  </div>
+
+                  <div>
+                    <label className="block mb-1.5 text-xs font-semibold text-[var(--ink-primary)]">
+                      2. 抖音作品简介正文（自动填入抖音图文发布框，并自动附带下方标签）
+                    </label>
+                    <textarea
+                      rows={8}
+                      value={dyBody}
+                      onChange={(e) => setDyBody(e.target.value)}
+                      className="w-full rounded-xl border border-[var(--hairline-strong)] bg-[var(--bg-canvas)] p-3.5 text-xs sm:text-sm leading-relaxed text-[var(--ink-primary)] outline-none focus:border-[#0070f3]"
+                    />
+                  </div>
+
+                  <div>
+                    <label className="block mb-1.5 text-xs font-semibold text-[var(--ink-primary)]">
+                      3. 抖音热门话题标签
+                    </label>
+                    <input
+                      type="text"
+                      value={xhsTags}
+                      onChange={(e) => setXhsTags(e.target.value)}
+                      className="w-full rounded-xl border border-[var(--hairline)] bg-[var(--bg-subtle)] px-3.5 py-2 font-mono-tech text-xs text-[#0070f3] outline-none focus:border-[#0070f3]"
+                    />
+                  </div>
+
+                  {/* Optional 45s Oral Script for Users Who Prefer Shooting Video */}
+                  <div className="space-y-2.5 pt-2 border-t border-[var(--hairline)]">
+                    <div className="flex items-center gap-1.5 text-xs font-semibold text-[var(--ink-primary)]">
+                      <Sparkles className="h-4 w-4 text-[#0070f3]" />
+                      <span>附赠：45 秒口播短视频逐字稿（如需拍视频可直接使用）</span>
+                    </div>
+                    {dyBeats.map((beat, idx) => (
+                      <div
+                        key={idx}
+                        className="rounded-xl border border-[var(--hairline)] bg-[var(--bg-subtle)]/55 p-3 space-y-1.5"
+                      >
+                        <div className="flex flex-wrap items-center justify-between gap-2 font-mono-tech text-[10.5px]">
+                          <span className="rounded bg-[#171717] dark:bg-[#ededed] px-1.5 py-0.5 font-bold text-white dark:text-black">
+                            {beat.timeRange}
+                          </span>
+                          <span className="text-[#0070f3] font-semibold">{beat.beatLogic}</span>
                         </div>
-                        <p className="mt-1 text-xs font-medium text-[var(--ink-primary)]">
-                          {s.subtext}
-                        </p>
-                        <p className="mt-1.5 text-[11px] text-[var(--ink-muted)]">
-                          画面：{s.visualHint}
-                        </p>
+                        <textarea
+                          rows={2}
+                          value={beat.voiceover}
+                          onChange={(e) => {
+                            const next = [...dyBeats];
+                            next[idx] = { ...next[idx], voiceover: e.target.value };
+                            setDyBeats(next);
+                          }}
+                          className="w-full rounded-lg border border-[var(--hairline)] bg-[var(--bg-canvas)] px-2.5 py-1.5 text-xs text-[var(--ink-primary)] outline-none focus:border-[#0070f3]"
+                        />
                       </div>
                     ))}
                   </div>
+                </>
+              )}
+            </div>
+
+            {/* Right 5 Cols: Real-Time 4-Slide HD 3:4 Image Carousel Previewer */}
+            <div className="lg:col-span-5 space-y-4">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <div className="flex items-center gap-1.5 text-xs font-semibold text-[var(--ink-primary)]">
+                  <ImageIcon className="h-4 w-4 text-[#ff2442]" />
+                  <span>自动合成 4 张高清图文（1080×1440）</span>
                 </div>
+                <button
+                  type="button"
+                  onClick={downloadAllSlidesPng}
+                  className="inline-flex items-center gap-1 rounded-lg border border-[var(--hairline-strong)] bg-[var(--bg-subtle)] px-2.5 py-1 text-xs font-semibold text-[var(--ink-primary)] hover:border-[#0070f3] cursor-pointer"
+                >
+                  <Download className="h-3.5 w-3.5" />
+                  下载全部 4 图
+                </button>
               </div>
 
-              {/* Right 5 Cols: Real-Time 3:4 High-Res Xiaohongshu Cover Generator */}
-              <div className="lg:col-span-5 space-y-4">
-                <div className="flex items-center justify-between">
-                  <div className="flex items-center gap-1.5 text-xs font-semibold text-[var(--ink-primary)]">
-                    <ImageIcon className="h-4 w-4 text-[#ff2442]" />
-                    <span>实时 3:4 小红书高清封面（1080×1440）</span>
-                  </div>
-                  <button
-                    type="button"
-                    onClick={downloadCoverPng}
-                    className="inline-flex items-center gap-1 rounded-lg border border-[var(--hairline-strong)] bg-[var(--bg-subtle)] px-2.5 py-1 text-xs font-semibold text-[var(--ink-primary)] hover:border-[#0070f3] cursor-pointer"
-                  >
-                    <Download className="h-3.5 w-3.5" />
-                    下载 PNG
-                  </button>
-                </div>
-
+              {/* Theme Picker + Slide Page Switcher */}
+              <div className="flex flex-wrap items-center justify-between gap-2">
                 <div className="flex items-center gap-1.5">
                   {(Object.keys(COVER_THEMES) as CoverThemeId[]).map((tid) => (
                     <button
@@ -847,7 +1060,7 @@ export function ContentRemixStudio({
                       onClick={() => setCoverTheme(tid)}
                       className={`rounded-md border px-2.5 py-1 text-xs font-medium cursor-pointer ${
                         coverTheme === tid
-                          ? 'border-[var(--ink-primary)] bg-[var(--ink-primary)] text-[var(--bg-canvas)]'
+                          ? 'border-[#171717] bg-[#171717] text-white dark:border-[#ededed] dark:bg-[#ededed] dark:text-black'
                           : 'border-[var(--hairline)] bg-[var(--bg-subtle)] text-[var(--ink-secondary)]'
                       }`}
                     >
@@ -856,123 +1069,40 @@ export function ContentRemixStudio({
                   ))}
                 </div>
 
-                <div className="overflow-hidden rounded-2xl border border-[var(--hairline-strong)] shadow-lg bg-black/5">
-                  <canvas
-                    ref={canvasRef}
-                    className="block w-full h-auto aspect-[3/4]"
-                  />
-                </div>
-
-                <div className="rounded-xl border border-[var(--hairline)] bg-[var(--bg-subtle)] p-3.5 text-xs">
-                  <div className="font-semibold text-[var(--ink-primary)]">💬 置顶首评建议</div>
-                  <p className="mt-1 text-[var(--ink-secondary)] leading-relaxed">
-                    {activeRemix.xiaohongshu.pinnedComment}
-                  </p>
-                </div>
-              </div>
-            </div>
-          ) : (
-            /* Douyin 45s Short-Video Script Panel (Tuan Le 5-Step Viral Engine) */
-            <div className="p-5 space-y-5">
-              {/* 5-Step Psychology Scorecard */}
-              <div className="grid gap-3 md:grid-cols-3">
-                <div className="rounded-xl border border-[var(--hairline)] bg-[var(--bg-subtle)] p-3.5">
-                  <div className="font-mono-tech text-[10px] font-bold uppercase text-[#ff0080]">
-                    STEP 1 · STOP (0.5秒停滑钩子)
-                  </div>
-                  <p className="mt-1.5 text-xs leading-relaxed text-[var(--ink-primary)]">
-                    {activeRemix.douyin.stopHook}
-                  </p>
-                </div>
-                <div className="rounded-xl border border-[var(--hairline)] bg-[var(--bg-subtle)] p-3.5">
-                  <div className="font-mono-tech text-[10px] font-bold uppercase text-[#0070f3]">
-                    STEP 2 · STAY (信息缺口留存)
-                  </div>
-                  <p className="mt-1.5 text-xs leading-relaxed text-[var(--ink-primary)]">
-                    {activeRemix.douyin.stayGap}
-                  </p>
-                </div>
-                <div className="rounded-xl border border-[var(--hairline)] bg-[var(--bg-subtle)] p-3.5">
-                  <div className="font-mono-tech text-[10px] font-bold uppercase text-[#29bc9b]">
-                    STEP 4 · FINISH (情绪反转弧线)
-                  </div>
-                  <p className="mt-1.5 text-xs leading-relaxed text-[var(--ink-primary)]">
-                    {activeRemix.douyin.emotionalArc}
-                  </p>
+                <div className="inline-flex items-center gap-1 rounded-lg border border-[var(--hairline)] bg-[var(--bg-subtle)] p-0.5 font-mono-tech text-[11px]">
+                  {[0, 1, 2, 3].map((idx) => (
+                    <button
+                      key={idx}
+                      type="button"
+                      onClick={() => setPreviewSlideIdx(idx)}
+                      className={`rounded-md px-2 py-0.5 font-semibold cursor-pointer ${
+                        previewSlideIdx === idx
+                          ? 'bg-[#0070f3] text-white'
+                          : 'text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'
+                      }`}
+                    >
+                      {idx === 0 ? '封面' : `P${idx + 1}`}
+                    </button>
+                  ))}
                 </div>
               </div>
 
-              {/* Editable Douyin Publish Title */}
-              <div>
-                <div className="mb-1.5 flex items-center justify-between text-xs">
-                  <span className="font-semibold text-[var(--ink-primary)]">
-                    抖音发布标题与话题标签
-                  </span>
-                  <button
-                    type="button"
-                    onClick={() => copyText(buildDouyinFullText(), 'dy-all', '抖音完整脚本与标题')}
-                    className="inline-flex items-center gap-1 font-mono-tech text-[11px] text-[#0070f3] cursor-pointer"
-                  >
-                    {copiedId === 'dy-all' ? (
-                      <Check className="h-3 w-3" />
-                    ) : (
-                      <Copy className="h-3 w-3" />
-                    )}
-                    复制全套脚本
-                  </button>
-                </div>
-                <input
-                  type="text"
-                  value={dyTitle}
-                  onChange={(e) => setDyTitle(e.target.value)}
-                  className="w-full rounded-xl border border-[var(--hairline-strong)] bg-[var(--bg-canvas)] px-3.5 py-2.5 text-sm font-semibold text-[var(--ink-primary)] outline-none focus:border-[#0070f3]"
-                />
+              <div className="overflow-hidden rounded-2xl border border-[var(--hairline-strong)] shadow-lg bg-black/5">
+                <canvas ref={canvasRef} className="block w-full h-auto aspect-[3/4]" />
               </div>
 
-              {/* Editable Beat-by-Beat Voiceover Script */}
-              <div className="space-y-3">
-                <div className="flex items-center gap-1.5 text-xs font-semibold text-[var(--ink-primary)]">
-                  <Sparkles className="h-4 w-4 text-[#0070f3]" />
-                  <span>45 秒高完播分镜口播逐字稿（可直接修改每段台词）</span>
+              <div className="rounded-xl border border-[var(--hairline)] bg-[var(--bg-subtle)] p-3.5 text-xs space-y-1.5">
+                <div className="font-semibold text-[var(--ink-primary)]">
+                  💬 置顶首评参考（发完后可放评论区引流）
                 </div>
-
-                {dyBeats.map((beat, idx) => (
-                  <div
-                    key={idx}
-                    className="rounded-xl border border-[var(--hairline)] bg-[var(--bg-subtle)]/55 p-4 space-y-2"
-                  >
-                    <div className="flex flex-wrap items-center justify-between gap-2 font-mono-tech text-[11px]">
-                      <span className="rounded bg-[#171717] dark:bg-[#ededed] px-2 py-0.5 font-bold text-white dark:text-black">
-                        {beat.timeRange}
-                      </span>
-                      <span className="text-[#0070f3] font-semibold">{beat.beatLogic}</span>
-                    </div>
-                    <p className="text-xs text-[var(--ink-muted)]">
-                      <strong>画面与剪辑：</strong>
-                      {beat.visual}
-                    </p>
-                    <textarea
-                      rows={2}
-                      value={beat.voiceover}
-                      onChange={(e) => {
-                        const next = [...dyBeats];
-                        next[idx] = { ...next[idx], voiceover: e.target.value };
-                        setDyBeats(next);
-                      }}
-                      className="w-full rounded-lg border border-[var(--hairline-strong)] bg-[var(--bg-canvas)] px-3 py-2 text-xs sm:text-sm text-[var(--ink-primary)] outline-none focus:border-[#0070f3]"
-                    />
-                  </div>
-                ))}
-              </div>
-
-              <div className="rounded-xl border border-[var(--hairline)] bg-[var(--bg-subtle)] p-3.5 text-xs">
-                <div className="font-semibold text-[var(--ink-primary)]">💬 抖音评论区置顶首评</div>
-                <p className="mt-1 text-[var(--ink-secondary)]">
-                  {activeRemix.douyin.pinnedComment}
+                <p className="text-[var(--ink-secondary)] leading-relaxed">
+                  {channelTab === 'xiaohongshu'
+                    ? activeRemix.xiaohongshu.pinnedComment
+                    : activeRemix.douyin.pinnedComment}
                 </p>
               </div>
             </div>
-          )}
+          </div>
         </section>
       </div>
     </div>

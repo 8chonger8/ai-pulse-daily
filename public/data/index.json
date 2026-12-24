@@ -1,7 +1,21 @@
 {
-  "updatedAt": "2026-12-24T13:32:15.360Z",
-  "latestDate": "2026-12-24",
+  "updatedAt": "2026-12-24T22:37:19.080Z",
+  "latestDate": "2026-12-25",
   "entries": [
+    {
+      "date": "2026-12-25",
+      "headline": "2026-12-25 AI 技术脉搏：【开源飙升】Significant-Gravitas/AutoGPT — AutoGPT gives…",
+      "itemCount": 50,
+      "aiMode": "rule-fallback",
+      "platformsActive": [
+        "github",
+        "hot-topics",
+        "youtube",
+        "hackernews",
+        "rss",
+        "bilibili"
+      ]
+    },
     {
       "date": "2026-12-24",
       "headline": "2026-12-24 AI 技术脉搏：【AI 招聘职场视频 · Dwarkesh Patel】Tech Isn't Being Honest…",

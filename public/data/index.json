@@ -1,15 +1,32 @@
 {
-  "updatedAt": "2026-12-23T14:52:13.988Z",
-  "latestDate": "2026-12-23",
+  "updatedAt": "2026-12-23T22:42:36.008Z",
+  "latestDate": "2026-12-24",
   "entries": [
+    {
+      "date": "2026-12-24",
+      "headline": "2026-12-24 AI 技术脉搏：【大V原声 · swyx (Shawn Wang)】OpenAI Best Practices for…",
+      "itemCount": 36,
+      "aiMode": "rule-fallback",
+      "platformsActive": [
+        "rss",
+        "hot-topics",
+        "youtube",
+        "hackernews",
+        "github"
+      ]
+    },
     {
       "date": "2026-12-23",
       "headline": "2026-12-23 AI 技术脉搏：【AI 趋势视频 · Fireship】Anthropic's best model now…",
-      "itemCount": 80,
+      "itemCount": 82,
       "aiMode": "rule-fallback",
       "platformsActive": [
         "youtube",
         "rss",
+        "xiaohongshu",
+        "reddit",
+        "douyin",
+        "x",
         "huggingface",
         "hot-topics",
         "github",

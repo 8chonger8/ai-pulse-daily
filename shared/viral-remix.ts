@@ -392,12 +392,14 @@ function extractCleanSentences(item: FeedItem): string[] {
   ]
     .join('。')
     .replace(/【中文精炼】来自[^。]+。?/g, '')
+    .replace(/(?:图片|题图|配图)(?:系|由|来源|来自)[^\s，。]{1,14}/g, '')
     .replace(/原文核心要点[:：]/g, '')
     .replace(/来源信号[:：][^。]+。?/g, '')
     .replace(/社区热度[:：][^。]+。?/g, '');
 
+  // Never split decimal numbers or stock tickers like 36.5亿 / 002428.SZ on bare ASCII dots
   const parts = rawPool
-    .split(/(?<=[。！？.!?])\s*|\n+/)
+    .split(/(?<=[。！？!?])\s*|(?<=\.)\s+|\n+/)
     .map((s) => s.trim())
     .filter(
       (s) =>

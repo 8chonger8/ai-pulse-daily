@@ -119,7 +119,7 @@ function extractRuleTags(item: RankedRawItem): string[] {
 function buildRuleTakeaways(item: RankedRawItem): string[] {
   const takeaways: string[] = [];
   const sentences = item.content
-    .split(/(?<=[.!?。！？])\s*/)
+    .split(/(?<=[。！？!?])\s*|(?<=\.)\s+/)
     .map((s) => s.trim())
     .filter((s) => s.length >= 16 && !/^本文来自|^原标题|^来源信号/.test(s));
 

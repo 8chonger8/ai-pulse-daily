@@ -107,4 +107,25 @@ describe('per-post Chinese editorial processing and viral remix engine', () => {
     }
     expect(remix.x!.hashtags.length).toBeLessThanOrEqual(3);
   });
+
+  it('produces distinct editorial titles and X hooks across all 3 remix angles while preserving length limits', () => {
+    const deep = buildRuleViralRemix(sampleHiringItem, ['x_hiring_1'], 'deep-insight');
+    const sharp = buildRuleViralRemix(sampleHiringItem, ['x_hiring_1'], 'sharp-debate');
+    const practical = buildRuleViralRemix(sampleHiringItem, ['x_hiring_1'], 'practical-guide');
+
+    expect(deep.xiaohongshu.titles[0]).not.toBe(sharp.xiaohongshu.titles[0]);
+    expect(sharp.xiaohongshu.titles[0]).not.toBe(practical.xiaohongshu.titles[0]);
+    expect(deep.x!.singlePost).not.toBe(sharp.x!.singlePost);
+    expect(deep.x!.threadTweets[0]).not.toBe(practical.x!.threadTweets[0]);
+
+    for (const pkg of [deep, sharp, practical]) {
+      for (const title of pkg.xiaohongshu.titles) {
+        expect(Array.from(title).length).toBeLessThanOrEqual(20);
+      }
+      expect(pkg.x!.threadTweets).toHaveLength(4);
+      for (const tw of pkg.x!.threadTweets) {
+        expect(Array.from(tw).length).toBeLessThanOrEqual(280);
+      }
+    }
+  });
 });

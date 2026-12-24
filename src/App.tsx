@@ -67,6 +67,10 @@ export default function App() {
 
   const handleSwitchPage = useCallback((page: ActivePage) => {
     setActivePage(page);
+    if (page === 'studio') {
+      // Entering Studio directly from nav starts at Step 1 (target hot-post selection)
+      setRemixSourceItem(null);
+    }
     if (typeof window !== 'undefined') {
       const nextHash =
         page === 'personal' ? '#personal' : page === 'studio' ? '#studio' : '#radar';
@@ -77,13 +81,16 @@ export default function App() {
     }
   }, []);
 
-  const handleOpenRemixForItem = useCallback(
-    (item: FeedItem) => {
-      setRemixSourceItem(item);
-      handleSwitchPage('studio');
-    },
-    [handleSwitchPage]
-  );
+  const handleOpenRemixForItem = useCallback((item: FeedItem) => {
+    setRemixSourceItem(item);
+    setActivePage('studio');
+    if (typeof window !== 'undefined') {
+      if (window.location.hash !== '#studio') {
+        window.history.replaceState(null, '', '#studio');
+      }
+      window.scrollTo({ top: 0, behavior: 'auto' });
+    }
+  }, []);
 
   useEffect(() => {
     const onHashChange = () => {

@@ -35,6 +35,7 @@ const HARDCORE_TECH_PENALTY_RE =
   /\b(opentelemetry|telemetry|kernel|cuda|fp4|fp8|kv[- ]?cache|compiler|quantization|vllm|sglang|monorepo|pull request|arxiv|theorem|sdk|cli|rust|c\+\+|dockerfile|kubernetes|webpack|linux kernel|rfc|pull-request|syscall|wasm|llvm|onnx|triton|tensorrt|sharding|raft|grpc|protobuf|sqlite|postgres|regex|ast)\b|内核|编译器|量化|链路追踪|底层源码|单元测试|汇编|微架构|字节码|静态类型|指针/i;
 
 export type ViralPickMode = 'hot-mass' | 'career-hiring' | 'kol-talk' | 'tech-tools';
+export type RemixAngle = 'deep-insight' | 'sharp-debate' | 'practical-guide';
 
 export function isHardcoreNicheTech(text: string): boolean {
   return HARDCORE_TECH_PENALTY_RE.test(text);
@@ -561,11 +562,12 @@ function synthesizeDepthAnalysis(item: FeedItem, cleanTitle: string): {
 
 /**
  * Generates an editorial-depth 4-layer (Facts -> Root Cause -> Underlying Problem -> Takeaways)
- * remix package for both Xiaohongshu (<=20-char title + 4 infographic slides) and Douyin.
+ * remix package for Xiaohongshu (<=20-char title + 4 infographic slides), Douyin, and X.
  */
 export function buildRuleViralRemix(
   item: FeedItem,
-  candidateItemIds: string[] = []
+  candidateItemIds: string[] = [],
+  angle: RemixAngle = 'deep-insight'
 ): ViralRemix {
   const topicType = classifyViralTopicType(item);
   const cleanTitle = item.titleZh.replace(/^【[^】]+】/, '').trim();
@@ -573,15 +575,35 @@ export function buildRuleViralRemix(
   const sourceLabel = PLATFORM_META[item.platform].label;
   const depth = synthesizeDepthAnalysis(item, cleanTitle);
 
-  // Xiaohongshu strictly caps titles at 20 characters — punchy, intriguing, NOT shallow clickbait!
-  const xhsTitles = [
-    fitXhsTitle20(`撕开真相：${shortCore}`),
-    fitXhsTitle20(`看懂背后原因！${shortCore}`),
-    fitXhsTitle20(`比表面更扎心：${shortCore}`),
-  ];
+  // Angle-aware title templates (all strictly <= 20 chars for Xiaohongshu!)
+  const xhsTitles =
+    angle === 'sharp-debate'
+      ? [
+          fitXhsTitle20(`别被带偏！${shortCore}`),
+          fitXhsTitle20(`全网吵翻：${shortCore}`),
+          fitXhsTitle20(`说句扎心的：${shortCore}`),
+        ]
+      : angle === 'practical-guide'
+        ? [
+            fitXhsTitle20(`普通人必看：${shortCore}`),
+            fitXhsTitle20(`避坑指南！${shortCore}`),
+            fitXhsTitle20(`3步看懂：${shortCore}`),
+          ]
+        : [
+            fitXhsTitle20(`撕开真相：${shortCore}`),
+            fitXhsTitle20(`看懂背后原因！${shortCore}`),
+            fitXhsTitle20(`比表面更扎心：${shortCore}`),
+          ];
+
+  const introLine =
+    angle === 'sharp-debate'
+      ? `说句可能得罪人的大实话：关于「${cleanTitle}」，网上绝大多数讨论根本没说到点子上 👇`
+      : angle === 'practical-guide'
+        ? `刷到「${cleanTitle}」先别光顾着焦虑，直接拆出背后逻辑和普通人立刻能用的应对清单 👇`
+        : `先别急着划走，今天把「${cleanTitle}」背后的来龙去脉和真正扎心的问题一次讲透 👇`;
 
   const xhsBody = [
-    `先别急着划走，今天把「${cleanTitle}」背后的来龙去脉和真正扎心的问题一次讲透 👇`,
+    introLine,
     '',
     `📌 一、先把事实讲清楚（不带情绪还原）`,
     ...depth.facts.map((f) => `• ${f}`),
@@ -647,8 +669,15 @@ export function buildRuleViralRemix(
     return `${chars.slice(0, maxChars - 1).join('')}…`;
   };
 
+  const xOpening =
+    angle === 'sharp-debate'
+      ? `说个反共识观点：关于「${cleanTitle}」，很多人都在讨论表面热闹，却刻意回避了最扎心的真问题：`
+      : angle === 'practical-guide'
+        ? `拆解完「${cleanTitle}」的一手事实与底层逻辑，提炼出普通人最该记住的 3 点：`
+        : `关于「${cleanTitle}」，很多人只看到了表面新闻，却忽略了背后最值得警惕的问题：`;
+
   const xSinglePost = [
-    `关于「${cleanTitle}」，很多人只看到了表面新闻，却忽略了背后最值得警惕的问题：`,
+    xOpening,
     '',
     `1/ 事实脉络：${depth.facts[0]}`,
     `2/ 真实缘由：${depth.rootCause}`,
@@ -663,7 +692,11 @@ export function buildRuleViralRemix(
 
   const xThreadTweets = [
     fitTweet(
-      `1/4 关于「${cleanTitle}」，别只看表面热闹。\n\n把一手事实和背后逻辑拆开看，它真正折射出的问题比事件本身更值得警惕 🧵👇\n\n${xHashtags.join(' ')}`,
+      angle === 'sharp-debate'
+        ? `1/4 说句逆耳实话：关于「${cleanTitle}」，多数人的关注点根本跑偏了。\n\n把事实和深层矛盾摊开看，这才是真正值得警惕的事 🧵👇\n\n${xHashtags.join(' ')}`
+        : angle === 'practical-guide'
+          ? `1/4 看完「${cleanTitle}」别只顾着围观，4 条推文带你理清事实、看透原因，并给普通人 3 条实操建议 🧵👇\n\n${xHashtags.join(' ')}`
+          : `1/4 关于「${cleanTitle}」，别只看表面热闹。\n\n把一手事实和背后逻辑拆开看，它真正折射出的问题比事件本身更值得警惕 🧵👇\n\n${xHashtags.join(' ')}`,
       260
     ),
     fitTweet(

@@ -1,18 +1,18 @@
 {
-  "updatedAt": "2026-12-24T05:31:48.442Z",
+  "updatedAt": "2026-12-24T13:32:15.360Z",
   "latestDate": "2026-12-24",
   "entries": [
     {
       "date": "2026-12-24",
-      "headline": "2026-12-24 AI 技术脉搏：【大V原声 · Simon Willison】Datasette Edit (Datasette…",
-      "itemCount": 39,
+      "headline": "2026-12-24 AI 技术脉搏：【AI 招聘职场视频 · Dwarkesh Patel】Tech Isn't Being Honest…",
+      "itemCount": 45,
       "aiMode": "rule-fallback",
       "platformsActive": [
+        "youtube",
         "rss",
+        "github",
         "hot-topics",
         "huggingface",
-        "youtube",
-        "github",
         "bilibili",
         "hackernews"
       ]

@@ -1,13 +1,19 @@
 const TARGET_URLS = {
   xiaohongshu: 'https://creator.xiaohongshu.com/publish/publish?from=tab_switch&target=image',
   douyin: 'https://creator.douyin.com/creator-micro/content/upload?default-tab=3',
+  x: 'https://x.com/compose/post',
 };
 
 chrome.runtime.onMessage.addListener((message, _sender, sendResponse) => {
   if (!message || message.type !== 'AI_PULSE_OPEN_AND_AUTOFILL') return false;
 
   const payload = message.payload;
-  if (!payload || (payload.platform !== 'xiaohongshu' && payload.platform !== 'douyin')) {
+  if (
+    !payload ||
+    (payload.platform !== 'xiaohongshu' &&
+      payload.platform !== 'douyin' &&
+      payload.platform !== 'x')
+  ) {
     sendResponse({ ok: false, error: '无效的发布平台参数' });
     return false;
   }

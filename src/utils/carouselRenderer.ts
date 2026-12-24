@@ -1,11 +1,16 @@
 import { PLATFORM_META, type FeedItem, type ViralRemix } from '@shared/schema';
 import { getViralTopicLabel } from '@shared/viral-remix';
 
-export type CoverThemeId = 'xhs-memo' | 'xhs-magazine' | 'douyin-impact' | 'xhs-bold';
+export type CoverThemeId =
+  | 'xhs-memo'
+  | 'xhs-magazine'
+  | 'douyin-impact'
+  | 'xhs-bold'
+  | 'x-editorial';
 
 export interface CoverThemeStyle {
   label: string;
-  platformHint: 'xiaohongshu' | 'douyin';
+  platformHint: 'xiaohongshu' | 'douyin' | 'x';
   isLight: boolean;
   bg: string;
   cardBg: string;
@@ -84,6 +89,22 @@ export const COVER_THEMES: Record<CoverThemeId, CoverThemeStyle> = {
     badgeBg: '#ff2442',
     badgeText: '#ffffff',
     border: 'rgba(255, 255, 255, 0.14)',
+  },
+  'x-editorial': {
+    label: '𝕏 暗夜深评',
+    platformHint: 'x',
+    isLight: false,
+    bg: '#000000',
+    cardBg: '#16181c',
+    mutedCardBg: '#0d0f12',
+    ink: '#e7e9ea',
+    subInk: '#8b98a5',
+    accent: '#1d9bf0',
+    secondaryAccent: '#00ba7c',
+    highlightFill: 'rgba(29, 155, 240, 0.22)',
+    badgeBg: '#1d9bf0',
+    badgeText: '#ffffff',
+    border: 'rgba(231, 233, 234, 0.14)',
   },
 };
 
@@ -205,6 +226,23 @@ function drawPlatformBackdrop(
     }
     ctx.fillStyle = th.accent;
     ctx.fillRect(0, 0, W, 12);
+  } else if (themeId === 'x-editorial') {
+    // Authentic X dark mode subtle blue radial aura + hairline architectural frame
+    const g = ctx.createRadialGradient(W * 0.85, H * 0.12, 30, W * 0.85, H * 0.12, 620);
+    g.addColorStop(0, 'rgba(29, 155, 240, 0.18)');
+    g.addColorStop(1, 'rgba(29, 155, 240, 0)');
+    ctx.fillStyle = g;
+    ctx.fillRect(0, 0, W, H);
+    ctx.strokeStyle = 'rgba(231, 233, 234, 0.05)';
+    ctx.lineWidth = 1;
+    for (let x = 80; x < W; x += 80) {
+      ctx.beginPath();
+      ctx.moveTo(x, 0);
+      ctx.lineTo(x, H);
+      ctx.stroke();
+    }
+    ctx.fillStyle = th.accent;
+    ctx.fillRect(0, 0, W, 10);
   } else {
     // xhs-bold: dramatic crimson diagonal energy bar
     const g = ctx.createRadialGradient(W * 0.2, H * 0.2, 40, W * 0.2, H * 0.2, 620);
@@ -625,6 +663,200 @@ export function renderSlideToCanvas(params: {
   }
 
   drawFooterBar(ctx, W, H, slideIndex, th, sourceLabel);
+}
+
+/**
+ * Renders native 16:9 landscape (1600x900) HD visual cards specifically optimized for X (Twitter)
+ * timeline feeds so images display crisp with zero vertical cropping.
+ *  - cardIndex 0: Editorial Thesis Cover (Headline + Underlying Structural Problem)
+ *  - cardIndex 1: Two-Column Infographic (Left: Facts & Root Cause | Right: Deeper Problem & Takeaways)
+ */
+export function renderXCardToCanvas(params: {
+  canvas: HTMLCanvasElement;
+  cardIndex: number; // 0 = cover, 1 = deep split breakdown
+  themeId?: CoverThemeId;
+  headline: string;
+  remix: ViralRemix;
+  item: FeedItem;
+}): void {
+  const { canvas, cardIndex, themeId = 'x-editorial', headline, remix, item } = params;
+  const ctx = canvas.getContext('2d');
+  if (!ctx) return;
+
+  const W = 1600;
+  const H = 900;
+  canvas.width = W;
+  canvas.height = H;
+  const th = COVER_THEMES[themeId];
+  const sourceLabel = `${PLATFORM_META[remix.sourcePlatform].shortLabel} · ${remix.sourceAuthor}`;
+  const facts =
+    remix.depthAnalysis?.facts && remix.depthAnalysis.facts.length > 0
+      ? remix.depthAnalysis.facts
+      : [item.summaryZh.slice(0, 120)];
+  const rootCause = remix.depthAnalysis?.rootCause || item.attractiveHook || item.summaryZh;
+  const underlyingProblem = remix.depthAnalysis?.underlyingProblem || remix.whyItWillGoViral;
+  const takeaways = remix.depthAnalysis?.takeaways ?? item.useCases ?? [];
+
+  drawPlatformBackdrop(ctx, W, H, themeId, th);
+
+  // Top Header Strip
+  ctx.fillStyle = th.badgeBg;
+  const pillText = cardIndex === 0 ? `𝕏 DEEP BRIEF · ${getViralTopicLabel(remix.viralTopicType)}` : '𝕏 FACT → ROOT CAUSE → DEEPER ISSUE';
+  ctx.font = '700 24px "JetBrains Mono", "Noto Sans SC", sans-serif';
+  const pw = Math.min(680, ctx.measureText(pillText).width + 48);
+  drawRoundedCard(ctx, 72, 54, pw, 48, 24, th.badgeBg);
+  ctx.fillStyle = th.badgeText;
+  ctx.textBaseline = 'middle';
+  ctx.fillText(pillText, 96, 79);
+
+  const dateStr = (item.publishedAt || new Date().toISOString()).slice(0, 10);
+  ctx.fillStyle = th.subInk;
+  ctx.font = '600 24px "JetBrains Mono", "Noto Sans SC", sans-serif';
+  const rightMeta = `${sourceLabel}  ·  ${dateStr}`;
+  ctx.fillText(rightMeta, W - 72 - ctx.measureText(rightMeta).width, 79);
+
+  if (cardIndex === 0) {
+    // Card 1 (16:9 X Timeline Cover): Big Left/Top Headline + Crisp Bottom Thesis Box
+    const cleanHead = headline.replace(/^【[^】]+】/, '').replace(/^[🔥💥⚠️📌💡👇]+\s*/, '').trim();
+    ctx.font = '900 72px "Noto Sans SC", "Inter", sans-serif';
+    ctx.textBaseline = 'top';
+    const hLines = wrapCanvasText(ctx, cleanHead, W - 144, 3);
+    let y = 148;
+    hLines.forEach((line, idx) => {
+      ctx.fillStyle = idx === Math.min(1, hLines.length - 1) ? th.accent : th.ink;
+      ctx.fillText(line, 72, y);
+      y += 96;
+    });
+
+    ctx.fillStyle = th.accent;
+    ctx.fillRect(72, y + 12, 120, 8);
+
+    // Bottom 2-column summary strip: Left Fact, Right Deeper Problem
+    const boxY = Math.max(y + 48, 456);
+    const boxH = H - 108 - boxY;
+    const colW = (W - 144 - 32) / 2;
+
+    drawRoundedCard(ctx, 72, boxY, colW, boxH, 24, th.mutedCardBg, th.border, 2);
+    ctx.fillStyle = th.subInk;
+    ctx.font = '700 24px "Noto Sans SC", "Inter", sans-serif';
+    ctx.fillText('01 · 事实脉络', 108, boxY + 30);
+    ctx.fillStyle = th.ink;
+    ctx.font = '600 32px "Noto Sans SC", "Inter", sans-serif';
+    const fLines = wrapCanvasText(ctx, facts[0], colW - 72, 4);
+    let fy = boxY + 80;
+    for (const fl of fLines) {
+      ctx.fillText(fl, 108, fy);
+      fy += 46;
+    }
+
+    const rX = 72 + colW + 32;
+    drawRoundedCard(ctx, rX, boxY, colW, boxH, 24, th.cardBg, th.accent, 2.5);
+    ctx.fillStyle = th.accent;
+    ctx.font = '700 24px "Noto Sans SC", "Inter", sans-serif';
+    ctx.fillText('02 · 折射的深层问题', rX + 36, boxY + 30);
+    ctx.fillStyle = th.ink;
+    ctx.font = '700 32px "Noto Sans SC", "Inter", sans-serif';
+    const pLines = wrapCanvasText(ctx, underlyingProblem, colW - 72, 4);
+    let py = boxY + 80;
+    for (const pl of pLines) {
+      ctx.fillText(pl, rX + 36, py);
+      py += 46;
+    }
+  } else {
+    // Card 2 (16:9 Deep Breakdown Infographic): Cause -> Problem -> 2 Actionable Perspectives
+    const topY = 136;
+    const colW = (W - 144 - 32) / 2;
+    const fullH = H - 108 - topY;
+
+    // Left column: Facts + Root Cause stacked
+    const leftTopH = 290;
+    drawRoundedCard(ctx, 72, topY, colW, leftTopH, 24, th.mutedCardBg, th.border, 2);
+    ctx.fillStyle = th.accent;
+    ctx.font = '700 24px "Noto Sans SC", "Inter", sans-serif';
+    ctx.textBaseline = 'top';
+    ctx.fillText('🔍 现象背后的核心缘由', 108, topY + 28);
+    ctx.fillStyle = th.ink;
+    ctx.font = '600 32px "Noto Sans SC", "Inter", sans-serif';
+    const cLines = wrapCanvasText(ctx, rootCause, colW - 72, 4);
+    let cy = topY + 78;
+    for (const cl of cLines) {
+      ctx.fillText(cl, 108, cy);
+      cy += 46;
+    }
+
+    const leftBotY = topY + leftTopH + 24;
+    const leftBotH = topY + fullH - leftBotY;
+    drawRoundedCard(ctx, 72, leftBotY, colW, leftBotH, 24, th.cardBg, th.accent, 2.5);
+    ctx.fillStyle = th.accent;
+    ctx.font = '800 24px "Noto Sans SC", "Inter", sans-serif';
+    ctx.fillText('⚠️ 暴露的底层矛盾', 108, leftBotY + 28);
+    ctx.fillStyle = th.ink;
+    ctx.font = '700 32px "Noto Sans SC", "Inter", sans-serif';
+    const p2Lines = wrapCanvasText(ctx, underlyingProblem, colW - 72, 5);
+    let p2y = leftBotY + 78;
+    for (const pl of p2Lines) {
+      ctx.fillText(pl, 108, p2y);
+      p2y += 46;
+    }
+
+    // Right column: Clear Takeaways for X readers
+    const rX = 72 + colW + 32;
+    drawRoundedCard(ctx, rX, topY, colW, fullH, 24, th.cardBg, th.border, 2);
+    ctx.fillStyle = th.secondaryAccent;
+    ctx.font = '800 26px "Noto Sans SC", "Inter", sans-serif';
+    ctx.fillText('💡 给从业者与普通人的清醒判断', rX + 36, topY + 32);
+
+    let ty = topY + 96;
+    takeaways.slice(0, 3).forEach((tip, idx) => {
+      drawRoundedCard(ctx, rX + 36, ty, colW - 72, 162, 18, th.mutedCardBg, th.border, 1.5);
+      ctx.fillStyle = th.accent;
+      ctx.font = '800 24px "JetBrains Mono", sans-serif';
+      ctx.fillText(`0${idx + 1}`, rX + 60, ty + 24);
+      ctx.fillStyle = th.ink;
+      ctx.font = '600 29px "Noto Sans SC", "Inter", sans-serif';
+      const tLines = wrapCanvasText(ctx, tip, colW - 156, 3);
+      let lineY = ty + 22;
+      for (const tl of tLines) {
+        ctx.fillText(tl, rX + 108, lineY);
+        lineY += 42;
+      }
+      ty += 182;
+    });
+  }
+
+  // Bottom minimal brand rail
+  ctx.fillStyle = th.subInk;
+  ctx.font = '600 22px "JetBrains Mono", "Noto Sans SC", sans-serif';
+  ctx.textBaseline = 'middle';
+  ctx.fillText('▲ AI PULSE STUDIO · IN-DEPTH RADAR', 72, H - 52);
+  const tagNote = cardIndex === 0 ? '16:9 X TIMELINE CARD · 1/2' : '16:9 X DEEP BREAKDOWN · 2/2';
+  ctx.fillText(tagNote, W - 72 - ctx.measureText(tagNote).width, H - 52);
+}
+
+export function generateXCardDataUrls(params: {
+  themeId?: CoverThemeId;
+  headline: string;
+  remix: ViralRemix;
+  item: FeedItem;
+}): Array<{ filename: string; dataUrl: string }> {
+  const { themeId = 'x-editorial', headline, remix, item } = params;
+  const results: Array<{ filename: string; dataUrl: string }> = [];
+  for (let i = 0; i < 2; i++) {
+    const offscreen = document.createElement('canvas');
+    renderXCardToCanvas({
+      canvas: offscreen,
+      cardIndex: i,
+      themeId,
+      headline,
+      remix,
+      item,
+    });
+    results.push({
+      filename: `ai-pulse-x-${item.id}-card-${i + 1}.png`,
+      dataUrl: offscreen.toDataURL('image/png'),
+    });
+  }
+  return results;
 }
 
 /**

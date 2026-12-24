@@ -261,6 +261,14 @@ export const ViralRemixSchema = z.object({
     hashtags: z.array(z.string()),
     pinnedComment: z.string(),
   }),
+  x: z
+    .object({
+      singlePost: z.string(),
+      threadTweets: z.array(z.string()).min(1),
+      hashtags: z.array(z.string()),
+      quoteComment: z.string(),
+    })
+    .optional(),
 });
 
 export type ViralRemix = z.infer<typeof ViralRemixSchema>;

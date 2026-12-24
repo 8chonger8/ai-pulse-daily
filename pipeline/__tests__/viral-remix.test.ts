@@ -99,5 +99,12 @@ describe('per-post Chinese editorial processing and viral remix engine', () => {
     expect(remix.douyin.stopHook.length).toBeGreaterThan(10);
     expect(remix.douyin.scriptBeats.length).toBe(5);
     expect(remix.oneSentenceShareHook.length).toBeGreaterThan(10);
+    expect(remix.x).toBeDefined();
+    expect(remix.x!.singlePost.length).toBeGreaterThan(40);
+    expect(remix.x!.threadTweets).toHaveLength(4);
+    for (const tw of remix.x!.threadTweets) {
+      expect(Array.from(tw).length).toBeLessThanOrEqual(280);
+    }
+    expect(remix.x!.hashtags.length).toBeLessThanOrEqual(3);
   });
 });

@@ -1,5 +1,5 @@
 (() => {
-  const EXT_VERSION = '1.0.0';
+  const EXT_VERSION = '1.1.0';
 
   // Expose presence marker to the AI Pulse web page
   document.documentElement.dataset.aiPulseExtension = EXT_VERSION;

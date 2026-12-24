@@ -629,6 +629,55 @@ export function buildRuleViralRemix(
     .map((t) => (t.startsWith('#') ? t : `#${t.replace(/\s+/g, '')}`));
   const mergedTags = Array.from(new Set([...depth.domainHashtags, ...extraTags])).slice(0, 8);
 
+  // X (Twitter) prefers restrained, high-signal 2–3 hashtags (no tag spam!)
+  const xHashtags = Array.from(
+    new Set([
+      ...(/ai|agent|gpt|claude|deepseek|大模型|智能体/i.test(`${cleanTitle} ${item.summaryZh}`)
+        ? ['#AI', '#TechTrends']
+        : ['#深度观察', '#商业趋势']),
+      ...(mergedTags[0] ? [mergedTags[0]] : []),
+    ])
+  ).slice(0, 3);
+
+  const fitTweet = (text: string, maxChars = 270): string => {
+    const chars = Array.from(text.trim());
+    if (chars.length <= maxChars) return text.trim();
+    return `${chars.slice(0, maxChars - 1).join('')}…`;
+  };
+
+  const xSinglePost = [
+    `关于「${cleanTitle}」，很多人只看到了表面新闻，却忽略了背后最值得警惕的问题：`,
+    '',
+    `1/ 事实脉络：${depth.facts[0]}`,
+    `2/ 真实缘由：${depth.rootCause}`,
+    `3/ 折射出的深层问题：${depth.underlyingProblem}`,
+    '',
+    `普通人/从业者最该关注的一点：${depth.takeaways[0]}`,
+    '',
+    `${depth.closingQuestion}`,
+    '',
+    `${xHashtags.join(' ')}`,
+  ].join('\n');
+
+  const xThreadTweets = [
+    fitTweet(
+      `1/4 关于「${cleanTitle}」，别只看表面热闹。\n\n把一手事实和背后逻辑拆开看，它真正折射出的问题比事件本身更值得警惕 🧵👇\n\n${xHashtags.join(' ')}`,
+      260
+    ),
+    fitTweet(
+      `2/4 先把事实讲清楚（来自 ${sourceLabel}）：\n\n• ${depth.facts[0]}${depth.facts[1] ? `\n• ${depth.facts[1]}` : ''}`,
+      265
+    ),
+    fitTweet(
+      `3/4 为什么会发生？又暴露了什么深层问题？\n\n直接缘由：${depth.rootCause}\n\n深层矛盾：${depth.underlyingProblem}`,
+      268
+    ),
+    fitTweet(
+      `4/4 清醒破局视角：\n\n• ${depth.takeaways[0]}\n• ${depth.takeaways[1] ?? depth.takeaways[0]}\n\n你怎么看？${depth.closingQuestion}\n原文参考：${item.url}`,
+      270
+    ),
+  ];
+
   const stopHook = `停一下，先别急着对「${shortCore}」下结论——大多数人只看到了表面热闹，却漏掉了背后最扎心的那个问题。`;
   const stayGap = `把来龙去脉扒清楚之后你会发现，真正决定走向的根本不是新闻里说的那句话，而是藏在底层的结构变化。`;
   const oneSentenceShareHook = `这篇把「${shortCore}」背后的真实原因和隐患讲透了，看完比刷十条碎新闻都清醒。`;
@@ -698,6 +747,12 @@ export function buildRuleViralRemix(
       scriptBeats,
       hashtags: mergedTags,
       pinnedComment: `${depth.closingQuestion} 评论区说说你的真实看法 👇`,
+    },
+    x: {
+      singlePost: xSinglePost,
+      threadTweets: xThreadTweets,
+      hashtags: xHashtags,
+      quoteComment: `补充原文链接方便查证与延伸阅读：${item.url} — ${depth.closingQuestion}`,
     },
   };
 }

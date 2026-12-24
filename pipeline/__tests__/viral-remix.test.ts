@@ -8,6 +8,7 @@ import {
   craftChineseTitle,
   inferUseCases,
   pickDailyViralCandidates,
+  sanitizeEditorialText,
 } from '../../shared/viral-remix.js';
 
 const sampleHiringItem: FeedItem = {
@@ -127,5 +128,16 @@ describe('per-post Chinese editorial processing and viral remix engine', () => {
         expect(Array.from(tw).length).toBeLessThanOrEqual(280);
       }
     }
+  });
+
+  it('decodes stray HTML entities and strips media syndication bylines cleanly', () => {
+    const dirty =
+      '（本文作者为 DataEye，钛媒体经授权发布）文｜DataEye 把决策拆解为&ldquo;找谁做&rdquo;&zwnj;与&mdash;成本核算。';
+    const cleaned = sanitizeEditorialText(dirty);
+    expect(cleaned).not.toContain('&ldquo;');
+    expect(cleaned).not.toContain('&zwnj;');
+    expect(cleaned).not.toContain('经授权发布');
+    expect(cleaned).toContain('“找谁做”');
+    expect(cleaned).toContain('—成本核算');
   });
 });

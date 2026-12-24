@@ -82,10 +82,21 @@ export function cleanText(input: string | undefined | null, maxLength = 600): st
       /<\/?(?:p|div|span|br|hr|a|img|figure|figcaption|ul|ol|li|h[1-6]|strong|em|b|i|u|code|pre|blockquote|table|thead|tbody|tr|td|th|section|article|iframe)\b[^>]*>/gi,
       ' '
     )
-    .replace(/&nbsp;/g, ' ')
-    .replace(/&quot;/g, '"')
+    .replace(/&nbsp;/gi, ' ')
+    .replace(/&ldquo;/gi, '“')
+    .replace(/&rdquo;/gi, '”')
+    .replace(/&lsquo;/gi, '‘')
+    .replace(/&rsquo;/gi, '’')
+    .replace(/&mdash;/gi, '—')
+    .replace(/&ndash;/gi, '–')
+    .replace(/&hellip;/gi, '…')
+    .replace(/&middot;/gi, '·')
+    .replace(/&(?:zwnj|zwj|lrm|rlm);/gi, '')
+    .replace(/&quot;/gi, '"')
     .replace(/&#39;|&apos;|&#x27;/gi, "'")
-    .replace(/&#(\d+);/g, (_, code) => String.fromCharCode(Number(code)))
+    .replace(/&#x([0-9a-f]+);/gi, (_, hex) => String.fromCodePoint(parseInt(hex, 16)))
+    .replace(/&#(\d+);/g, (_, code) => String.fromCodePoint(Number(code)))
+    .replace(/[\u200b-\u200f\ufeff]/g, '')
     .replace(/\s+/g, ' ')
     .trim();
   return stripped.length > maxLength ? `${stripped.slice(0, maxLength - 1)}…` : stripped;

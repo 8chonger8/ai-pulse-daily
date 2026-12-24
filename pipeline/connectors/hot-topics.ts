@@ -40,6 +40,8 @@ export function isSafeForSocialRemix(text: string): boolean {
 function stripArticleBoilerplate(rawHtmlOrText: string, maxLen = 1050): string {
   const cleaned = cleanText(rawHtmlOrText, maxLen + 300)
     .replace(/^本文来自微信公众号[:：]\s*[^，。\s]+(?:\s*[，,]\s*(?:作者|编辑|题图来自)[:：]\s*[^，。\s]+)*(?:\s*[，,]\s*原文标题[:：]\s*《[^》]+》)?/g, '')
+    .replace(/^[（(][^）)]{0,50}(?:经授权发布|本文作者为|本文转自|来源[:：])[^）)]{0,30}[）)]\s*/g, '')
+    .replace(/^文\s*[|｜/]\s*[^\s，。]{1,20}\s+/g, '')
     .replace(/原文标题[:：]\s*《[^》]+》/g, '')
     .replace(/(?:图片|题图|配图)(?:系|由|来源|来自)[^\s，。]{1,14}/g, '')
     .replace(/【导语】/g, '')

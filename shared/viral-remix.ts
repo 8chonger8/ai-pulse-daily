@@ -37,6 +37,36 @@ const HARDCORE_TECH_PENALTY_RE =
 export type ViralPickMode = 'hot-mass' | 'career-hiring' | 'kol-talk' | 'tech-tools';
 export type RemixAngle = 'deep-insight' | 'sharp-debate' | 'practical-guide';
 
+/**
+ * Decode stray HTML named/numeric entities and strip syndication bylines
+ * so already-ingested JSON posts & live remix copy render cleanly.
+ */
+export function sanitizeEditorialText(input: string | undefined | null): string {
+  if (!input) return '';
+  return input
+    .replace(/&ldquo;/gi, '“')
+    .replace(/&rdquo;/gi, '”')
+    .replace(/&lsquo;/gi, '‘')
+    .replace(/&rsquo;/gi, '’')
+    .replace(/&mdash;/gi, '—')
+    .replace(/&ndash;/gi, '–')
+    .replace(/&hellip;/gi, '…')
+    .replace(/&middot;/gi, '·')
+    .replace(/&nbsp;/gi, ' ')
+    .replace(/&(?:zwnj|zwj|lrm|rlm);/gi, '')
+    .replace(/&quot;/gi, '"')
+    .replace(/&#39;|&apos;|&#x27;/gi, "'")
+    .replace(/&amp;/gi, '&')
+    .replace(/&#x([0-9a-f]+);/gi, (_, hex) => String.fromCodePoint(parseInt(hex, 16)))
+    .replace(/&#(\d+);/g, (_, code) => String.fromCodePoint(Number(code)))
+    .replace(/[\u200b-\u200f\ufeff]/g, '')
+    .replace(/^[（(][^）)]{0,50}(?:经授权发布|本文作者为|本文转自|来源[:：])[^）)]{0,30}[）)]\s*/g, '')
+    .replace(/^文\s*[|｜/]\s*[^\s，。]{1,20}\s+/g, '')
+    .replace(/(?:图片|题图|配图)(?:系|由|来源|来自)[^\s，。]{1,14}/g, '')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
 export function isHardcoreNicheTech(text: string): boolean {
   return HARDCORE_TECH_PENALTY_RE.test(text);
 }
@@ -386,17 +416,18 @@ function fitXhsTitle20(raw: string): string {
 }
 
 function extractCleanSentences(item: FeedItem): string[] {
-  const rawPool = [
-    item.summaryZh,
-    ...(item.keyTakeaways ?? []),
-    item.kolMeta?.keyQuote ?? '',
-  ]
-    .join('。')
-    .replace(/【中文精炼】来自[^。]+。?/g, '')
-    .replace(/(?:图片|题图|配图)(?:系|由|来源|来自)[^\s，。]{1,14}/g, '')
-    .replace(/原文核心要点[:：]/g, '')
-    .replace(/来源信号[:：][^。]+。?/g, '')
-    .replace(/社区热度[:：][^。]+。?/g, '');
+  const rawPool = sanitizeEditorialText(
+    [
+      item.summaryZh,
+      ...(item.keyTakeaways ?? []),
+      item.kolMeta?.keyQuote ?? '',
+    ]
+      .join('。')
+      .replace(/【中文精炼】来自[^。]+。?/g, '')
+      .replace(/原文核心要点[:：]/g, '')
+      .replace(/来源信号[:：][^。]+。?/g, '')
+      .replace(/社区热度[:：][^。]+。?/g, '')
+  );
 
   // Never split decimal numbers or stock tickers like 36.5亿 / 002428.SZ on bare ASCII dots
   const parts = rawPool
@@ -570,7 +601,7 @@ export function buildRuleViralRemix(
   angle: RemixAngle = 'deep-insight'
 ): ViralRemix {
   const topicType = classifyViralTopicType(item);
-  const cleanTitle = item.titleZh.replace(/^【[^】]+】/, '').trim();
+  const cleanTitle = sanitizeEditorialText(item.titleZh).replace(/^【[^】]+】/, '').trim();
   const shortCore = Array.from(cleanTitle).slice(0, 14).join('');
   const sourceLabel = PLATFORM_META[item.platform].label;
   const depth = synthesizeDepthAnalysis(item, cleanTitle);

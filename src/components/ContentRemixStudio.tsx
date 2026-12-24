@@ -32,6 +32,7 @@ import {
   getViralTopicLabel,
   hasExplanatoryDepth,
   pickDailyViralCandidates,
+  sanitizeEditorialText,
   type RemixAngle,
   type ViralPickMode,
 } from '@shared/viral-remix';
@@ -1250,10 +1251,10 @@ export function ContentRemixStudio({
                           </div>
 
                           <h3 className="mt-2 text-sm sm:text-[15px] font-bold leading-snug text-[var(--ink-primary)]">
-                            {cand.titleZh}
+                            {sanitizeEditorialText(cand.titleZh)}
                           </h3>
                           <p className="mt-1.5 text-xs leading-relaxed text-[var(--ink-secondary)] line-clamp-2">
-                            {cand.summaryZh}
+                            {sanitizeEditorialText(cand.summaryZh)}
                           </p>
 
                           <div className="mt-3 flex items-center justify-between gap-2 pt-2.5 border-t border-[var(--hairline)]">
@@ -1316,11 +1317,11 @@ export function ContentRemixStudio({
                       </div>
 
                       <h2 className="text-base font-bold leading-snug text-[var(--ink-primary)]">
-                        {selectedForStep1.titleZh}
+                        {sanitizeEditorialText(selectedForStep1.titleZh)}
                       </h2>
 
                       <p className="text-xs leading-relaxed text-[var(--ink-secondary)] max-h-40 overflow-y-auto">
-                        {selectedForStep1.summaryZh}
+                        {sanitizeEditorialText(selectedForStep1.summaryZh)}
                       </p>
                     </div>
 

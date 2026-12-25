@@ -1,19 +1,20 @@
 {
-  "updatedAt": "2026-12-24T22:37:19.080Z",
+  "updatedAt": "2026-12-25T05:17:50.586Z",
   "latestDate": "2026-12-25",
   "entries": [
     {
       "date": "2026-12-25",
       "headline": "2026-12-25 AI 技术脉搏：【开源飙升】Significant-Gravitas/AutoGPT — AutoGPT gives…",
-      "itemCount": 50,
+      "itemCount": 62,
       "aiMode": "rule-fallback",
       "platformsActive": [
         "github",
         "hot-topics",
         "youtube",
+        "huggingface",
+        "bilibili",
         "hackernews",
-        "rss",
-        "bilibili"
+        "rss"
       ]
     },
     {

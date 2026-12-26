@@ -1,11 +1,11 @@
 {
-  "updatedAt": "2026-12-26T05:15:41.044Z",
+  "updatedAt": "2026-12-26T12:41:51.412Z",
   "latestDate": "2026-12-26",
   "entries": [
     {
       "date": "2026-12-26",
-      "headline": "2026-12-26 AI 技术脉搏：【大V原声 · Simon Willison】Pelican brass band Christmas…",
-      "itemCount": 63,
+      "headline": "2026-12-26 AI 技术脉搏：【大V原声 · Simon Willison】Quoting Sholto Douglas…",
+      "itemCount": 58,
       "aiMode": "rule-fallback",
       "platformsActive": [
         "rss",
@@ -13,8 +13,8 @@
         "youtube",
         "github",
         "bilibili",
-        "hackernews",
-        "huggingface"
+        "huggingface",
+        "hackernews"
       ]
     },
     {

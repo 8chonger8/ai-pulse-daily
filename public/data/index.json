@@ -1,7 +1,21 @@
 {
-  "updatedAt": "2026-12-26T12:41:51.412Z",
-  "latestDate": "2026-12-26",
+  "updatedAt": "2026-12-26T21:34:10.500Z",
+  "latestDate": "2026-12-27",
   "entries": [
+    {
+      "date": "2026-12-27",
+      "headline": "2026-12-27 AI 技术脉搏：2027年日历和2021年一模一样",
+      "itemCount": 22,
+      "aiMode": "rule-fallback",
+      "platformsActive": [
+        "hot-topics",
+        "youtube",
+        "bilibili",
+        "github",
+        "rss",
+        "hackernews"
+      ]
+    },
     {
       "date": "2026-12-26",
       "headline": "2026-12-26 AI 技术脉搏：【大V原声 · Simon Willison】Quoting Sholto Douglas…",

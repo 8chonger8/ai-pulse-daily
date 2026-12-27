@@ -1,17 +1,18 @@
 {
-  "updatedAt": "2026-12-27T05:00:34.419Z",
+  "updatedAt": "2026-12-27T12:54:31.487Z",
   "latestDate": "2026-12-27",
   "entries": [
     {
       "date": "2026-12-27",
-      "headline": "2026-12-27 AI 技术脉搏：【大V原声 · swyx (Shawn Wang)】Do AI Models Know When…",
-      "itemCount": 25,
+      "headline": "2026-12-27 AI 技术脉搏：【大V原声 · Simon Willison】Publishing Git repos with a…",
+      "itemCount": 41,
       "aiMode": "rule-fallback",
       "platformsActive": [
         "rss",
         "hot-topics",
-        "github",
+        "youtube",
         "bilibili",
+        "github",
         "hackernews"
       ]
     },

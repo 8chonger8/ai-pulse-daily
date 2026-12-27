@@ -1,7 +1,21 @@
 {
-  "updatedAt": "2026-12-27T12:54:31.487Z",
-  "latestDate": "2026-12-27",
+  "updatedAt": "2026-12-27T21:59:20.140Z",
+  "latestDate": "2026-12-28",
   "entries": [
+    {
+      "date": "2026-12-28",
+      "headline": "2026-12-28 AI 技术脉搏：【开源飙升】opendatalab/MinerU — Transforms complex…",
+      "itemCount": 35,
+      "aiMode": "rule-fallback",
+      "platformsActive": [
+        "github",
+        "hot-topics",
+        "youtube",
+        "hackernews",
+        "bilibili",
+        "rss"
+      ]
+    },
     {
       "date": "2026-12-27",
       "headline": "2026-12-27 AI 技术脉搏：【大V原声 · Simon Willison】Publishing Git repos with a…",

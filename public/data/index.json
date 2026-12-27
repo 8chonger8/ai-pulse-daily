@@ -1,18 +1,17 @@
 {
-  "updatedAt": "2026-12-26T21:34:10.500Z",
+  "updatedAt": "2026-12-27T05:00:34.419Z",
   "latestDate": "2026-12-27",
   "entries": [
     {
       "date": "2026-12-27",
-      "headline": "2026-12-27 AI 技术脉搏：2027年日历和2021年一模一样",
-      "itemCount": 22,
+      "headline": "2026-12-27 AI 技术脉搏：【大V原声 · swyx (Shawn Wang)】Do AI Models Know When…",
+      "itemCount": 25,
       "aiMode": "rule-fallback",
       "platformsActive": [
-        "hot-topics",
-        "youtube",
-        "bilibili",
-        "github",
         "rss",
+        "hot-topics",
+        "github",
+        "bilibili",
         "hackernews"
       ]
     },

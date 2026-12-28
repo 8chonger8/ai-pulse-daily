@@ -1,20 +1,20 @@
 {
-  "updatedAt": "2026-12-28T05:34:45.279Z",
+  "updatedAt": "2026-12-28T15:57:51.518Z",
   "latestDate": "2026-12-28",
   "entries": [
     {
       "date": "2026-12-28",
-      "headline": "2026-12-28 AI 技术脉搏：美国想对古巴动武是为挖矿发展AI吗",
-      "itemCount": 45,
+      "headline": "2026-12-28 AI 技术脉搏：【大V原声 · swyx (Shawn Wang)】AI Media in 2026: The…",
+      "itemCount": 43,
       "aiMode": "rule-fallback",
       "platformsActive": [
+        "rss",
         "hot-topics",
-        "github",
-        "youtube",
-        "bilibili",
         "hackernews",
+        "youtube",
         "huggingface",
-        "rss"
+        "bilibili",
+        "github"
       ]
     },
     {

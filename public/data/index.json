@@ -1,7 +1,22 @@
 {
-  "updatedAt": "2026-12-28T15:57:51.518Z",
-  "latestDate": "2026-12-28",
+  "updatedAt": "2026-12-29T01:38:16.058Z",
+  "latestDate": "2026-12-29",
   "entries": [
+    {
+      "date": "2026-12-29",
+      "headline": "2026-12-29 AI 技术脉搏：史上最酷的终末地基建！以自动控制诠释何为基建深度！武陵最高产能！",
+      "itemCount": 54,
+      "aiMode": "rule-fallback",
+      "platformsActive": [
+        "bilibili",
+        "github",
+        "hot-topics",
+        "rss",
+        "huggingface",
+        "youtube",
+        "hackernews"
+      ]
+    },
     {
       "date": "2026-12-28",
       "headline": "2026-12-28 AI 技术脉搏：【大V原声 · swyx (Shawn Wang)】AI Media in 2026: The…",

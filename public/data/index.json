@@ -1,7 +1,22 @@
 {
-  "updatedAt": "2026-12-29T14:46:18.901Z",
-  "latestDate": "2026-12-29",
+  "updatedAt": "2026-12-29T23:17:30.114Z",
+  "latestDate": "2026-12-30",
   "entries": [
+    {
+      "date": "2026-12-30",
+      "headline": "2026-12-30 AI 技术脉搏：【大V原声 · Simon Willison】Datasette video advent…",
+      "itemCount": 51,
+      "aiMode": "rule-fallback",
+      "platformsActive": [
+        "rss",
+        "github",
+        "hot-topics",
+        "youtube",
+        "huggingface",
+        "bilibili",
+        "hackernews"
+      ]
+    },
     {
       "date": "2026-12-29",
       "headline": "2026-12-29 AI 技术脉搏：【大V原声 · swyx (Shawn Wang)】[AINews] #DeClaude…",

@@ -1,19 +1,19 @@
 {
-  "updatedAt": "2026-12-29T01:38:16.058Z",
+  "updatedAt": "2026-12-29T14:46:18.901Z",
   "latestDate": "2026-12-29",
   "entries": [
     {
       "date": "2026-12-29",
-      "headline": "2026-12-29 AI 技术脉搏：史上最酷的终末地基建！以自动控制诠释何为基建深度！武陵最高产能！",
-      "itemCount": 54,
+      "headline": "2026-12-29 AI 技术脉搏：【大V原声 · swyx (Shawn Wang)】[AINews] #DeClaude…",
+      "itemCount": 66,
       "aiMode": "rule-fallback",
       "platformsActive": [
-        "bilibili",
-        "github",
-        "hot-topics",
         "rss",
+        "github",
         "huggingface",
+        "hot-topics",
         "youtube",
+        "bilibili",
         "hackernews"
       ]
     },

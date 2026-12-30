@@ -1,7 +1,21 @@
 {
-  "updatedAt": "2026-12-30T13:54:02.580Z",
-  "latestDate": "2026-12-30",
+  "updatedAt": "2026-12-30T23:25:58.496Z",
+  "latestDate": "2026-12-31",
   "entries": [
+    {
+      "date": "2026-12-31",
+      "headline": "2026-12-31 AI 技术脉搏：【大V原声 · swyx (Shawn Wang)】How AI 智能体 are…",
+      "itemCount": 25,
+      "aiMode": "rule-fallback",
+      "platformsActive": [
+        "rss",
+        "hot-topics",
+        "youtube",
+        "github",
+        "huggingface",
+        "hackernews"
+      ]
+    },
     {
       "date": "2026-12-30",
       "headline": "2026-12-30 AI 技术脉搏：【大V原声 · Simon Willison】Quoting Helen Toner",

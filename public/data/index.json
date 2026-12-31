@@ -1,7 +1,21 @@
 {
-  "updatedAt": "2026-12-31T14:08:03.626Z",
-  "latestDate": "2026-12-31",
+  "updatedAt": "2026-12-31T23:19:00.954Z",
+  "latestDate": "2027-01-01",
   "entries": [
+    {
+      "date": "2027-01-01",
+      "headline": "2027-01-01 AI 技术脉搏：【大V原声 · swyx (Shawn Wang)】Creating Luck and Latent…",
+      "itemCount": 16,
+      "aiMode": "rule-fallback",
+      "platformsActive": [
+        "rss",
+        "github",
+        "hackernews",
+        "hot-topics",
+        "youtube",
+        "huggingface"
+      ]
+    },
     {
       "date": "2026-12-31",
       "headline": "2026-12-31 AI 技术脉搏：【大V原声 · Sebastian Raschka】The State of LLMs 2026…",

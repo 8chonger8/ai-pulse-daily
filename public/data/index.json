@@ -1,19 +1,19 @@
 {
-  "updatedAt": "2026-12-31T05:42:02.522Z",
+  "updatedAt": "2026-12-31T14:08:03.626Z",
   "latestDate": "2026-12-31",
   "entries": [
     {
       "date": "2026-12-31",
-      "headline": "2026-12-31 AI 技术脉搏：【大V原声 · swyx (Shawn Wang)】How AI 智能体 are…",
-      "itemCount": 42,
+      "headline": "2026-12-31 AI 技术脉搏：【大V原声 · Sebastian Raschka】The State of LLMs 2026…",
+      "itemCount": 54,
       "aiMode": "rule-fallback",
       "platformsActive": [
         "rss",
         "hot-topics",
         "youtube",
         "huggingface",
-        "github",
         "bilibili",
+        "github",
         "hackernews"
       ]
     },

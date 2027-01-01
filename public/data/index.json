@@ -1,18 +1,17 @@
 {
-  "updatedAt": "2026-12-31T23:19:00.954Z",
+  "updatedAt": "2027-01-01T06:00:18.633Z",
   "latestDate": "2027-01-01",
   "entries": [
     {
       "date": "2027-01-01",
-      "headline": "2027-01-01 AI 技术脉搏：【大V原声 · swyx (Shawn Wang)】Creating Luck and Latent…",
-      "itemCount": 16,
+      "headline": "2027-01-01 AI 技术脉搏：【大V原声 · Simon Willison】Quoting Ben Collins",
+      "itemCount": 35,
       "aiMode": "rule-fallback",
       "platformsActive": [
         "rss",
-        "github",
         "hackernews",
+        "github",
         "hot-topics",
-        "youtube",
         "huggingface"
       ]
     },

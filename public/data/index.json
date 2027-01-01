@@ -1,7 +1,22 @@
 {
-  "updatedAt": "2027-01-01T06:00:18.633Z",
-  "latestDate": "2027-01-01",
+  "updatedAt": "2027-01-01T19:37:33.147Z",
+  "latestDate": "2027-01-02",
   "entries": [
+    {
+      "date": "2027-01-02",
+      "headline": "2027-01-02 AI 技术脉搏：【大V发言视频 · Lex Fridman】AI Breaking Cryptography…",
+      "itemCount": 67,
+      "aiMode": "rule-fallback",
+      "platformsActive": [
+        "youtube",
+        "github",
+        "hot-topics",
+        "rss",
+        "huggingface",
+        "bilibili",
+        "hackernews"
+      ]
+    },
     {
       "date": "2027-01-01",
       "headline": "2027-01-01 AI 技术脉搏：【大V原声 · Simon Willison】Quoting Ben Collins",

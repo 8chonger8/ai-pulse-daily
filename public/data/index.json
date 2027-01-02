@@ -1,17 +1,17 @@
 {
-  "updatedAt": "2027-01-01T19:37:33.147Z",
+  "updatedAt": "2027-01-02T05:31:38.554Z",
   "latestDate": "2027-01-02",
   "entries": [
     {
       "date": "2027-01-02",
-      "headline": "2027-01-02 AI 技术脉搏：【大V发言视频 · Lex Fridman】AI Breaking Cryptography…",
-      "itemCount": 67,
+      "headline": "2027-01-02 AI 技术脉搏：【大V原声 · Simon Willison】2026 in LLMs: The year of…",
+      "itemCount": 62,
       "aiMode": "rule-fallback",
       "platformsActive": [
-        "youtube",
+        "rss",
         "github",
         "hot-topics",
-        "rss",
+        "youtube",
         "huggingface",
         "bilibili",
         "hackernews"

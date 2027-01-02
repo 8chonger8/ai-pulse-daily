@@ -1,17 +1,17 @@
 {
-  "updatedAt": "2027-01-02T05:31:38.554Z",
+  "updatedAt": "2027-01-02T13:18:38.175Z",
   "latestDate": "2027-01-02",
   "entries": [
     {
       "date": "2027-01-02",
-      "headline": "2027-01-02 AI 技术脉搏：【大V原声 · Simon Willison】2026 in LLMs: The year of…",
+      "headline": "2027-01-02 AI 技术脉搏：【大V原声 · Simon Willison】No more trivial problems",
       "itemCount": 62,
       "aiMode": "rule-fallback",
       "platformsActive": [
         "rss",
         "github",
-        "hot-topics",
         "youtube",
+        "hot-topics",
         "huggingface",
         "bilibili",
         "hackernews"
